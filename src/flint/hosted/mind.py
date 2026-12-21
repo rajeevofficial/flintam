@@ -169,7 +169,11 @@ def reachable() -> Hosted | None:
     if os.environ.get("FLINT_HOSTED") == "off":
         return None
     from flint.hosted import session
-    return session.load(Hosted()) or Hosted()
+    from flint.hosted.client import HostedError
+    try:
+        return session.load(Hosted()) or Hosted()
+    except HostedError:  # an expired sign-in: the mind is public, so read it signed out
+        return Hosted()
 
 
 def fetch(hosted: Hosted | None, version: str, cache: Path) -> dict:

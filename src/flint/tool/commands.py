@@ -169,9 +169,13 @@ def _hosted(config: ServiceConfig, schema: Schema, args):
     if getattr(args, "local", False):
         return None
     from flint.hosted.client import HostedError
+    from flint.hosted.session import SignInExpired
     from flint.hosted.sync import connect
     try:
         remote = connect(config.name, fingerprint(schema))
+    except SignInExpired:
+        print("Your sign-in has expired: memory stays on this machine. Run flint login to sign in again.")
+        return None
     except HostedError as e:
         print(f"Hosted memory: {e}; memory stays on this machine.")
         return None

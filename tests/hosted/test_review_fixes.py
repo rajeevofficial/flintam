@@ -96,6 +96,17 @@ def test_10_a_corrupt_keychain_entry_means_signed_out(monkeypatch):
     assert session.load(Hosted("https://x.supabase.co", "k")) is None
 
 
+def test_a_keychain_that_refuses_means_signed_out(monkeypatch):
+    from flint.hosted import session
+    errors = pytest.importorskip("keyring.errors")
+
+    class KR:
+        def get_password(self, *a):
+            raise errors.KeyringLocked("Can't get password from keychain: (-128, 'Keychain Access Denied')")
+    monkeypatch.setattr(session, "_keyring", lambda: KR())
+    assert session.load(Hosted("https://x.supabase.co", "k")) is None
+
+
 def test_7_share_does_not_claim_shapes_cant_be_traced():
     import inspect
     from flint.hosted import commands
@@ -119,3 +130,44 @@ def test_security_a_malformed_hosted_rules_file_is_refused(tmp_path):
     with pytest.raises(HostedError):
         pull(store, tmp_path, EV, RU)
     assert not (tmp_path / RU).exists() and not (tmp_path / EV).exists()
+
+
+def test_an_expired_sign_in_still_reads_the_public_mind(monkeypatch):
+    from flint.hosted import mind, session
+    from flint.hosted.client import HostedError
+
+    def expired(h):
+        raise HostedError("the hosted mind said 400: Invalid Refresh Token: Refresh Token Not Found")
+    monkeypatch.delenv("FLINT_HOSTED", raising=False)
+    monkeypatch.setattr(session, "load", expired)
+    h = mind.reachable()
+    assert h is not None and not getattr(h, "access", None)
+
+
+def test_an_expired_sign_in_is_named_and_memory_stays_local(monkeypatch, capsys):
+    import time
+    from flint.hosted import session, sync
+    from flint.hosted.client import HostedError
+    from flint.tool import commands
+
+    class KR:
+        def get_password(self, *a):
+            return json.dumps({"access": "a", "refresh": "r", "expires": time.time() - 10})
+
+    class H(Hosted):
+        def request(self, *a, **k):
+            raise HostedError("the hosted mind said 400: Invalid Refresh Token: Refresh Token Not Found")
+    monkeypatch.setattr(session, "_keyring", lambda: KR())
+    with pytest.raises(session.SignInExpired):
+        session.load(H("https://x.supabase.co", "k"))
+
+    def expired(*a):
+        raise session.SignInExpired("x")
+    monkeypatch.setattr(sync, "connect", expired)
+
+    class Cfg:
+        name = "shop"
+    monkeypatch.setattr(commands, "fingerprint", lambda s: "f")
+    assert commands._hosted(Cfg(), None, type("A", (), {"local": False})()) is None
+    assert capsys.readouterr().out.strip() == (
+        "Your sign-in has expired: memory stays on this machine. Run flint login to sign in again.")

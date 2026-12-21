@@ -14,6 +14,10 @@ SERVICE = "flintam"
 ACCOUNT = "session"
 
 
+class SignInExpired(HostedError):
+    """The saved sign-in can't be renewed: run flint login again."""
+
+
 def _keyring():
     try:
         import keyring
@@ -66,6 +70,10 @@ def load(hosted: Hosted) -> Hosted | None:
         raw = _keyring().get_password(SERVICE, ACCOUNT)
     except HostedError:
         return None
+    except Exception as e:  # a keychain that can't be read (locked, refused, no backend): signed out
+        if type(e).__module__.split(".")[0] != "keyring":
+            raise
+        return None
     if not raw:
         return None
     try:
@@ -76,8 +84,14 @@ def load(hosted: Hosted) -> Hosted | None:
     except (ValueError, KeyError, TypeError, AttributeError):
         return None  # not a session this Flint wrote: as if signed out
     if expires - 60 < time.time():
-        s = _session(hosted.request("POST", "/auth/v1/token", {"refresh_token": s["refresh"]},
-                                    query={"grant_type": "refresh_token"}, signed=False))
+        try:
+            out = hosted.request("POST", "/auth/v1/token", {"refresh_token": s["refresh"]},
+                                 query={"grant_type": "refresh_token"}, signed=False)
+        except HostedError as e:
+            if "refresh token" in str(e).lower():
+                raise SignInExpired(str(e)) from None
+            raise
+        s = _session(out)
         save(s)
     hosted.access = s["access"]
     return hosted
