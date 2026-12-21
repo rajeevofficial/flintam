@@ -1,0 +1,28 @@
+[service]
+name = "jar"
+base = "http://127.0.0.1:0"
+spec = "openapi.json"
+reset = "POST /__reset"
+allow = ["GET /*", "POST /*"]
+
+[identity]
+header = "X-User"
+
+[records.user]
+read = "GET /users/{id}"
+list = "GET /users"
+
+[records.item]
+read = "GET /items/{id}"
+list = "GET /items"
+
+[calls.take]
+request = "POST /items/{i}/take"
+body = { n = "n" }
+
+[calls.refill]
+request = "POST /items/{i}/refill"
+body = { n = "n" }
+
+[calls.close]
+request = "POST /items/{i}/close"

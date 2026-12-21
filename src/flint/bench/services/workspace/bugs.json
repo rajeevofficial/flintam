@@ -1,0 +1,38 @@
+[
+  {
+    "id": "b1",
+    "type": "crash",
+    "call": "decline",
+    "description": "Declining an invitation that was revoked fails with a server error instead of a 409."
+  },
+  {
+    "id": "b2",
+    "type": "crash",
+    "call": "change_role",
+    "description": "Setting a member's role to the role they already have fails with a server error."
+  },
+  {
+    "id": "b3",
+    "type": "exception",
+    "call": "revoke",
+    "description": "The invited user can revoke their own invitation; only the owner or an admin should."
+  },
+  {
+    "id": "b4",
+    "type": "exception",
+    "call": "accept",
+    "description": "An invitation to an archived project can still be accepted."
+  },
+  {
+    "id": "b5",
+    "type": "invariant",
+    "call": "invite",
+    "description": "An admin can invite into a project with no seats left, which drives its seats below zero."
+  },
+  {
+    "id": "b6",
+    "type": "invariant",
+    "call": "remove_member",
+    "description": "A member who leaves a project can leave again, returning the seat twice, so seats can exceed the limit."
+  }
+]

@@ -1,0 +1,55 @@
+-- Bridge: reach the goal. Push a crate into water to make a way across.
+game Bridge
+layers background solid
+objects
+  floor  background 0
+  goal   background 3
+  wall   solid 5
+  water  solid 1
+  player solid 2
+  crate  solid 9
+legend
+  . = floor
+  # = floor wall
+  ~ = floor water
+  P = floor player
+  C = floor crate
+  G = goal
+rules
+  on move >: [ player | crate | water ] -> [ | player | ]
+  on move >: [ player | crate | no solid ] -> [ | player | crate ]
+  on move >: [ player | no solid ] -> [ | player ]
+win
+  some player on goal
+levels
+#######
+#P....#
+#..C..#
+#.....#
+###~###
+###G###
+#######
+
+###########
+#P........#
+#..C...C..#
+#.........#
+#~###~#####
+#.#...#...#
+#.#.C.#.G.#
+#.#...~...#
+#.#####...#
+#.........#
+###########
+
+#########
+#P......#
+#..C....#
+#.......#
+#######~#
+#.......#
+#....C..#
+#.......#
+#~#######
+#G#######
+#########

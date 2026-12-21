@@ -1,0 +1,24 @@
+world shop
+
+record user
+  role {customer, staff}
+record product
+  stock int
+  price int
+record order
+  status  {unpaid, paid, shipped, cancelled, refunded}
+  coupon  bool
+  items   int
+  product -> product
+
+call create_order(product p, int qty, bool coupon) as user u
+
+call cancel(order o) as user u
+
+call pay(order o) as user u
+
+call ship(order o) as user u
+
+call refund(order o) as user u
+
+call restock(product p, int n) as user u

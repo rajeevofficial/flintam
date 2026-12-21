@@ -1,0 +1,70 @@
+game Quarry
+layers background solid
+objects
+  c0 background 0
+  c3 background 3
+  c5 solid 5
+  c2 solid 2
+  c7 solid 7
+  c8 solid 8
+legend
+  . = c0
+  G = c3
+  # = c5
+  P = c0 c2
+  o = c0 c7
+  C = c0 c8
+rules
+  on move >: [ c2 | c8 | no solid no c3 ] -> [ | c2 | c8 ]
+  on left >: [ c2 | c7 | no solid no c3 ] -> [ | c2 | c7 ]
+  on right >: [ c2 | c7 | no solid no c3 ] -> [ | c2 | c7 ]
+  on move >: [ c2 | no solid ] -> [ | c2 ]
+  every down: [ c7 | no solid no c3 ] -> [ | c7 ]
+win
+  some c2 on c3
+levels
+########
+#...oo.#
+##..oo##
+#.G.#P.#
+#o..#..#
+##.CC.##
+########
+
+#########
+##..Co..#
+##.##P..#
+#.#....##
+#ooo..oG#
+#C#C#.o.#
+#########
+
+##########
+##C#.....#
+##.C#.o#.#
+##o.C.#..#
+#.P#.o..C#
+#.o#oG.#.#
+#.o.#oo#.#
+##########
+
+###########
+##.C....#.#
+#oPC#..#.##
+##C##C....#
+##o.#.#.o.#
+#.#...o.#.#
+#....##Coo#
+#.#Go.o.oo#
+###########
+
+############
+#o.#..o.#C.#
+####..#....#
+#...o.#..#.#
+#.o###C....#
+#PC.#C#....#
+#...##.o.o.#
+##.oG..#.o##
+#.oC#o.ooC##
+############

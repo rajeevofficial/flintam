@@ -1,0 +1,59 @@
+game Rockslide
+layers background solid
+objects
+  c0 background 0
+  c7 background 7
+  c5 solid 5
+  c2 solid 2
+  c8 solid 8
+legend
+  . = c0
+  # = c5
+  P = c7 c2
+  o = c7 c8
+rules
+  on left >: [ c2 | c8 | no solid ] -> [ | c2 c7 | c8 c7 ]
+  on right >: [ c2 | c8 | no solid ] -> [ | c2 c7 | c8 c7 ]
+  on move >: [ c2 | no solid ] -> [ | c2 c7 ]
+  every down: [ c8 | no solid ] -> [ | c8 c7 ]
+win
+  no c0
+levels
+#######
+#...o.#
+#..#oP#
+#..#o.#
+##.#o##
+#######
+
+########
+#.#.####
+#.#..###
+#...o..#
+#.oooPo#
+########
+
+########
+#..P.###
+#..#...#
+#...o###
+#oo.o..#
+##o##o##
+########
+
+#########
+#......##
+###.##P.#
+##..o.#.#
+#o..#o#o#
+##o..o#o#
+#########
+
+#########
+##oo.#.##
+#o##.#.##
+##.o....#
+##o#..#.#
+#o#....P#
+##..ooo##
+#########

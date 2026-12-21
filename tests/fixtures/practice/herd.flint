@@ -1,0 +1,50 @@
+game Herd
+layers background solid
+objects
+  c0 background 0
+  c3 background 3
+  c5 solid 5
+  c2 solid 2
+  c4 solid 4
+  c6 solid 6
+kinds
+  box = c4 c6
+legend
+  . = c0
+  T = c3
+  # = c5
+  P = c0 c2
+  B = c0 c4
+rules
+  on move >: [ box | no solid ] -> [ | box ]
+  on move > also: [ c2 | no solid ] -> [ | c2 ]
+  every up: [ c4 c3 ] -> [ c6 c3 ]
+  every up: [ c6 no c3 ] -> [ c4 ]
+win
+  all c3 on box
+levels
+########
+#.T...P#
+#....###
+#....#.#
+#.....B#
+#..#...#
+########
+
+#########
+#....#..#
+##.B....#
+#.T..#..#
+#.#.#...#
+#..#...P#
+#.B..#.T#
+#########
+
+#########
+#...T#.B#
+#...P#..#
+#...T..B#
+#T..##..#
+##.#..B##
+#..##...#
+#########

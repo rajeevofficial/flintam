@@ -1,0 +1,92 @@
+[service]
+name = "listmonk"
+base = "http://localhost:9000/api"
+reset = "cmd: sh reset.sh"
+allow = ["GET /*", "POST /*", "PUT /*"]
+
+[identity]
+scheme = "token"
+tokens = { 1 = "LM_ADMIN", 2 = "LM_VIEW" }
+roles = { 1 = "admin", 2 = "viewer" }
+
+[records.subscriber]
+read = "GET /subscribers/{id}"
+list = "GET /subscribers"
+
+[records.list]
+read = "GET /lists/{id}"
+list = "GET /lists"
+
+[records.template]
+read = "GET /templates/{id}"
+list = "GET /templates"
+
+[records.campaign]
+read = "GET /campaigns/{id}"
+list = "GET /campaigns"
+
+[calls.create_subscriber]
+request = "POST /subscribers"
+body = { status = "status" }
+fixed = { email = "flint{n}@example.test", name = "flint" }
+creates = "subscriber"
+
+[calls.set_subscriber_status]
+request = "PUT /subscribers/{s}"
+body = { status = "status" }
+fixed = { email = "flint{n}@example.test", name = "flint" }
+
+[calls.blocklist]
+request = "PUT /subscribers/{s}/blocklist"
+
+[calls.create_list]
+request = "POST /lists"
+body = { type = "type", optin = "optin" }
+fixed = { name = "flint" }
+creates = "list"
+
+[calls.update_list]
+request = "PUT /lists/{l}"
+body = { type = "type", optin = "optin" }
+fixed = { name = "flint" }
+
+[calls.add_to_list]
+request = "PUT /subscribers/lists"
+body = { ids = "[s]", target_list_ids = "[l]" }
+fixed = { action = "add", status = "confirmed" }
+
+[calls.remove_from_list]
+request = "PUT /subscribers/lists"
+body = { ids = "[s]", target_list_ids = "[l]" }
+fixed = { action = "remove" }
+
+[calls.create_template]
+request = "POST /templates"
+body = { type = "type" }
+fixed = { name = "flint", subject = "flint", body = "<p>{{ template \"content\" . }}</p>" }
+creates = "template"
+
+[calls.make_default]
+request = "PUT /templates/{t}/default"
+
+[calls.create_campaign]
+request = "POST /campaigns"
+body = { lists = "[l]", template_id = "t", type = "type" }
+fixed = { name = "flint", subject = "flint", content_type = "richtext", body = "<p>flint</p>", messenger = "email" }
+creates = "campaign"
+
+[calls.set_campaign_status]
+request = "PUT /campaigns/{c}/status"
+body = { status = "status" }
+
+[calls.change_template]
+request = "PUT /campaigns/{c}"
+body = { template_id = "t" }
+fixed = { name = "flint", subject = "flint", content_type = "richtext", body = "<p>flint</p>", messenger = "email" }
+
+[calls.archive_campaign]
+request = "PUT /campaigns/{c}/archive"
+body = { archive = "archive" }
+
+[calls.send_optin]
+request = "POST /subscribers/{s}/optin"

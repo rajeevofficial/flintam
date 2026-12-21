@@ -1,0 +1,63 @@
+name: action test
+# Runs the FlintAM diff action from this checkout against the sample shop:
+# unchanged it must report match; with planted bug b2 fixed it must fail
+# and report changed.
+on:
+  push:
+    paths: [action.yml, src/flint/tool/**, .github/workflows/action-test.yml]
+  pull_request:
+    paths: [action.yml, src/flint/tool/**, .github/workflows/action-test.yml]
+permissions:
+  contents: read
+jobs:
+  shop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SHOP: src/flint/bench/services/shop/app.py
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Learn the sample shop
+        run: |
+          python -m pip install --quiet .
+          mkdir -p "$RUNNER_TEMP/shop" && cp docs/examples/shop/* "$RUNNER_TEMP/shop/"
+          python $SHOP --port 8000 > "$RUNNER_TEMP/learn.log" 2>&1 &
+          pid=$!
+          sleep 2
+          flint learn "$RUNNER_TEMP/shop" | tail -3
+          kill $pid
+
+      - name: Unchanged shop
+        id: same
+        uses: ./
+        with:
+          config: ${{ runner.temp }}/shop/flint.toml
+          start: python src/flint/bench/services/shop/app.py --port 8000
+          ready-url: http://127.0.0.1:8000/products
+
+      - name: Stop the shop
+        run: pkill -f "shop/app.py --port 8000" && sleep 1
+
+      - name: Shop with the refund crash fixed
+        id: fixed
+        continue-on-error: true
+        uses: ./
+        with:
+          config: ${{ runner.temp }}/shop/flint.toml
+          start: python src/flint/bench/services/shop/app.py --port 8000 --fix b2
+          ready-url: http://127.0.0.1:8000/products
+
+      - name: Check the results
+        env:
+          SAME: ${{ steps.same.outputs.result }}
+          FIXED: ${{ steps.fixed.outputs.result }}
+          FIXED_OUTCOME: ${{ steps.fixed.outcome }}
+        run: |
+          echo "unchanged: $SAME; fixed: $FIXED ($FIXED_OUTCOME)"
+          test "$SAME" = match
+          test "$FIXED" = changed
+          test "$FIXED_OUTCOME" = failure

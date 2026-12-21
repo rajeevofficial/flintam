@@ -1,0 +1,21 @@
+# Reviewed sentences for shapes shared by two or more apps, keyed by Shape.key().
+
+[[sentence]]
+key = '[[[["caller", 2, "word"], "=", ["word"]]], 200, []]'
+text = 'Only one role may do this.'
+
+[[sentence]]
+key = '[[[["caller", 2, "word"], "=", ["word"]]], 200, ["new"]]'
+text = 'Only one role may create it.'
+
+[[sentence]]
+key = '[[[["caller", 2, "word"], "=", ["word"]]], 200, ["set"]]'
+text = 'Only one role may change it.'
+
+[[sentence]]
+key = '[[[["arg", 3, "word"], "=", ["word"]]], 200, []]'
+text = 'Works when its author has one role.'
+
+[[sentence]]
+key = '[[[["caller", 2, "word"], "=", ["word"]]], 400, []]'
+text = 'One role is turned away with a 400.'

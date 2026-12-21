@@ -1,0 +1,40 @@
+world redmine
+
+record user
+  -- admin is Redmine's administrator; dev is a member of Demo with the Developer role
+  role {admin, developer}
+record issue
+  -- status: 1 new, 2 in progress, 3 resolved, 5 closed
+  status int
+  done_ratio int
+  fixed_version -> version
+  parent -> issue
+  author -> user
+record version
+  status {open, locked, closed}
+
+call create_issue() as user u
+
+call create_subtask(issue p) as user u
+
+call start_work(issue i) as user u
+
+call resolve(issue i) as user u
+
+call close(issue i) as user u
+
+call reopen(issue i) as user u
+
+call set_done(issue i, int done) as user u
+
+call set_version(issue i, version v) as user u
+
+call set_parent(issue i, issue p) as user u
+
+call create_version() as user u
+
+call set_version_status(version v, {open, locked, closed} status) as user u
+
+call relate(issue i, issue o, {relates, blocks, precedes, duplicates} type) as user u
+
+call log_time(issue i, int hours) as user u

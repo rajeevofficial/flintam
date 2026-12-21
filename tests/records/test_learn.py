@@ -1,0 +1,267 @@
+import copy
+import itertools
+from pathlib import Path
+
+from flint.adapters.memory import MemoryAdapter
+from flint.effort import Effort
+from flint.records.engine import step
+from flint.records.lang import format_case, parse
+from flint.records.learn import learn_call, learn_world, predicts
+from flint.records.observe import Transition
+from flint.records.propose import effect_candidates, test_candidates
+from flint.records.rules import Effect, Test
+from flint.records.schema import Call
+
+SHOP = (Path(__file__).parent / "fixtures" / "shop.flint").read_text()
+SERVICES = Path(__file__).parents[2] / "src" / "flint" / "bench" / "services"
+STATUSES = ("unpaid", "paid", "shipped", "cancelled", "refunded")
+
+
+def shop_state(status="unpaid", items=2, coupon=False, stock=3):
+    return {
+        "user": {1: {"role": "customer"}, 2: {"role": "staff"}},
+        "product": {1: {"stock": stock, "price": 10}},
+        "order": {1: {"status": status, "coupon": coupon, "items": items, "product": 1}},
+    }
+
+
+def observe(world, before, call, try_n=0):
+    """Make one call on a fresh MemoryAdapter and read back what it touched:
+    the argument records, records one reference away, and the created record."""
+    adapter = MemoryAdapter(world, before)
+    schema = world.schema
+    sig = schema.call(call.name)
+    out = adapter.call(call)
+    refs = set()
+    roots = [(p.type, v) for p in sig.params if p.kind == "record" for n, v in call.args if n == p.name]
+    if sig.caller and call.caller is not None:
+        roots.append(("user", call.caller))
+    for typ, rid in roots:
+        refs.add((typ, rid))
+        rec = before.get(typ, {}).get(rid) or {}
+        for f in schema.record(typ).fields:
+            if f.kind == "ref" and rec.get(f.name) is not None:
+                refs.add((f.target, rec[f.name]))
+    if out.created:
+        refs.add(out.created)
+    after = {}
+    for typ, rid in sorted(refs):
+        rec = adapter.read((typ, rid))
+        if rec is not None:
+            after.setdefault(typ, {})[rid] = rec
+    return Transition(call, copy.deepcopy(before), out.code, after, frozenset(refs), try_n, 0)
+
+
+def cancel_transitions(world, statuses=STATUSES, items=(1, 2, 3), coupons=(False, True)):
+    ts = []
+    for status, n, c in itertools.product(statuses, items, coupons):
+        st = shop_state(status, items=n, coupon=c)
+        ts.append(observe(world, st, Call("cancel", (("o", 1),), caller=1)))
+    return ts
+
+
+def same_outcome(a, b, state, call):
+    oa, sa, _ = step(a, state, call)
+    ob, sb, _ = step(b, state, call)
+    return oa.code == ob.code and sa == sb
+
+
+def test_learns_cancel_states():
+    world = parse(SHOP)
+    ts = cancel_transitions(world)
+    learned = learn_call(world.schema.call("cancel"), ts, world.schema)
+    w2 = parse(SHOP)
+    w2 = type(w2)(w2.schema, tuple(learned.rules if r.sig.name == "cancel" else r for r in w2.calls))
+    for status in STATUSES:
+        for items in (1, 4, 7):
+            st = shop_state(status, items=items)
+            assert same_outcome(world, w2, st, Call("cancel", (("o", 1),), caller=1)), status
+    assert all(predicts(w2, t) for t in ts)
+
+
+def test_learns_stock_threshold():
+    world = parse(SHOP)
+    ts = [observe(world, shop_state(stock=3),
+                  Call("create_order", (("p", 1), ("qty", q), ("coupon", False)), caller=1))
+          for q in (1, 2, 3, 4)]
+    learned = learn_call(world.schema.call("create_order"), ts, world.schema)
+    first = learned.rules.cases[0]
+    assert first.tests == (Test(("p", "stock"), ">=", ("qty",)),)
+    assert first.code == 201
+    assert Effect("sub", ("p", "stock"), ("qty",)) in first.effects
+    new = next(e for e in first.effects if e.kind == "new")
+    assert dict(new.fields)["items"] == ("qty",)
+    assert dict(new.fields)["product"] == ("p",)
+    assert learned.rules.cases[-1].tests == () and learned.rules.cases[-1].code == 409
+    assert learned.support == {0: [0, 1, 2], 1: [3]}
+
+
+def test_learns_effect_through_reference():
+    world = parse(SHOP)
+    ts = cancel_transitions(world, statuses=("unpaid", "shipped"))
+    learned = learn_call(world.schema.call("cancel"), ts, world.schema)
+    ok = next(c for c in learned.rules.cases if c.code == 200)
+    assert Effect("add", ("o", "product", "stock"), ("o", "items")) in ok.effects
+    assert Effect("set", ("o", "status"), "cancelled") in ok.effects
+
+
+def test_learns_role_permission():
+    world = parse(SHOP)
+    ts = [observe(world, shop_state(), Call("restock", (("p", 1), ("n", n)), caller=u))
+          for u in (1, 2) for n in (1, 2, 5)]
+    learned = learn_call(world.schema.call("restock"), ts, world.schema)
+    texts = [format_case(c) for c in learned.rules.cases]
+    assert any("u.role" in t for t in texts)
+    w2 = type(world)(world.schema, tuple(learned.rules if r.sig.name == "restock" else r
+                                         for r in world.calls))
+    for u, n in itertools.product((1, 2), (3, 9)):
+        assert same_outcome(world, w2, shop_state(stock=4), Call("restock", (("p", 1), ("n", n)), caller=u))
+
+
+def test_exception_flagged():
+    buggy = SHOP.replace(
+        "  case o.status in {paid, unpaid} -> 200, o.status = cancelled, o.product.stock += o.items\n",
+        "  case o.status in {paid, unpaid} -> 200, o.status = cancelled, o.product.stock += o.items\n"
+        "  case o.status = shipped and o.coupon = true -> 200, o.status = cancelled, "
+        "o.product.stock += o.items\n",
+    )
+    world = parse(buggy)
+    ts = cancel_transitions(world, items=(1, 2, 3, 4))
+    ts = [t for t in ts if not (t.before["order"][1]["status"] == "shipped"
+                                and t.before["order"][1]["coupon"] and t.before["order"][1]["items"] > 2)]
+    learned = learn_call(world.schema.call("cancel"), ts, world.schema)
+    assert len(learned.exceptions) == 1
+    narrow = learned.rules.cases[learned.exceptions[0]]
+    assert narrow.code == 200
+    assert Test(("o", "coupon"), "=", True) in narrow.tests
+    assert len(learned.support[learned.exceptions[0]]) == 2
+
+
+def test_crash_flagged():
+    crashy = SHOP.replace("  case o.status != unpaid -> 409\n",
+                          "  case o.status = shipped -> 500\n  case o.status != unpaid -> 409\n")
+    world = parse(crashy)
+    ts = [observe(world, shop_state(s), Call("pay", (("o", 1),), caller=1)) for s in STATUSES]
+    learned = learn_call(world.schema.call("pay"), ts, world.schema)
+    assert len(learned.crashes) == 1
+    crash = learned.rules.cases[learned.crashes[0]]
+    assert crash.code == 500 and crash.tests == (Test(("o", "status"), "=", "shipped"),)
+
+
+def test_prefers_fewer_tests():
+    world = parse(SHOP)
+    ts = cancel_transitions(world)
+    learned = learn_call(world.schema.call("cancel"), ts, world.schema)
+    first = learned.rules.cases[0]
+    # one set test, not three "!=" tests
+    assert first.tests == (Test(("o", "status"), "in", frozenset({"unpaid", "paid"})),)
+
+
+def test_alternatives_listed():
+    world = parse(SHOP)
+    ts = [observe(world, shop_state(stock=3),
+                  Call("create_order", (("p", 1), ("qty", q), ("coupon", False)), caller=1))
+          for q in (1, 2, 3, 4)]
+    learned = learn_call(world.schema.call("create_order"), ts, world.schema)
+    # with stock always 3, a threshold on qty separates the same calls
+    assert (Test(("qty",), "<", 4),) in learned.alternatives[0]
+
+
+def test_deterministic():
+    world = parse(SHOP)
+    ts = cancel_transitions(world)
+    a = learn_call(world.schema.call("cancel"), ts, world.schema)
+    b = learn_call(world.schema.call("cancel"), list(ts), world.schema)
+    assert a == b
+
+
+def test_missing_record_is_left_to_the_engine():
+    world = parse(SHOP)
+    ts = cancel_transitions(world, statuses=("unpaid", "paid", "shipped"))
+    gone = observe(world, shop_state(), Call("cancel", (("o", 9),), caller=1))
+    assert gone.code == 404
+    learned = learn_call(world.schema.call("cancel"), ts + [gone], world.schema)
+    w2 = type(world)(world.schema, tuple(learned.rules if r.sig.name == "cancel" else r
+                                         for r in world.calls))
+    assert predicts(w2, gone)
+    assert all(len(ts) not in s for s in learned.support.values())
+
+
+def test_effect_candidates_list_every_explanation():
+    world = parse(SHOP)
+    t = observe(world, shop_state(stock=3),
+                Call("create_order", (("p", 1), ("qty", 2), ("coupon", False)), caller=1))
+    cands = effect_candidates(t, world.schema.call("create_order"), world.schema)
+    stock = next(c for c in cands if Effect("sub", ("p", "stock"), ("qty",)) in c)
+    assert Effect("sub", ("p", "stock"), 2) in stock
+    assert Effect("set", ("p", "stock"), 1) in stock
+    news = next(c for c in cands if any(e.kind == "new" for e in c))
+    assert all(e.type == "order" for e in news)
+
+
+def test_candidate_tests_hold_on_the_group():
+    world = parse(SHOP)
+    ts = cancel_transitions(world, statuses=("unpaid", "paid"))
+    sig = world.schema.call("cancel")
+    tests = test_candidates(ts, sig, world.schema)
+    assert Test(("o", "status"), "in", frozenset({"unpaid", "paid"})) in tests
+    assert Test(("u", "role"), "=", "customer") in tests
+    assert Test(("o", "status"), "!=", "shipped") in tests
+    assert len(tests) <= 300
+
+
+def test_learn_world_predicts_its_transitions():
+    world = parse(SHOP)
+    ts = cancel_transitions(world)
+    ts += [observe(world, shop_state(s), Call("ship", (("o", 1),), caller=u))
+           for s in STATUSES for u in (1, 2)]
+    learned_world, learned = learn_world(world.schema, ts, world.expects)
+    assert set(learned) == {c.name for c in world.schema.calls}
+    assert learned_world.expects == world.expects
+    assert all(predicts(learned_world, t) for t in ts)
+    assert learned["pay"].rules.cases[-1].tests == ()  # untried calls still have an else
+
+
+def test_learns_true_shop_cancel():
+    world = parse((SERVICES / "shop" / "true.flint").read_text())
+    ts = []
+    for status, items, coupon, caller in itertools.product(STATUSES, (1, 3), (None, 1), (1, 2, 3)):
+        st = {
+            "user": {1: {"role": "customer"}, 2: {"role": "customer"}, 3: {"role": "staff"}},
+            "product": {1: {"stock": 5, "active": True}},
+            "coupon": {1: {"uses_left": 2}},
+            "order": {1: {"status": status, "items": items, "product": 1, "customer": 1,
+                          "coupon": coupon}},
+        }
+        ts.append(observe(world, st, Call("cancel", (("o", 1),), caller=caller)))
+    before = Effort.cases
+    learned = learn_call(world.schema.call("cancel"), ts, world.schema)
+    assert Effort.cases > before
+    w2 = type(world)(world.schema, tuple(learned.rules if r.sig.name == "cancel" else r
+                                         for r in world.calls))
+    assert all(predicts(w2, t) for t in ts)
+
+
+NOTES = ("world w\nrecord user\n  role {a, b}\nrecord note\n  n int\n"
+         "call drop(note x) as user u\n  case x.n >= 2 -> 200, delete x\n  else -> 409\n"
+         "call ping() as user u\n  else -> 200\n")
+
+
+def test_learns_delete():
+    world = parse(NOTES)
+    ts = [observe(world, {"user": {1: {"role": "a"}}, "note": {1: {"n": n}}},
+                  Call("drop", (("x", 1),), caller=1)) for n in range(4)]
+    learned = learn_call(world.schema.call("drop"), ts, world.schema)
+    assert learned.rules.cases[0].effects == (Effect("delete", ("x",)),)
+    assert learned.rules.cases[0].code == 200
+
+
+def test_outcomes_no_test_can_tell_apart_are_folded():
+    world = parse(NOTES)
+    st = {"user": {1: {"role": "a"}}, "note": {}}
+    t = observe(world, st, Call("ping", (), caller=1))
+    flaky = Transition(t.call, t.before, 500, t.after, t.touched, 0, 1)
+    learned = learn_call(world.schema.call("ping"), [t, t, flaky], world.schema)
+    # the else is the only failing group; the 200s can't be told apart from it
+    assert [c.code for c in learned.rules.cases] == [500]
+    assert learned.support == {0: [2]} and learned.crashes == [0]

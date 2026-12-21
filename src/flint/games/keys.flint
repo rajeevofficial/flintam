@@ -1,0 +1,49 @@
+-- Keys: pick up a key (you turn pink), use it to open a door, reach the goal.
+game Keys
+layers background solid
+objects
+  floor  background 0
+  wall   solid 5
+  player solid 2
+  keyed  solid 6
+  key    solid 4
+  door   solid 9
+  goal   solid 3
+legend
+  . = floor
+  # = floor wall
+  P = floor player
+  K = floor key
+  D = floor door
+  G = floor goal
+rules
+  on move >: [ player | key ] -> [ | keyed ]
+  on move >: [ keyed | door ] -> [ | player ]
+  on move >: [ player | goal ] -> [ | player ]
+  on move >: [ keyed | goal ] -> [ | keyed ]
+  on move >: [ player | no solid ] -> [ | player ]
+  on move >: [ keyed | no solid ] -> [ | keyed ]
+win
+  no goal
+levels
+#######
+#P.K..#
+#####D#
+#G....#
+#######
+
+#########
+#P....D.#
+#.#####.#
+#K#####G#
+#########
+
+#########
+#K#P....#
+#.#.###D#
+#.D.#K#.#
+###.#.#.#
+#...#.D.#
+#.###.#G#
+#.....#.#
+#########

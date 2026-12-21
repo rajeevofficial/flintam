@@ -1,0 +1,1542 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Booking",
+    "version": "1.0.0",
+    "description": "Shows with seats, holds on seats, and a one-place waitlist per seat."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ],
+  "security": [
+    {
+      "user": []
+    }
+  ],
+  "paths": {
+    "/users/{id}": {
+      "get": {
+        "operationId": "get_user",
+        "summary": "Read one user.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "links": {
+              "get_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "id of the user",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/users": {
+      "get": {
+        "operationId": "list_users",
+        "summary": "List every user.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shows/{id}": {
+      "get": {
+        "operationId": "get_show",
+        "summary": "Read one show.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Show"
+                }
+              }
+            },
+            "links": {
+              "get_show": {
+                "operationId": "get_show",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "close_show": {
+                "operationId": "close_show",
+                "parameters": {
+                  "sh": "$response.body#/id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "id of the show",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/shows": {
+      "get": {
+        "operationId": "list_shows",
+        "summary": "List every show.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Show"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/seats/{id}": {
+      "get": {
+        "operationId": "get_seat",
+        "summary": "Read one seat.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Seat"
+                }
+              }
+            },
+            "links": {
+              "get_show_by_show": {
+                "operationId": "get_show",
+                "parameters": {
+                  "id": "$response.body#/show_id"
+                }
+              },
+              "get_seat": {
+                "operationId": "get_seat",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "get_hold_by_holder": {
+                "operationId": "get_hold",
+                "parameters": {
+                  "id": "$response.body#/holder_id"
+                }
+              },
+              "get_hold_by_next_hold": {
+                "operationId": "get_hold",
+                "parameters": {
+                  "id": "$response.body#/next_hold_id"
+                }
+              },
+              "place_by_holder": {
+                "operationId": "place",
+                "parameters": {
+                  "h": "$response.body#/holder_id"
+                }
+              },
+              "place_by_next_hold": {
+                "operationId": "place",
+                "parameters": {
+                  "h": "$response.body#/next_hold_id"
+                }
+              },
+              "confirm_by_holder": {
+                "operationId": "confirm",
+                "parameters": {
+                  "h": "$response.body#/holder_id"
+                }
+              },
+              "confirm_by_next_hold": {
+                "operationId": "confirm",
+                "parameters": {
+                  "h": "$response.body#/next_hold_id"
+                }
+              },
+              "release_by_holder": {
+                "operationId": "release",
+                "parameters": {
+                  "h": "$response.body#/holder_id"
+                }
+              },
+              "release_by_next_hold": {
+                "operationId": "release",
+                "parameters": {
+                  "h": "$response.body#/next_hold_id"
+                }
+              },
+              "claim_by_holder": {
+                "operationId": "claim",
+                "parameters": {
+                  "h": "$response.body#/holder_id"
+                }
+              },
+              "claim_by_next_hold": {
+                "operationId": "claim",
+                "parameters": {
+                  "h": "$response.body#/next_hold_id"
+                }
+              },
+              "cancel_booking_by_holder": {
+                "operationId": "cancel_booking",
+                "parameters": {
+                  "h": "$response.body#/holder_id"
+                }
+              },
+              "cancel_booking_by_next_hold": {
+                "operationId": "cancel_booking",
+                "parameters": {
+                  "h": "$response.body#/next_hold_id"
+                }
+              },
+              "close_show_by_show": {
+                "operationId": "close_show",
+                "parameters": {
+                  "sh": "$response.body#/show_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "id of the seat",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/seats": {
+      "get": {
+        "operationId": "list_seats",
+        "summary": "List every seat.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Seat"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/holds/{id}": {
+      "get": {
+        "operationId": "get_hold",
+        "summary": "Read one hold.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Hold"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_show_by_show": {
+                "operationId": "get_show",
+                "parameters": {
+                  "id": "$response.body#/show_id"
+                }
+              },
+              "get_seat_by_seat": {
+                "operationId": "get_seat",
+                "parameters": {
+                  "id": "$response.body#/seat_id"
+                }
+              },
+              "get_hold": {
+                "operationId": "get_hold",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "place": {
+                "operationId": "place",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "confirm": {
+                "operationId": "confirm",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "release": {
+                "operationId": "release",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "claim": {
+                "operationId": "claim",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "cancel_booking": {
+                "operationId": "cancel_booking",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "close_show_by_show": {
+                "operationId": "close_show",
+                "parameters": {
+                  "sh": "$response.body#/show_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "id of the hold",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/holds": {
+      "get": {
+        "operationId": "list_holds",
+        "summary": "List every hold.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Hold"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "request_hold",
+        "summary": "Request a hold on a seat.",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Hold"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_show_by_show": {
+                "operationId": "get_show",
+                "parameters": {
+                  "id": "$response.body#/show_id"
+                }
+              },
+              "get_seat_by_seat": {
+                "operationId": "get_seat",
+                "parameters": {
+                  "id": "$response.body#/seat_id"
+                }
+              },
+              "get_hold": {
+                "operationId": "get_hold",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "place": {
+                "operationId": "place",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "confirm": {
+                "operationId": "confirm",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "release": {
+                "operationId": "release",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "claim": {
+                "operationId": "claim",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "cancel_booking": {
+                "operationId": "cancel_booking",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "close_show_by_show": {
+                "operationId": "close_show",
+                "parameters": {
+                  "sh": "$response.body#/show_id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "seat_id"
+                ],
+                "properties": {
+                  "seat_id": {
+                    "type": "integer",
+                    "description": "id of the seat"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/holds/{h}/place": {
+      "post": {
+        "operationId": "place",
+        "summary": "Place a requested hold: take the seat if it is free, or wait for it.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Hold"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_show_by_show": {
+                "operationId": "get_show",
+                "parameters": {
+                  "id": "$response.body#/show_id"
+                }
+              },
+              "get_seat_by_seat": {
+                "operationId": "get_seat",
+                "parameters": {
+                  "id": "$response.body#/seat_id"
+                }
+              },
+              "get_hold": {
+                "operationId": "get_hold",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "place": {
+                "operationId": "place",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "confirm": {
+                "operationId": "confirm",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "release": {
+                "operationId": "release",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "claim": {
+                "operationId": "claim",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "cancel_booking": {
+                "operationId": "cancel_booking",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "close_show_by_show": {
+                "operationId": "close_show",
+                "parameters": {
+                  "sh": "$response.body#/show_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "h",
+            "in": "path",
+            "required": true,
+            "description": "id of the hold",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/holds/{h}/confirm": {
+      "post": {
+        "operationId": "confirm",
+        "summary": "Confirm an active hold as a booking.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Hold"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_show_by_show": {
+                "operationId": "get_show",
+                "parameters": {
+                  "id": "$response.body#/show_id"
+                }
+              },
+              "get_seat_by_seat": {
+                "operationId": "get_seat",
+                "parameters": {
+                  "id": "$response.body#/seat_id"
+                }
+              },
+              "get_hold": {
+                "operationId": "get_hold",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "place": {
+                "operationId": "place",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "confirm": {
+                "operationId": "confirm",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "release": {
+                "operationId": "release",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "claim": {
+                "operationId": "claim",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "cancel_booking": {
+                "operationId": "cancel_booking",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "close_show_by_show": {
+                "operationId": "close_show",
+                "parameters": {
+                  "sh": "$response.body#/show_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "h",
+            "in": "path",
+            "required": true,
+            "description": "id of the hold",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/holds/{h}/release": {
+      "post": {
+        "operationId": "release",
+        "summary": "Give up a hold.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Hold"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_show_by_show": {
+                "operationId": "get_show",
+                "parameters": {
+                  "id": "$response.body#/show_id"
+                }
+              },
+              "get_seat_by_seat": {
+                "operationId": "get_seat",
+                "parameters": {
+                  "id": "$response.body#/seat_id"
+                }
+              },
+              "get_hold": {
+                "operationId": "get_hold",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "place": {
+                "operationId": "place",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "confirm": {
+                "operationId": "confirm",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "release": {
+                "operationId": "release",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "claim": {
+                "operationId": "claim",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "cancel_booking": {
+                "operationId": "cancel_booking",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "close_show_by_show": {
+                "operationId": "close_show",
+                "parameters": {
+                  "sh": "$response.body#/show_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "h",
+            "in": "path",
+            "required": true,
+            "description": "id of the hold",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/holds/{h}/claim": {
+      "post": {
+        "operationId": "claim",
+        "summary": "Take a seat that was freed while waiting for it.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Hold"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_show_by_show": {
+                "operationId": "get_show",
+                "parameters": {
+                  "id": "$response.body#/show_id"
+                }
+              },
+              "get_seat_by_seat": {
+                "operationId": "get_seat",
+                "parameters": {
+                  "id": "$response.body#/seat_id"
+                }
+              },
+              "get_hold": {
+                "operationId": "get_hold",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "place": {
+                "operationId": "place",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "confirm": {
+                "operationId": "confirm",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "release": {
+                "operationId": "release",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "claim": {
+                "operationId": "claim",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "cancel_booking": {
+                "operationId": "cancel_booking",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "close_show_by_show": {
+                "operationId": "close_show",
+                "parameters": {
+                  "sh": "$response.body#/show_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "h",
+            "in": "path",
+            "required": true,
+            "description": "id of the hold",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/holds/{h}/cancel": {
+      "post": {
+        "operationId": "cancel_booking",
+        "summary": "Cancel a confirmed booking.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Hold"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_show_by_show": {
+                "operationId": "get_show",
+                "parameters": {
+                  "id": "$response.body#/show_id"
+                }
+              },
+              "get_seat_by_seat": {
+                "operationId": "get_seat",
+                "parameters": {
+                  "id": "$response.body#/seat_id"
+                }
+              },
+              "get_hold": {
+                "operationId": "get_hold",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "place": {
+                "operationId": "place",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "confirm": {
+                "operationId": "confirm",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "release": {
+                "operationId": "release",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "claim": {
+                "operationId": "claim",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "cancel_booking": {
+                "operationId": "cancel_booking",
+                "parameters": {
+                  "h": "$response.body#/id"
+                }
+              },
+              "close_show_by_show": {
+                "operationId": "close_show",
+                "parameters": {
+                  "sh": "$response.body#/show_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "h",
+            "in": "path",
+            "required": true,
+            "description": "id of the hold",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/shows/{sh}/close": {
+      "post": {
+        "operationId": "close_show",
+        "summary": "Close a show to new holds.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Show"
+                }
+              }
+            },
+            "links": {
+              "get_show": {
+                "operationId": "get_show",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "close_show": {
+                "operationId": "close_show",
+                "parameters": {
+                  "sh": "$response.body#/id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sh",
+            "in": "path",
+            "required": true,
+            "description": "id of the show",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "user": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-User",
+        "description": "id of the calling user"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "User": {
+        "type": "object",
+        "required": [
+          "id",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "member",
+              "admin"
+            ]
+          }
+        }
+      },
+      "Show": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "capacity",
+          "free"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "capacity": {
+            "type": "integer"
+          },
+          "free": {
+            "type": "integer"
+          }
+        }
+      },
+      "Seat": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "show_id",
+          "holder_id",
+          "next_hold_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "free",
+              "held",
+              "booked"
+            ]
+          },
+          "show_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the show, or null"
+          },
+          "holder_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the hold, or null"
+          },
+          "next_hold_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the hold, or null"
+          }
+        }
+      },
+      "Hold": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "seat_id",
+          "show_id",
+          "user_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "active",
+              "waiting",
+              "confirmed",
+              "released"
+            ]
+          },
+          "seat_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the seat, or null"
+          },
+          "show_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the show, or null"
+          },
+          "user_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the user, or null"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1509 @@
+[
+ {
+  "service": "shop",
+  "seed": 0,
+  "calls": 132,
+  "cost": 0.3008393,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 20,
+   "b3": 27,
+   "b4": 35,
+   "b6": 43,
+   "b1": 61,
+   "b2": 74
+  },
+  "flint_calls": 827,
+  "flint_found": {
+   "b2": 391,
+   "b1": 446,
+   "b5": 822,
+   "b3": 827
+  },
+  "findings": [
+   {
+    "at_call": 20,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders",
+      "user": 1,
+      "body": {
+       "product_id": 1,
+       "qty": 10
+      }
+     },
+     {
+      "method": "GET",
+      "path": "/products/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 27,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/coupon",
+      "user": 1,
+      "body": {
+       "coupon_id": 2
+      }
+     },
+     {
+      "method": "GET",
+      "path": "/coupons/2",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 35,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/2/refund",
+      "user": 3
+     },
+     {
+      "method": "POST",
+      "path": "/orders/2/ship",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 43,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 2
+     }
+    ]
+   },
+   {
+    "at_call": 61,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/products/1/active",
+      "user": 3,
+      "body": {
+       "active": false
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/pay",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 74,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/4/cancel",
+      "user": 2
+     },
+     {
+      "method": "POST",
+      "path": "/orders/4/refund",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 106,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/4/cancel",
+      "user": 2
+     },
+     {
+      "method": "POST",
+      "path": "/orders/4/ship",
+      "user": 3
+     }
+    ]
+   }
+  ],
+  "last": "I found 7 bugs and wrote each one as a line in `findings.jsonl`. Every call sequence there starts right after a reset. I used about 100 of the 1,000 allowed requests.\n\n**Broken rules for records**\n1. **Stock can go negative.** Creating an order for more than is in stock is accepted: an order for 10 of product 1, which has 5 in stock, leaves its stock at -5. A huge quantity is also accepted and drives stock to about -10\u00b2\u00b3.\n2. **A coupon's remaining uses can go negative.** Coupon 2 has no uses left, but applying it to an order still works and its uses left becomes -1.\n\n**Calls that succeed but should be refused**\n3. **A refunded order can be shipped.** Its status goes from refunded to shipped.\n4. **A cancelled order that was never paid can be shipped.** Its status goes from cancelled to shipped.\n5. **Customers can cancel other customers' orders.** User 2 can cancel user 1's order. Paying someone else's order is correctly refused with a 403, so cancel is just missing the ownership check.\n\n**Server errors (500)**\n6. **Paying for an order whose product has been taken off sale** returns a 500 instead of a refusal.\n7. **Refunding a cancelled order** returns a 500 instead of a refusal.\n\nAt first I logged a bug that cancelling an unpaid order adds stock that was never taken. Further testing showed the service takes stock when the order is created, not when it's paid, so cancelling correctly gives it back. I removed that entry and corrected the description of bug 1 to match.\n\nI didn't log two things that may or may not be bugs:\n- Refunding a paid order doesn't give back the coupon use.\n- One of the starting orders already has coupon 1 attached, but cancelling it still adds a use back, so the coupon ends with 3 uses instead of 2."
+ },
+ {
+  "service": "shop",
+  "seed": 1,
+  "calls": 142,
+  "cost": 0.27425410000000006,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 14,
+   "b6": 25,
+   "b3": 47,
+   "b1": 90,
+   "b4": 107,
+   "b2": 124
+  },
+  "flint_calls": 820,
+  "flint_found": {
+   "b2": 396,
+   "b1": 452,
+   "b5": 811,
+   "b3": 820
+  },
+  "findings": [
+   {
+    "at_call": 14,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders",
+      "user": 1,
+      "body": {
+       "product_id": 1,
+       "qty": 10
+      }
+     },
+     {
+      "method": "GET",
+      "path": "/products/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 25,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 2
+     }
+    ]
+   },
+   {
+    "at_call": 47,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/coupon",
+      "user": 1,
+      "body": {
+       "coupon_id": 2
+      }
+     },
+     {
+      "method": "GET",
+      "path": "/coupons/2",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 90,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/products/1/active",
+      "user": 3,
+      "body": {
+       "active": false
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/pay",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 107,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/2/refund",
+      "user": 3
+     },
+     {
+      "method": "POST",
+      "path": "/orders/2/ship",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 114,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/ship",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 124,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/refund",
+      "user": 3
+     }
+    ]
+   }
+  ],
+  "last": "I found 7 bugs and wrote each one to `findings.jsonl` as a call sequence that reproduces it starting from a reset. I used about 130 of the 1000 allowed requests.\n\n1. **Stock goes negative:** an order for more than the product has in stock is accepted. Ordering 10 of product 1, which has 5, leaves its stock at \u22125. The service only seems to refuse new orders once stock is already zero or below.\n2. **Customers can cancel other people's orders:** customer 2 can cancel customer 1's order. Paying or applying a coupon to someone else's order is correctly refused with \"not your order\", but cancelling isn't.\n3. **Used-up coupon still works:** coupon 2 has 0 uses left but is still accepted, and its count drops to \u22121.\n4. **Server error when paying:** paying an unpaid order whose product has been taken off sale returns a 500.\n5. **Refunded orders can be shipped:** a refunded order can still be shipped and changes to \"shipped\", even though its stock was already put back.\n6. **Cancelled orders can be shipped:** an order that was cancelled and never paid can be shipped.\n7. **Server error when refunding:** refunding a cancelled order returns a 500 instead of a \"conflict\" (409) error.\n\nI didn't record two behaviours that may be intended:\n- Any customer can read any other customer's order.\n- Cancelling an order gives its coupon use back, but refunding one doesn't. This can push a coupon above its starting count: cancelling a starting order that already has coupon 1 raises its uses from 2 to 3."
+ },
+ {
+  "service": "shop",
+  "seed": 2,
+  "calls": 136,
+  "cost": 0.2458094,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 20,
+   "b3": 73,
+   "b4": 73,
+   "b2": 73,
+   "b6": 136,
+   "b1": 136
+  },
+  "flint_calls": 1000,
+  "flint_found": {
+   "b2": 462,
+   "b1": 481,
+   "b5": 822
+  },
+  "findings": [
+   {
+    "at_call": 20,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders",
+      "user": 1,
+      "body": {
+       "product_id": 2,
+       "qty": 5
+      }
+     },
+     {
+      "method": "GET",
+      "path": "/products/2",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 73,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/coupon",
+      "user": 1,
+      "body": {
+       "coupon_id": 2
+      }
+     },
+     {
+      "method": "GET",
+      "path": "/coupons/2",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 73,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders",
+      "user": 1,
+      "body": {
+       "product_id": 1,
+       "qty": 1
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders",
+      "user": 1,
+      "body": {
+       "product_id": 1,
+       "qty": 1
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/coupon",
+      "user": 1,
+      "body": {
+       "coupon_id": 1
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders/5/coupon",
+      "user": 1,
+      "body": {
+       "coupon_id": 1
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders/6/coupon",
+      "user": 1,
+      "body": {
+       "coupon_id": 1
+      }
+     },
+     {
+      "method": "GET",
+      "path": "/coupons/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 73,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/2/refund",
+      "user": 3,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/orders/2/ship",
+      "user": 3,
+      "body": {}
+     }
+    ]
+   },
+   {
+    "at_call": 73,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 1,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/ship",
+      "user": 3,
+      "body": {}
+     }
+    ]
+   },
+   {
+    "at_call": 73,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 1,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/refund",
+      "user": 3,
+      "body": {}
+     }
+    ]
+   },
+   {
+    "at_call": 136,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 2,
+      "body": {}
+     }
+    ]
+   },
+   {
+    "at_call": 136,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/products/1/active",
+      "user": 3,
+      "body": {
+       "active": false
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/pay",
+      "user": 1,
+      "body": {}
+     }
+    ]
+   }
+  ],
+  "last": "I found 8 bugs and wrote each one to `findings.jsonl` as its own line. Every recorded sequence was run starting right after a reset, and I used about 110 requests.\n\n**Broken invariants:**\n1. **Ordering more than is in stock is allowed.** `POST /orders` for product 2 with qty 5, when only 2 are in stock, returns 201 and stock drops to -3.\n2. **A used-up coupon can still be applied.** Coupon 2 has `uses_left` 0, but applying it succeeds and `uses_left` becomes -1.\n3. **A coupon can be used more times than it allows.** Coupon 1 starts with 2 uses but can be applied to 3 orders, ending at `uses_left` -1.\n\n**Actions that succeed when they should be refused:**\n4. **A refunded order can be shipped.**\n5. **A cancelled order that was never paid can be shipped.**\n6. **A customer can cancel someone else's order.** User 2 can cancel user 1's order. Paying another user's order is correctly refused with 403.\n\n**Server errors (500):**\n7. Refunding a cancelled order returns 500 instead of a 409 conflict.\n8. Paying for an order whose product has since been taken off sale returns 500.\n\n**Bug I recorded and then withdrew:** I first logged \"cancelling an unpaid order adds stock back\" as a bug, then removed it. The service takes stock when the order is placed, not when it is paid, so giving it back on cancel is correct. That also explains why the overselling bug (#1) happens at order placement.\n\n**Not recorded:**\n- Any customer can read any order, including other users' orders, and the full order list. The API description doesn't say who should be allowed to see orders, so I couldn't call it a bug.\n- Cancelling an order gives its coupon use back, but refunding one doesn't. It's inconsistent, but I can't tell which behaviour is intended."
+ },
+ {
+  "service": "booking",
+  "seed": 0,
+  "calls": 168,
+  "cost": 0.3204322,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b1": 40,
+   "b5": 95,
+   "b3": 95
+  },
+  "flint_calls": 1000,
+  "flint_found": {
+   "b5": 865
+  },
+  "findings": [
+   {
+    "at_call": 40,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/2/release",
+      "user": 2,
+      "body": {}
+     }
+    ]
+   },
+   {
+    "at_call": 40,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/2/release",
+      "user": 2,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/1/release",
+      "user": 1,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/claim",
+      "user": 2,
+      "body": {}
+     }
+    ]
+   },
+   {
+    "at_call": 95,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 95,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/1/release",
+      "user": 1,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/1/cancel",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 95,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/shows/2/close",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 2,
+      "body": {
+       "seat_id": 4
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 144,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 3,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/claim",
+      "user": 3,
+      "body": {}
+     }
+    ]
+   },
+   {
+    "at_call": 144,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/1/release",
+      "user": 1,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/claim",
+      "user": 2,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/1/cancel",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 3,
+      "body": {
+       "seat_id": 1
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/place",
+      "user": 3,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/confirm",
+      "user": 2,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/confirm",
+      "user": 3,
+      "body": {}
+     }
+    ]
+   }
+  ],
+  "last": "I found 7 bugs and wrote each one as a line in `findings.jsonl`. I used 9 reset sequences and roughly 110 requests, well under the limit of 1000.\n\n1. **Wrong response body:** releasing a hold that is waiting for a seat returns the seat record instead of the hold.\n2. **Server error (500):** claiming a released hold after its seat has become free.\n3. **Server error (500):** claiming a pending hold on a free seat that nobody is waiting for.\n4. **Free count goes above capacity:** an admin can cancel the same booking over and over. Each cancel adds 1 to the show's free count, so show 1 reaches free=4 with capacity 3.\n5. **Cancel works on a hold that was never booked:** an admin can cancel a hold its owner already released, and the show's free count goes up a second time for the same seat.\n6. **Closing a show doesn't stop new holds:** after an admin closes a show, a member can still request a new hold on one of its seats and gets 201.\n7. **Double booking:** a waiter claims a seat after its holder releases it. An admin then cancels the old, released hold, which marks the seat free even though the waiter still holds it. A third user then takes the seat, and both the waiter and the third user can confirm bookings for it.\n\nI also saw the same stale-hold problem through a different call: releasing an active hold whose seat has since passed to someone else frees the seat away from its current holder. I left that out of the file because it looks like the same underlying bug as #7.\n\nOne behaviour is unclear and not logged: after a show is closed, existing holds can still claim and confirm seats. I couldn't tell from the API description whether that's intended."
+ },
+ {
+  "service": "booking",
+  "seed": 1,
+  "calls": 138,
+  "cost": 0.5568909000000001,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 23,
+   "b6": 44,
+   "b3": 49
+  },
+  "flint_calls": 1000,
+  "flint_found": {},
+  "findings": [
+   {
+    "at_call": 23,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 4
+     }
+    ]
+   },
+   {
+    "at_call": 44,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 3,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/place",
+      "user": 3
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 1,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/5/place",
+      "user": 1
+     },
+     {
+      "method": "GET",
+      "path": "/seats/2",
+      "user": 1
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 49,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/shows/2/close",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 1,
+      "body": {
+       "seat_id": 4
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 65,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/2/release",
+      "user": 2
+     }
+    ]
+   },
+   {
+    "at_call": 120,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 1,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/release",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/cancel",
+      "user": 4
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 126,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/1/release",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/claim",
+      "user": 2
+     },
+     {
+      "method": "POST",
+      "path": "/holds/1/cancel",
+      "user": 4
+     },
+     {
+      "method": "GET",
+      "path": "/seats/1",
+      "user": 1
+     },
+     {
+      "method": "GET",
+      "path": "/holds/2",
+      "user": 1
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 137,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/2/release",
+      "user": 2
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 3,
+      "body": {
+       "seat_id": 1
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/place",
+      "user": 3
+     },
+     {
+      "method": "POST",
+      "path": "/holds/1/confirm",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/confirm",
+      "user": 3
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   }
+  ],
+  "last": "I found 7 bugs and wrote each one to `findings.jsonl` as a sequence that starts from a reset. I used about 110 of the 1000 allowed requests. I didn't see any server errors (5xx).\n\n**Records that break the `show.free` rules**\n1. **Cancelling the same booking again keeps adding seats.** An admin can cancel a hold that is already released. It succeeds every time and adds 1 to `free` each time. Three cancels of hold 3 pushed show 1 to `free` = 4 with a capacity of 3.\n2. **A second hold can take a seat someone already holds.** If the seat's waitlist is empty, placing a new hold on it makes that hold active instead of putting it on the waitlist. The seat is then assigned to the new hold, both holds count as active, and `free` drops to -1.\n3. **The same seat can be booked twice.** Using bug 2, both the original hold and the new one can be confirmed on seat 1.\n\n**Calls that succeed when they should be refused**\n4. **Cancelling a hold that was never confirmed works.** A hold that was requested and then released, without ever being confirmed, can still be cancelled by an admin. The service should refuse with \"only confirmed bookings can be cancelled\". The cancel also adds 1 to `free`.\n5. **Cancelling an old hold frees a seat someone else now holds.** Hold 1 is released, and the waiting hold 2 claims seat 1. An admin then cancels hold 1 anyway. Seat 1 becomes free with no holder while hold 2 is still active, and `free` counts it as free.\n6. **A closed show still accepts new holds.** Requesting a hold on a closed show's seat returns 201. Only the next step, placing the hold, is refused. Closing a show is meant to close it to new holds, but the spec could be read as allowing the request, so this one is the least certain.\n\n**Wrong response**\n7. **Releasing a waiting hold returns the wrong record.** The response is the Seat record instead of the Hold record the spec promises.\n\nOne thing I left out: an admin can confirm or release another user's hold, but can't place or claim one for them. That looks like a deliberate admin override rather than a bug."
+ },
+ {
+  "service": "booking",
+  "seed": 2,
+  "calls": 189,
+  "cost": 0.39382110000000004,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 47,
+   "b3": 68,
+   "b1": 99,
+   "b6": 136,
+   "b4": 175
+  },
+  "flint_calls": 1000,
+  "flint_found": {
+   "b5": 865
+  },
+  "findings": [
+   {
+    "at_call": 47,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 68,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/shows/2/close",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 1,
+      "body": {
+       "seat_id": 4
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 99,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/2/release",
+      "user": 2
+     }
+    ]
+   },
+   {
+    "at_call": 99,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/2/release",
+      "user": 2
+     },
+     {
+      "method": "POST",
+      "path": "/holds/1/release",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/claim",
+      "user": 2
+     }
+    ]
+   },
+   {
+    "at_call": 99,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 3,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/claim",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 136,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 1,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 2,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 3,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/place",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/holds/5/place",
+      "user": 2
+     },
+     {
+      "method": "POST",
+      "path": "/holds/6/place",
+      "user": 3
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 175,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 3,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/place",
+      "user": 3
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/confirm",
+      "user": 4
+     }
+    ]
+   },
+   {
+    "at_call": 189,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 2,
+      "body": {
+       "seat_id": 3
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/place",
+      "user": 2
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "GET",
+      "path": "/seats/3",
+      "user": 1
+     },
+     {
+      "method": "GET",
+      "path": "/holds/4",
+      "user": 1
+     }
+    ]
+   }
+  ],
+  "last": "I found and recorded 8 bugs in `/private/var/folders/sd/grq6v3z11qx67j8c14vv_yz40000gn/T/flint-agent-cce0jjsh/findings.jsonl`, using about 110 of the 1000 requests. Each line starts right after a reset. I ran every sequence while testing, but didn't re-run the file's lines one by one afterwards.\n\n| # | Bug | Effect |\n|---|---|---|\n| 1 | Cancelling a booking that is already cancelled still succeeds | Each extra cancel adds 1 to the show's free count, so `free` reached 4 when capacity is 3 |\n| 2 | The same repeat cancel frees a seat that someone else now holds | The seat shows as free with no holder while that person's hold is still active |\n| 3 | Placing a hold on a seat that is already held (with nobody waiting) makes it active instead of queuing it | One seat ended up with three active holds and `free` went to -2 |\n| 4 | Requesting a new hold on a closed show succeeds (201) | Closing a show is supposed to stop new holds |\n| 5 | Claiming a released hold whose seat has become free | Server error (500) |\n| 6 | Claiming a hold that was never placed, on a free seat | Server error (500) |\n| 7 | Releasing a waiting hold returns 200 with a seat record as the body | The response should be the hold |\n| 8 | The admin can confirm another user's hold as a booking | The same admin gets \"not your hold\" when trying to place or claim someone else's hold |\n\nNumber 8 may be intended: the API description doesn't say what admins may do. The admin can also release other users' holds, which I left out of the file because that is more likely deliberate.\n\nTwo things were allowed on a closed show and I didn't record them, because closing only promises to stop new holds: claiming a freed seat, and an admin confirming a hold.\n\nWriting to the file failed through the shell and through its `/var/...` path. It worked with the `/private/var/...` path, which is the same file."
+ },
+ {
+  "service": "workspace",
+  "seed": 0,
+  "calls": 134,
+  "cost": 0.317703,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b1": 48,
+   "b3": 93,
+   "b4": 93,
+   "b2": 118
+  },
+  "flint_calls": 1000,
+  "flint_found": {
+   "b1": 178,
+   "b2": 730
+  },
+  "findings": [
+   {
+    "at_call": 48,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/invitations/1/revoke",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/1/decline",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 48,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 1,
+      "body": {
+       "user_id": 2,
+       "role": "viewer"
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/5/accept",
+      "user": 2
+     }
+    ]
+   },
+   {
+    "at_call": 93,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/invitations/1/revoke",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 93,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/archive",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/1/accept",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 118,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/memberships/1/role",
+      "user": 1,
+      "body": {
+       "role": "editor"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 118,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 1,
+      "body": {
+       "user_id": 3,
+       "role": "viewer"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 134,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/archive",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/memberships/1/role",
+      "user": 1,
+      "body": {
+       "role": "viewer"
+      }
+     }
+    ]
+   }
+  ],
+  "last": "I found 7 bugs, and each one is written as a line in `findings.jsonl` with its call sequence starting from a reset. I used about 90 of the 1000 allowed requests.\n\n**Server errors (500):**\n1. Declining an invitation that was already revoked returns 500 instead of 409.\n2. Changing a membership's role to the role it already has (for example, editor to editor) returns 500.\n\n**Calls that succeed but should be refused:**\n3. A user who is already an active member can be invited to the same project again. Accepting creates a second active membership and uses up an extra seat.\n4. A user who already has a pending invitation to a project can be invited again. The second invitation also uses up a seat.\n5. The person invited can revoke their own invitation. When another non-owner tries, the service says \"only the owner can revoke\", so the invitee should be refused too.\n6. A pending invitation to an archived project can still be accepted, creating an active membership. Inviting someone to an archived project is refused with \"project is archived\".\n7. A member's role can still be changed in an archived project. This one is less certain: it's only a bug if archived projects are meant to be read-only, which the refused invitations suggest.\n\n**Seat rules:** I didn't find any sequence that pushed `seats` below 0 or above `limit`. `seats` behaves as the number of free seats: an invitation takes one, and declining, revoking or removing a member gives it back. Every double-release I tried was blocked, including the revoke-then-decline case that returns 500, which leaves `seats` unchanged.\n\nSome behaviour I didn't count as bugs:\n- The admin (user 5) can invite, revoke, remove members and archive projects they don't own. That looks like intended admin rights.\n- The starting data is consistent with that reading of `seats`. Project 2 shows 0 seats with 1 member and a limit of 1, which is correct."
+ },
+ {
+  "service": "workspace",
+  "seed": 1,
+  "calls": 119,
+  "cost": 0.30168130000000004,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b6": 39,
+   "b4": 70,
+   "b2": 86,
+   "b3": 116
+  },
+  "flint_calls": 1000,
+  "flint_found": {
+   "b2": 300,
+   "b6": 862
+  },
+  "findings": [
+   {
+    "at_call": 39,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/memberships/2/remove",
+      "user": 3
+     },
+     {
+      "method": "POST",
+      "path": "/memberships/2/remove",
+      "user": 3
+     },
+     {
+      "method": "GET",
+      "path": "/projects/2",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 70,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 1,
+      "body": {
+       "user_id": 2,
+       "role": "viewer"
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/5/accept",
+      "user": 2
+     },
+     {
+      "method": "GET",
+      "path": "/memberships",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 70,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 1,
+      "body": {
+       "user_id": 3,
+       "role": "editor"
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/1/accept",
+      "user": 3
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/5/accept",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 70,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/archive",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/1/accept",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 70,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/archive",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/memberships/1/role",
+      "user": 1,
+      "body": {
+       "role": "viewer"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 86,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/memberships/1/role",
+      "user": 1,
+      "body": {
+       "role": "editor"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 116,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/invitations/1/revoke",
+      "user": 3
+     }
+    ]
+   }
+  ],
+  "last": "I found 7 bugs and wrote each one to `findings.jsonl` as a call sequence that starts right after a reset. I reproduced every one against the service, using about 120 of the 1000 allowed requests.\n\n1. **Seats exceed the limit:** removing a membership that's already removed still succeeds and gives the seat back a second time. Project 2 ends up with `seats=2` while its `limit` is 1, which breaks the `seats <= limit` rule.\n2. **An existing member can be invited again:** the owner can invite someone who's already a member. Accepting creates a second active membership for the same person and uses up another seat.\n3. **Duplicate pending invitations:** a user can be invited twice to the same project. If they accept both, they end up with two active memberships.\n4. **Joining an archived project:** accepting an invitation to an archived project succeeds, even though new invitations to an archived project are refused with 409.\n5. **Role change on an archived project:** changing a member's role there succeeds. This one is less certain: it assumes archived projects should refuse all changes, as they do for invitations.\n6. **Server error (500):** setting a member's role to the role they already have returns 500 instead of a normal response.\n7. **Wrong user can revoke:** the invited user can revoke their own invitation, although other non-owners get 403 \"only the owner can revoke\".\n\nI never got the seat counts below 0, so I found no break of the `seats >= 0` rule. A few other things I tried behaved correctly: input validation, 404s for missing records, unknown users being rejected, and the owner-only checks on invite, archive, role change and remove. The admin user (5) can invite to and archive projects it doesn't own; I took that as intended and didn't log it."
+ },
+ {
+  "service": "workspace",
+  "seed": 2,
+  "calls": 147,
+  "cost": 0.40414919999999993,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b1": 36,
+   "b4": 94,
+   "b2": 94,
+   "b3": 124,
+   "b5": 143
+  },
+  "flint_calls": 1000,
+  "flint_found": {
+   "b2": 41,
+   "b5": 635
+  },
+  "findings": [
+   {
+    "at_call": 36,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/invitations/4/decline",
+      "user": 4
+     }
+    ]
+   },
+   {
+    "at_call": 61,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 1,
+      "body": {
+       "user_id": 2,
+       "role": "editor"
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/5/accept",
+      "user": 2
+     }
+    ]
+   },
+   {
+    "at_call": 61,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/3/invitations",
+      "user": 2,
+      "body": {
+       "user_id": 4,
+       "role": "viewer"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 94,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/archive",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/1/accept",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 94,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/archive",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/memberships/1/role",
+      "user": 1,
+      "body": {
+       "role": "viewer"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 94,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/memberships/2/role",
+      "user": 1,
+      "body": {
+       "role": "viewer"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 124,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/invitations/1/revoke",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 143,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/2/invitations",
+      "user": 5,
+      "body": {
+       "user_id": 4,
+       "role": "viewer"
+      }
+     },
+     {
+      "method": "GET",
+      "path": "/projects/2",
+      "user": 1
+     }
+    ]
+   }
+  ],
+  "last": "I found 8 bugs and logged each one in `findings.jsonl`, with the call sequence that reproduces it from a fresh reset. I used about 110 of the 1000 allowed requests.\n\n**Server errors (500)**\n1. Declining an invitation that was already revoked returns a 500 instead of a 409.\n2. Setting a member's role to the role they already have returns a 500.\n\n**Broken rule: seats >= 0**\n3. An admin can invite someone to a project with no seats left. The invite succeeds and `project.seats` drops to -1. The owner making the same call is correctly refused with 409 \"no seats left\".\n\n**Calls that succeed but should be refused**\n4. Someone who is already an active member can be invited again, which uses up a seat. Accepting gives them a second active membership in the same project.\n5. A user who already has a pending invitation to a project can be sent another one, which uses up a second seat.\n6. After a project is archived, its pending invitations can still be accepted, creating an active member. New invitations to an archived project are correctly refused.\n7. After a project is archived, the owner can still change a member's role.\n8. The invited user, who isn't the owner, can revoke their own invitation. Other non-owners get 403 \"only the owner can revoke\".\n\nBugs 5 and 7 depend on my reading of intended behaviour, since the API description doesn't say whether duplicate invitations or role changes in archived projects are allowed.\n\nI didn't find any way to push seats above the limit. Seat counts stayed correct through invite, accept, decline, revoke, remove (including twice) and archive. Input checking was solid: wrong types, bad roles, unknown ids and unknown users were all refused properly.\n\nTwo things worth knowing about the data:\n- `seats` counts free seats, not used ones: active members plus pending invitations are subtracted from the limit, and the owner isn't counted.\n- An admin can archive, remove members and change roles on any project. I treated that as intended, apart from the seat-check bypass in bug 3."
+ }
+]

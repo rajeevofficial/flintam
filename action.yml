@@ -1,0 +1,85 @@
+name: FlintAM diff
+description: Replay the tries behind behaviour.flint against your service and show every rule that changed, before and after.
+author: Spanflux LLC
+branding:
+  icon: git-pull-request
+  color: green
+
+inputs:
+  config:
+    description: The flint.toml, or its folder.
+    default: flint.toml
+  start:
+    description: A shell command that starts your service. It runs in the background. Leave it out if an earlier step started the service.
+    default: ""
+  ready-url:
+    description: A URL on the service. The action waits until it gives any HTTP answer, even an error code, before comparing. Needed with start.
+    default: ""
+  wait-seconds:
+    description: How long to wait for ready-url.
+    default: "60"
+  max-calls:
+    description: The call budget for relearning the calls that changed. Leave it out for Flint's default.
+    default: ""
+  python-version:
+    description: The Python that runs Flint.
+    default: "3.12"
+
+outputs:
+  result:
+    description: "match (the rules stand), changed (a rule changed) or stopped (the service stopped answering, or Flint could not run)."
+    value: ${{ steps.diff.outputs.result }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install Flint
+      shell: bash
+      run: python -m pip install --quiet "$GITHUB_ACTION_PATH"
+
+    - name: Start the service
+      if: inputs.start != ''
+      shell: bash
+      env:
+        START: ${{ inputs.start }}
+        READY_URL: ${{ inputs.ready-url }}
+        WAIT: ${{ inputs.wait-seconds }}
+      run: |
+        if [ -z "$READY_URL" ]; then
+          echo "::error title=FlintAM diff::start needs ready-url, a URL the service answers once it is up."
+          exit 2
+        fi
+        nohup bash -c "$START" > "$RUNNER_TEMP/flint-service.log" 2>&1 &
+        for i in $(seq "$WAIT"); do
+          if curl -s -o /dev/null --max-time 2 "$READY_URL"; then  # any HTTP answer, even 401
+            echo "The service answers at $READY_URL."
+            exit 0
+          fi
+          sleep 1
+        done
+        echo "::error title=FlintAM diff::The service did not answer at $READY_URL within $WAIT seconds."
+        tail -n 40 "$RUNNER_TEMP/flint-service.log" || true
+        exit 2
+
+    - name: Compare the rules
+      id: diff
+      shell: bash
+      env:
+        CONFIG: ${{ inputs.config }}
+        MAX_CALLS: ${{ inputs.max-calls }}
+      run: |
+        set +e
+        flint diff --config "$CONFIG" --summary "$GITHUB_STEP_SUMMARY" ${MAX_CALLS:+--max-calls "$MAX_CALLS"}
+        code=$?
+        case $code in
+          0) echo "result=match" >> "$GITHUB_OUTPUT" ;;
+          1) echo "result=changed" >> "$GITHUB_OUTPUT"
+             echo "::error title=FlintAM diff::A rule in behaviour.flint changed. The job summary shows each one, before and after." ;;
+          *) echo "result=stopped" >> "$GITHUB_OUTPUT"
+             if [ -f "$RUNNER_TEMP/flint-service.log" ]; then tail -n 40 "$RUNNER_TEMP/flint-service.log"; fi ;;
+        esac
+        exit $code

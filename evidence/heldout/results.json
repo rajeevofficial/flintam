@@ -1,0 +1,3754 @@
+{
+ "results": [
+  {
+   "game": "bridge",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 37,
+     "h": 6,
+     "score": 0.02629656683710738
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 20,
+     "h": 20,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 24,
+     "score": 0.8520710059171599
+    }
+   ],
+   "seconds": 1.7098682910000207,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 0.6,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.6261225242514225
+  },
+  {
+   "game": "balloons",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 24,
+     "h": 7,
+     "score": 0.08506944444444446
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 18,
+     "h": 18,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 28,
+     "h": 26,
+     "score": 0.8622448979591837
+    }
+   ],
+   "seconds": 0.7174892920011189,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 0.47,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.6491047808012094
+  },
+  {
+   "game": "miner",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 7,
+     "h": 5,
+     "score": 0.5102040816326531
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 37,
+     "h": 21,
+     "score": 0.32213294375456536
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 40,
+     "h": 22,
+     "score": 0.30250000000000005
+    }
+   ],
+   "seconds": 2.381575208004506,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 1.78,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.37827900846240614
+  },
+  {
+   "game": "switchdoor",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 24,
+     "h": 18,
+     "score": 0.5625
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 60,
+     "h": 23,
+     "score": 0.14694444444444446
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 94,
+     "h": 29,
+     "score": 0.09517881394296061
+    }
+   ],
+   "seconds": 39.78576016599982,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 10.6,
+    "surprises": 10
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.2682077527958017
+  },
+  {
+   "game": "portals",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 8,
+     "h": 2,
+     "score": 0.0625
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 30,
+     "h": 16,
+     "score": 0.28444444444444444
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 48.46628999999666,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 12.54,
+    "surprises": 14
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 12,
+   "score": 0.11564814814814815
+  },
+  {
+   "game": "bridge",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 37,
+     "h": 6,
+     "score": 0.02629656683710738
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 20,
+     "h": 20,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 24,
+     "score": 0.8520710059171599
+    }
+   ],
+   "seconds": 1.6864490829975693,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 0.5,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.6261225242514225
+  },
+  {
+   "game": "balloons",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 12,
+     "h": 7,
+     "score": 0.34027777777777785
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 18,
+     "h": 18,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 28,
+     "h": 26,
+     "score": 0.8622448979591837
+    }
+   ],
+   "seconds": 0.6643302500015125,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 0.51,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.7341742252456539
+  },
+  {
+   "game": "miner",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 6,
+     "h": 5,
+     "score": 0.6944444444444445
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 126,
+     "h": 21,
+     "score": 0.027777777777777776
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 40,
+     "h": 22,
+     "score": 0.30250000000000005
+    }
+   ],
+   "seconds": 6.49659541699657,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 2.54,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.3415740740740741
+  },
+  {
+   "game": "switchdoor",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 24,
+     "h": 18,
+     "score": 0.5625
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 60,
+     "h": 23,
+     "score": 0.14694444444444446
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 94,
+     "h": 29,
+     "score": 0.09517881394296061
+    }
+   ],
+   "seconds": 47.54747583399876,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 11.06,
+    "surprises": 10
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.2682077527958017
+  },
+  {
+   "game": "portals",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 4,
+     "h": 2,
+     "score": 0.25
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 33,
+     "h": 16,
+     "score": 0.23507805325987147
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 73.39903600000252,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 16.73,
+    "surprises": 14
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 12,
+   "score": 0.16169268441995716
+  },
+  {
+   "game": "bridge",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 10,
+     "actions": 298,
+     "h": 6,
+     "score": 0.00040538714472321063
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.33050120899861213,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0001351290482410702
+  },
+  {
+   "game": "balloons",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 25,
+     "h": 7,
+     "score": 0.07840000000000001
+    },
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 603,
+     "h": 18,
+     "score": 0.0008910670527957228
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1300,
+     "h": 26,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.30139029099518666,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 18,
+   "score": 0.026430355684265244
+  },
+  {
+   "game": "miner",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 20,
+     "h": 5,
+     "score": 0.0625
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 99,
+     "h": 21,
+     "score": 0.044995408631772274
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1100,
+     "h": 22,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.1407550000003539,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 12,
+   "score": 0.03583180287725742
+  },
+  {
+   "game": "switchdoor",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 144,
+     "h": 18,
+     "score": 0.015625
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 398,
+     "h": 23,
+     "score": 0.003339562132269387
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 636,
+     "h": 29,
+     "score": 0.002079130572366599
+    }
+   ],
+   "seconds": 0.042900249995000195,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 11,
+   "score": 0.007014564234878663
+  },
+  {
+   "game": "portals",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 32,
+     "h": 2,
+     "score": 0.00390625
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 168,
+     "h": 16,
+     "score": 0.009070294784580497
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 204,
+     "h": 29,
+     "score": 0.02020857362552864
+    }
+   ],
+   "seconds": 0.012967374997970182,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": true,
+   "tries": 10,
+   "score": 0.011061706136703047
+  },
+  {
+   "game": "bridge",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 300,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.21150229199702153,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "balloons",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 68,
+     "h": 7,
+     "score": 0.010596885813148788
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1300,
+     "h": 26,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.2554887910009711,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.003532295271049596
+  },
+  {
+   "game": "miner",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 250,
+     "h": 5,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1100,
+     "h": 22,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.1922635419978178,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "switchdoor",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1150,
+     "h": 23,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.05121049999434035,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "portals",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 36,
+     "h": 2,
+     "score": 0.0030864197530864196
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.035539459000574425,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 24,
+   "score": 0.0010288065843621398
+  },
+  {
+   "game": "bridge",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 37,
+     "h": 6,
+     "score": 0.02629656683710738
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 20,
+     "h": 20,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 24,
+     "score": 0.8520710059171599
+    }
+   ],
+   "seconds": 1.7486444579990348,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 0.64,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.6261225242514225
+  },
+  {
+   "game": "balloons",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 10,
+     "h": 7,
+     "score": 0.48999999999999994
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 18,
+     "h": 18,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 28,
+     "h": 26,
+     "score": 0.8622448979591837
+    }
+   ],
+   "seconds": 2.0283758750010747,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 1.81,
+    "surprises": 5
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.7840816326530612
+  },
+  {
+   "game": "miner",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 13,
+     "h": 5,
+     "score": 0.14792899408284024
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 22,
+     "h": 21,
+     "score": 0.9111570247933886
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 40,
+     "h": 22,
+     "score": 0.30250000000000005
+    }
+   ],
+   "seconds": 1.501091042002372,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 1.11,
+    "surprises": 2
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.45386200629207624
+  },
+  {
+   "game": "switchdoor",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 24,
+     "h": 18,
+     "score": 0.5625
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 139,
+     "h": 23,
+     "score": 0.027379535220744267
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 49,
+     "h": 29,
+     "score": 0.3502707205331112
+    }
+   ],
+   "seconds": 52.52620737500547,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 20.95,
+    "surprises": 11
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.3133834185846185
+  },
+  {
+   "game": "portals",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 8,
+     "h": 2,
+     "score": 0.0625
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 16,
+     "score": 0.37869822485207105
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 64.84024070799933,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 22.64,
+    "surprises": 18
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 12,
+   "score": 0.14706607495069035
+  },
+  {
+   "game": "bridge",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 66,
+     "h": 6,
+     "score": 0.008264462809917356
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 20,
+     "h": 20,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 24,
+     "score": 0.8520710059171599
+    }
+   ],
+   "seconds": 1.5809382500010543,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 0.53,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 5,
+   "score": 0.6201118229090258
+  },
+  {
+   "game": "balloons",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 10,
+     "h": 7,
+     "score": 0.48999999999999994
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 18,
+     "h": 18,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 28,
+     "h": 26,
+     "score": 0.8622448979591837
+    }
+   ],
+   "seconds": 2.2460272500029532,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 1.93,
+    "surprises": 5
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.7840816326530612
+  },
+  {
+   "game": "miner",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 8,
+     "h": 5,
+     "score": 0.390625
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 36,
+     "h": 21,
+     "score": 0.34027777777777785
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 40,
+     "h": 22,
+     "score": 0.30250000000000005
+    }
+   ],
+   "seconds": 2.0768419170053676,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 1.67,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.34446759259259263
+  },
+  {
+   "game": "switchdoor",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 46,
+     "h": 18,
+     "score": 0.15311909262759926
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 57,
+     "h": 23,
+     "score": 0.16281932902431515
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 325,
+     "h": 29,
+     "score": 0.007962130177514792
+    }
+   ],
+   "seconds": 88.42994737499976,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.19,
+    "surprises": 12
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 5,
+   "score": 0.10796685060980975
+  },
+  {
+   "game": "portals",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 10,
+     "h": 2,
+     "score": 0.04000000000000001
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 112.29195975000039,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 26.72,
+    "surprises": 1245
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 21,
+   "score": 0.013333333333333336
+  },
+  {
+   "game": "bridge",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 300,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 1.2868472090049181,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "balloons",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 128,
+     "h": 7,
+     "score": 0.00299072265625
+    },
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 614,
+     "h": 18,
+     "score": 0.0008594255641969676
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 631,
+     "h": 26,
+     "score": 0.0016978056615288791
+    }
+   ],
+   "seconds": 1.1546625830014818,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 16,
+   "score": 0.0018493179606586157
+  },
+  {
+   "game": "miner",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 43,
+     "h": 5,
+     "score": 0.01352082206598161
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 396,
+     "h": 21,
+     "score": 0.002812213039485767
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1100,
+     "h": 22,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.29985291699995287,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 16,
+   "score": 0.005444345035155792
+  },
+  {
+   "game": "switchdoor",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 223,
+     "h": 18,
+     "score": 0.006515312996440708
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 417,
+     "h": 23,
+     "score": 0.003042170580082696
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 639,
+     "h": 29,
+     "score": 0.0020596540466936556
+    }
+   ],
+   "seconds": 0.09565687499707565,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 12,
+   "score": 0.0038723792077390204
+  },
+  {
+   "game": "portals",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 22,
+     "h": 2,
+     "score": 0.008264462809917356
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 173,
+     "h": 16,
+     "score": 0.008553576798422934
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 211,
+     "h": 29,
+     "score": 0.018889962040385438
+    }
+   ],
+   "seconds": 0.01859945799515117,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": true,
+   "tries": 9,
+   "score": 0.01190266721624191
+  },
+  {
+   "game": "bridge",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 300,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 1.2719567500025732,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "balloons",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 259,
+     "h": 7,
+     "score": 0.0007304601899196495
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1300,
+     "h": 26,
+     "score": 0.0
+    }
+   ],
+   "seconds": 1.4037406670031487,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 28,
+   "score": 0.0002434867299732165
+  },
+  {
+   "game": "miner",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 9,
+     "actions": 223,
+     "h": 5,
+     "score": 0.0005027247682438818
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1100,
+     "h": 22,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.4618460419951589,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 29,
+   "score": 0.0001675749227479606
+  },
+  {
+   "game": "switchdoor",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1150,
+     "h": 23,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.1501729579977109,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "portals",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 10,
+     "h": 2,
+     "score": 0.04000000000000001
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.14651012499962235,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 21,
+   "score": 0.013333333333333336
+  },
+  {
+   "game": "bridge",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 37,
+     "h": 6,
+     "score": 0.02629656683710738
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 20,
+     "h": 20,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 24,
+     "score": 0.8520710059171599
+    }
+   ],
+   "seconds": 1.7471227920032106,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 0.54,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.6261225242514225
+  },
+  {
+   "game": "balloons",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 11,
+     "h": 7,
+     "score": 0.4049586776859504
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 22,
+     "h": 18,
+     "score": 0.6694214876033059
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 28,
+     "h": 26,
+     "score": 0.8622448979591837
+    }
+   ],
+   "seconds": 7.116111082999851,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 6.21,
+    "surprises": 7
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.6455416877494801
+  },
+  {
+   "game": "miner",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 15,
+     "h": 5,
+     "score": 0.1111111111111111
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 33,
+     "h": 21,
+     "score": 0.4049586776859504
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 40,
+     "h": 22,
+     "score": 0.30250000000000005
+    }
+   ],
+   "seconds": 3.288344500004314,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 0.95,
+    "surprises": 2
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.2728565962656872
+  },
+  {
+   "game": "switchdoor",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 29,
+     "h": 18,
+     "score": 0.38525564803804996
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 153,
+     "h": 23,
+     "score": 0.02259814601221752
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 47,
+     "h": 29,
+     "score": 0.38071525577184245
+    }
+   ],
+   "seconds": 49.98739545799617,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 20.15,
+    "surprises": 11
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.26285634994070334
+  },
+  {
+   "game": "portals",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 4,
+     "h": 2,
+     "score": 0.25
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 96,
+     "h": 16,
+     "score": 0.027777777777777776
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 69.13162479099992,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 21.69,
+    "surprises": 15
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 13,
+   "score": 0.0925925925925926
+  },
+  {
+   "game": "bridge",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 39,
+     "h": 6,
+     "score": 0.02366863905325444
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 20,
+     "h": 20,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 24,
+     "score": 0.8520710059171599
+    }
+   ],
+   "seconds": 2.517211500002304,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 0.68,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.6252465483234714
+  },
+  {
+   "game": "balloons",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 11,
+     "h": 7,
+     "score": 0.4049586776859504
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 22,
+     "h": 18,
+     "score": 0.6694214876033059
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 28,
+     "h": 26,
+     "score": 0.8622448979591837
+    }
+   ],
+   "seconds": 8.292480374999286,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 6.55,
+    "surprises": 7
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.6455416877494801
+  },
+  {
+   "game": "miner",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 20,
+     "h": 5,
+     "score": 0.0625
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 22,
+     "h": 21,
+     "score": 0.9111570247933886
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 40,
+     "h": 22,
+     "score": 0.30250000000000005
+    }
+   ],
+   "seconds": 1.5632532909949077,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 1.18,
+    "surprises": 2
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.42538567493112955
+  },
+  {
+   "game": "switchdoor",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 48,
+     "h": 18,
+     "score": 0.140625
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 57,
+     "h": 23,
+     "score": 0.16281932902431515
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 359,
+     "h": 29,
+     "score": 0.006525399399446001
+    }
+   ],
+   "seconds": 97.83118641700275,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 37.53,
+    "surprises": 20
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 5,
+   "score": 0.10332324280792038
+  },
+  {
+   "game": "portals",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 4,
+     "h": 2,
+     "score": 0.25
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 96,
+     "h": 16,
+     "score": 0.027777777777777776
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.40003658299975,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 25.85,
+    "surprises": 15
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 13,
+   "score": 0.0925925925925926
+  },
+  {
+   "game": "bridge",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 234,
+     "h": 6,
+     "score": 0.0006574621959237343
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 1.686114957999962,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 28,
+   "score": 0.00021915406530791145
+  },
+  {
+   "game": "balloons",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 105,
+     "h": 7,
+     "score": 0.0044444444444444444
+    },
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 679,
+     "h": 18,
+     "score": 0.0007027574554106901
+    },
+    {
+     "won": true,
+     "tries": 9,
+     "actions": 1115,
+     "h": 26,
+     "score": 0.0005437471093325826
+    }
+   ],
+   "seconds": 1.0192255419970024,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 20,
+   "score": 0.0018969830030625724
+  },
+  {
+   "game": "miner",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 21,
+     "h": 5,
+     "score": 0.056689342403628114
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 411,
+     "h": 21,
+     "score": 0.0026106878363258566
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1100,
+     "h": 22,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.1831312499998603,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 15,
+   "score": 0.019766676746651324
+  },
+  {
+   "game": "switchdoor",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 150,
+     "h": 18,
+     "score": 0.0144
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 421,
+     "h": 23,
+     "score": 0.0029846367375494383
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 635,
+     "h": 29,
+     "score": 0.0020856841713683427
+    }
+   ],
+   "seconds": 0.04939549999835435,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 11,
+   "score": 0.00649010696963926
+  },
+  {
+   "game": "portals",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 4,
+     "h": 2,
+     "score": 0.25
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 170,
+     "h": 16,
+     "score": 0.008858131487889272
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 216,
+     "h": 29,
+     "score": 0.018025548696844997
+    }
+   ],
+   "seconds": 0.01680408300308045,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": true,
+   "tries": 7,
+   "score": 0.09229456006157809
+  },
+  {
+   "game": "bridge",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 300,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.9251013750035781,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "balloons",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 125,
+     "h": 7,
+     "score": 0.0031360000000000003
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1300,
+     "h": 26,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.8325808750014403,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 24,
+   "score": 0.0010453333333333334
+  },
+  {
+   "game": "miner",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 32,
+     "h": 5,
+     "score": 0.0244140625
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1100,
+     "h": 22,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.5010494160014787,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.008138020833333334
+  },
+  {
+   "game": "switchdoor",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1150,
+     "h": 23,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.06765233299665852,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "portals",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 14,
+     "h": 2,
+     "score": 0.02040816326530612
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.18478316699474817,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.006802721088435374
+  },
+  {
+   "game": "bridge",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 36,
+     "h": 6,
+     "score": 0.027777777777777776
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 20,
+     "h": 20,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 24,
+     "score": 0.8520710059171599
+    }
+   ],
+   "seconds": 1.5668177920015296,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 0.5,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.6266162612316458
+  },
+  {
+   "game": "balloons",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 13,
+     "h": 7,
+     "score": 0.28994082840236685
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 18,
+     "h": 18,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 28,
+     "h": 26,
+     "score": 0.8622448979591837
+    }
+   ],
+   "seconds": 7.409672916001,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 3.08,
+    "surprises": 6
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.7173952421205169
+  },
+  {
+   "game": "miner",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 8,
+     "h": 5,
+     "score": 0.390625
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 22,
+     "h": 21,
+     "score": 0.9111570247933886
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 41,
+     "h": 22,
+     "score": 0.28792385484830463
+    }
+   ],
+   "seconds": 1.4183452910001506,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 1.06,
+    "surprises": 2
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.5299019598805644
+  },
+  {
+   "game": "switchdoor",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 29,
+     "h": 18,
+     "score": 0.38525564803804996
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 205,
+     "h": 23,
+     "score": 0.012587745389649019
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 84,
+     "h": 29,
+     "score": 0.11918934240362812
+    }
+   ],
+   "seconds": 21.42682012500154,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 4.4,
+    "surprises": 7
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.17234424527710904
+  },
+  {
+   "game": "portals",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 12,
+     "h": 2,
+     "score": 0.027777777777777776
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 25,
+     "h": 16,
+     "score": 0.4096
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 112.0422624999992,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 24.92,
+    "surprises": 20
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 13,
+   "score": 0.1457925925925926
+  },
+  {
+   "game": "bridge",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 43,
+     "h": 6,
+     "score": 0.019469983775013522
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 20,
+     "h": 20,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 24,
+     "score": 0.8520710059171599
+    }
+   ],
+   "seconds": 3.6498733749976964,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 0.7,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.6238469965640578
+  },
+  {
+   "game": "balloons",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 13,
+     "h": 7,
+     "score": 0.28994082840236685
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 18,
+     "h": 18,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 28,
+     "h": 26,
+     "score": 0.8622448979591837
+    }
+   ],
+   "seconds": 10.675023124997097,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 3.81,
+    "surprises": 6
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.7173952421205169
+  },
+  {
+   "game": "miner",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 8,
+     "h": 5,
+     "score": 0.390625
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 99,
+     "h": 21,
+     "score": 0.044995408631772274
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 40,
+     "h": 22,
+     "score": 0.30250000000000005
+    }
+   ],
+   "seconds": 7.499123249996046,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 2.75,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.24604013621059076
+  },
+  {
+   "game": "switchdoor",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 41,
+     "h": 18,
+     "score": 0.19274241522903035
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 70,
+     "h": 23,
+     "score": 0.10795918367346939
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 49,
+     "h": 29,
+     "score": 0.3502707205331112
+    }
+   ],
+   "seconds": 61.02359762499691,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 15.89,
+    "surprises": 8
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.21699077314520365
+  },
+  {
+   "game": "portals",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 12,
+     "h": 2,
+     "score": 0.027777777777777776
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 25,
+     "h": 16,
+     "score": 0.4096
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 122.11115075000271,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 19.13,
+    "surprises": 20
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 13,
+   "score": 0.1457925925925926
+  },
+  {
+   "game": "bridge",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 300,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.12067379200016148,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "balloons",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 104,
+     "h": 7,
+     "score": 0.004530325443786982
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 404,
+     "h": 18,
+     "score": 0.0019850995000490145
+    },
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 877,
+     "h": 26,
+     "score": 0.0008789162806239266
+    }
+   ],
+   "seconds": 0.08706662500480888,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 15,
+   "score": 0.0024647804081533078
+  },
+  {
+   "game": "miner",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 18,
+     "h": 5,
+     "score": 0.0771604938271605
+    },
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 657,
+     "h": 21,
+     "score": 0.0010216634348741685
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1100,
+     "h": 22,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.09668541599967284,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 18,
+   "score": 0.02606071908734489
+  },
+  {
+   "game": "switchdoor",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 140,
+     "h": 18,
+     "score": 0.016530612244897956
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 411,
+     "h": 23,
+     "score": 0.0031316414181777282
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 580,
+     "h": 29,
+     "score": 0.0025000000000000005
+    }
+   ],
+   "seconds": 0.023357291996944696,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": true,
+   "tries": 10,
+   "score": 0.007387417887691895
+  },
+  {
+   "game": "portals",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 25,
+     "h": 2,
+     "score": 0.0064
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 164,
+     "h": 16,
+     "score": 0.009518143961927425
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 212,
+     "h": 29,
+     "score": 0.018712175151299394
+    }
+   ],
+   "seconds": 0.007323832993279211,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": true,
+   "tries": 9,
+   "score": 0.011543439704408938
+  },
+  {
+   "game": "bridge",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 300,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.10661629200330935,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "balloons",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 102,
+     "h": 7,
+     "score": 0.00470972702806613
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1300,
+     "h": 26,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.11019141699944157,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 23,
+   "score": 0.0015699090093553765
+  },
+  {
+   "game": "miner",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 23,
+     "h": 5,
+     "score": 0.04725897920604915
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1100,
+     "h": 22,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.0842109579971293,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 21,
+   "score": 0.01575299306868305
+  },
+  {
+   "game": "switchdoor",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 6,
+     "actions": 527,
+     "h": 18,
+     "score": 0.0011666048558126808
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1150,
+     "h": 23,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.027233166998485103,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 26,
+   "score": 0.0003888682852708936
+  },
+  {
+   "game": "portals",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 17,
+     "h": 2,
+     "score": 0.01384083044982699
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.021744834004493896,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.00461361014994233
+  },
+  {
+   "game": "bridge",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 36,
+     "h": 6,
+     "score": 0.027777777777777776
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 20,
+     "h": 20,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 24,
+     "score": 0.8520710059171599
+    }
+   ],
+   "seconds": 1.4415758329996606,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 0.47,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.6266162612316458
+  },
+  {
+   "game": "balloons",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 9,
+     "h": 7,
+     "score": 0.6049382716049383
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 108,
+     "h": 18,
+     "score": 0.027777777777777776
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 28,
+     "h": 26,
+     "score": 0.8622448979591837
+    }
+   ],
+   "seconds": 36.25298841699987,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 25.26,
+    "surprises": 93
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.49832031578063324
+  },
+  {
+   "game": "miner",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 10,
+     "h": 5,
+     "score": 0.25
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 36,
+     "h": 21,
+     "score": 0.34027777777777785
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 40,
+     "h": 22,
+     "score": 0.30250000000000005
+    }
+   ],
+   "seconds": 2.2078724169987254,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 1.75,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.29759259259259263
+  },
+  {
+   "game": "switchdoor",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 28,
+     "h": 18,
+     "score": 0.41326530612244905
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 153,
+     "h": 23,
+     "score": 0.02259814601221752
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 49,
+     "h": 29,
+     "score": 0.3502707205331112
+    }
+   ],
+   "seconds": 54.93441012499534,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 18.23,
+    "surprises": 9
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.26204472422259256
+  },
+  {
+   "game": "portals",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 14,
+     "h": 2,
+     "score": 0.02040816326530612
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 97,
+     "h": 16,
+     "score": 0.02720799234775215
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 91.78085904099862,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 34.41,
+    "surprises": 23
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 14,
+   "score": 0.015872051871019425
+  },
+  {
+   "game": "bridge",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 40,
+     "h": 6,
+     "score": 0.0225
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 20,
+     "h": 20,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 24,
+     "score": 0.8520710059171599
+    }
+   ],
+   "seconds": 4.227404541001306,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 0.72,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.6248570019723866
+  },
+  {
+   "game": "balloons",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 9,
+     "h": 7,
+     "score": 0.6049382716049383
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 108,
+     "h": 18,
+     "score": 0.027777777777777776
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 28,
+     "h": 26,
+     "score": 0.8622448979591837
+    }
+   ],
+   "seconds": 54.44227037500241,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 31.06,
+    "surprises": 93
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 4,
+   "score": 0.49832031578063324
+  },
+  {
+   "game": "miner",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 10,
+     "h": 5,
+     "score": 0.25
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 36,
+     "h": 21,
+     "score": 0.34027777777777785
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 40,
+     "h": 22,
+     "score": 0.30250000000000005
+    }
+   ],
+   "seconds": 3.8054531250018044,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 2.1,
+    "surprises": 3
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.29759259259259263
+  },
+  {
+   "game": "switchdoor",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 47,
+     "h": 18,
+     "score": 0.1466727025803531
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 70,
+     "h": 23,
+     "score": 0.10795918367346939
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 49,
+     "h": 29,
+     "score": 0.3502707205331112
+    }
+   ],
+   "seconds": 62.85840008300147,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 16.49,
+    "surprises": 8
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 3,
+   "score": 0.2016342022623112
+  },
+  {
+   "game": "portals",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 14,
+     "h": 2,
+     "score": 0.02040816326530612
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 97,
+     "h": 16,
+     "score": 0.02720799234775215
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 110.13145629200153,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 29.23,
+    "surprises": 23
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 14,
+   "score": 0.015872051871019425
+  },
+  {
+   "game": "bridge",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 300,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.08896216699940851,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "balloons",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 20,
+     "h": 7,
+     "score": 0.12249999999999998
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 343,
+     "h": 18,
+     "score": 0.002753954559749764
+    },
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 876,
+     "h": 26,
+     "score": 0.0008809240841517065
+    }
+   ],
+   "seconds": 0.0601024999996298,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 12,
+   "score": 0.04204495954796716
+  },
+  {
+   "game": "miner",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 47,
+     "h": 5,
+     "score": 0.011317338162064282
+    },
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 733,
+     "h": 21,
+     "score": 0.0008207873230235497
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1100,
+     "h": 22,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.07228120799845783,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 19,
+   "score": 0.0040460418283626105
+  },
+  {
+   "game": "switchdoor",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 151,
+     "h": 18,
+     "score": 0.01420990307442656
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 420,
+     "h": 23,
+     "score": 0.0029988662131519273
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 630,
+     "h": 29,
+     "score": 0.0021189216427311666
+    }
+   ],
+   "seconds": 0.018990374999702908,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 11,
+   "score": 0.0064425636434365515
+  },
+  {
+   "game": "portals",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 19,
+     "h": 2,
+     "score": 0.011080332409972297
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 169,
+     "h": 16,
+     "score": 0.008963271594131858
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 216,
+     "h": 29,
+     "score": 0.018025548696844997
+    }
+   ],
+   "seconds": 0.005305207996570971,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": true,
+   "tries": 8,
+   "score": 0.012689717566983052
+  },
+  {
+   "game": "bridge",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 300,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.07626970799901756,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "balloons",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1300,
+     "h": 26,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.08990654200169956,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "miner",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 38,
+     "h": 5,
+     "score": 0.017313019390581715
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1100,
+     "h": 22,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.06371570799819892,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.005771006463527239
+  },
+  {
+   "game": "switchdoor",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1150,
+     "h": 23,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.020711458993901033,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "portals",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 42,
+     "h": 2,
+     "score": 0.0022675736961451243
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1450,
+     "h": 29,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.014994416997069493,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 25,
+   "score": 0.0007558578987150415
+  }
+ ]
+}

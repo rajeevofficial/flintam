@@ -1,0 +1,39 @@
+game InventedPaint
+layers background solid
+objects
+  c0 background 0
+  c2 solid 2
+  c13 solid 13
+  c15 background 15
+legend
+  # = c2
+  . = c0
+  @ = c15 c13
+  * = c0 c13
+  o = c15
+rules
+  on down >: [ c13 c15 | no solid c15 | no solid c15 ] -> [ c15 | c0 c13 | c15 ]
+  on move >: [ c13 | no solid c0 ] -> [  | c15 c13 ]
+win
+  no c0
+lose
+levels
+######
+#..#.#
+#*...#
+#.#..#
+#...o#
+######
+
+#######
+#.....#
+#..@..#
+#.....#
+#######
+
+#######
+#.....#
+#.#...#
+#..@..#
+#.....#
+#######

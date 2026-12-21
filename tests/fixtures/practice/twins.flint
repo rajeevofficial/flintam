@@ -1,0 +1,55 @@
+game Twins
+layers background solid
+objects
+  c0 background 0
+  c3 background 3
+  c12 background 12
+  c5 solid 5
+  c2 solid 2
+  c10 solid 10
+legend
+  . = c0
+  G = c3
+  X = c12
+  # = c5
+  A = c0 c2
+  B = c0 c10
+rules
+  on move >: [ c2 | no solid ] -> [ | c2 ]
+  on up up also: [ c10 | no solid ] -> [ | c10 ]
+  on down down also: [ c10 | no solid ] -> [ | c10 ]
+  on left right also: [ c10 | no solid ] -> [ | c10 ]
+  on right left also: [ c10 | no solid ] -> [ | c10 ]
+win
+  some c2 on c3
+  some c10 on c3
+lose
+  some c2 on c12
+  some c10 on c12
+levels
+########
+#.X...X#
+#.G.B###
+#....#.#
+#..A..##
+#..#..G#
+########
+
+#########
+#....#.A#
+##.X....#
+#.X..#..#
+#G#.#...#
+#.B#..GX#
+#.#..#.X#
+#########
+
+##########
+#G...A#.##
+##G..#...#
+#X......##
+#.#....XX#
+#.B.#...##
+#.##...#.#
+#...XXX.##
+##########

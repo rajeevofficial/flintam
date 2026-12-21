@@ -1,0 +1,117 @@
+-- behaviour.flint: learned by Flint 0.1.0 from listmonk v6.2.0
+-- seed 0, 1323 calls in 241 tries. Rerun: flint learn --seed 0
+world listmonk
+
+record user
+  role {admin, viewer}
+record subscriber
+  status {enabled, disabled, blocklisted}
+record list
+  type             {public, private, temporary}
+  optin            {single, double}
+  subscriber_count int
+record template
+  type       {campaign, campaign_visual, tx}
+  is_default bool
+record campaign
+  status   {draft, scheduled, running, paused, cancelled, finished}
+  type     {regular, optin}
+  template -> template
+  archive  bool
+
+call create_subscriber({enabled, disabled, blocklisted} status) as user u
+  case u.role = admin -> 200, new subscriber(status=status)
+      -- seen in tries 15, 44, 46, 47, 52, 53, 55, 56, 73, 74, 80, 87, 138, 139, 143, 145, 178, 180, 182, 184, 186, 187, 190, 191, 193, 195, 198 (27 calls). Rerun: flint replay 15
+  else                -> 403
+      -- seen in tries 1, 29, 43 (3 calls). Rerun: flint replay 1
+
+call set_subscriber_status(subscriber s, {enabled, disabled, blocklisted} status) as user u
+  case u.role = admin -> 200, s.status = status
+      -- seen in tries 2, 53, 65, 74, 179, 183, 186, 190 (8 calls). Rerun: flint replay 2
+  else                -> 403
+      -- seen in tries 16, 30, 44, 138 (4 calls). Rerun: flint replay 16
+
+call blocklist(subscriber s) as user u
+  case u.role = admin -> 200, s.status = blocklisted
+      -- seen in tries 3, 17, 20, 21, 28, 42, 80, 87, 191, 195 (10 calls). Rerun: flint replay 3
+  else                -> 403
+      -- seen in tries 17, 83, 139 (3 calls). Rerun: flint replay 17
+
+call create_list({public, private, temporary} type, {single, double} optin) as user u
+  case u.role = admin -> 200, new list(type=type, optin=optin, subscriber_count=0)
+      -- seen in tries 4, 31, 33, 34, 37, 45, 67, 68, 91, 123, 124, 125, 127, 130, 136, 137, 142, 144, 147, 148, 149, 151, 154, 156, 157, 188, 196, 197, 240, 241 (30 calls). Rerun: flint replay 4
+  else                -> 403
+      -- seen in tries 18, 88, 140 (3 calls). Rerun: flint replay 18
+
+call update_list(list l, {public, private, temporary} type, {single, double} optin) as user u
+  case u.role = admin -> 200, l.type = type, l.optin = optin, l.subscriber_count = 0
+      -- seen in tries 5, 32, 45, 66, 76, 84, 192, 196 (8 calls). Rerun: flint replay 5
+  else                -> 403, l.subscriber_count = 0
+      -- seen in tries 19, 54, 75, 141, 142 (5 calls). Rerun: flint replay 19
+
+call add_to_list(subscriber s, list l) as user u
+  case u.role = admin -> 200, l.subscriber_count = 0
+      -- seen in tries 20, 33, 55, 81, 187, 193, 197 (7 calls). Rerun: flint replay 20
+  else                -> 403, l.subscriber_count = 0
+      -- seen in tries 6, 46, 67, 76, 143, 144 (6 calls). Rerun: flint replay 6
+
+call remove_from_list(subscriber s, list l) as user u
+  case u.role = admin -> 200, l.subscriber_count = 0
+      -- seen in tries 7, 47, 56, 68, 180, 184, 188 (7 calls). Rerun: flint replay 7
+  else                -> 403, l.subscriber_count = 0
+      -- seen in tries 21, 34, 145, 146 (4 calls). Rerun: flint replay 21
+
+call create_template({campaign, tx} type) as user u
+  case u.role = admin -> 200, new template(type=type, is_default=false)
+      -- seen in tries 8, 48, 174, 175 (4 calls). Rerun: flint replay 8
+  else                -> 403
+      -- seen in tries 22, 35 (2 calls). Rerun: flint replay 22
+
+call make_default(template t) as user u
+  case t.type = campaign and u.role = admin -> 200, t.is_default = true
+      -- seen in tries 23, 177, 181, 185 (4 calls). Rerun: flint replay 23
+  case u.role = admin                       -> 200
+      -- seen in tries 69, 77, 189, 194 (4 calls). Rerun: flint replay 69
+  else                                      -> 403
+      -- seen in tries 9, 36, 49, 57 (4 calls). Rerun: flint replay 9
+
+call create_campaign(list l, template t, {regular, optin} type) as user u
+  case l.optin = single and type = optin and u.role = admin -> 400, l.subscriber_count = 0
+      -- seen in tries 39, 129, 134, 136, 137, 240, 241 (7 calls). Rerun: flint replay 39
+  case t.type != campaign_visual and u.role = admin         -> 200, l.subscriber_count = 0, new campaign(status=draft, type=type, template=t, archive=false)
+      -- seen in tries 10, 40, 41, 58, 60, 61, 71, 85, 89, 90, 96, 98, 99, 100, 101, 105, 107, 108, 109, 111, 112, 114, 115, 116, 118, 119, 120, 121, 124, 125, 131, 148, 149, 150, 159, 161, 162, 164, 165, 167, 169, 170, 172, 202, 203, 208, 209, 210, 211, 212, 213, 214, 215, 217, 218, 220, 221, 222, 223, 225, 227, 229, 231, 232, 237, 238 (66 calls). Rerun: flint replay 10
+  case u.role = admin                                       -> 200, l.subscriber_count = 0, new campaign(status=draft, type=type, template=none, archive=false)
+      -- seen in tries 59, 62, 63, 70, 127, 132, 133, 147, 154, 199, 201, 224 (12 calls). Rerun: flint replay 59
+  else                                                      -> 403, l.subscriber_count = 0
+      -- seen in tries 24, 37, 123, 126, 128, 130, 135, 151, 152, 153, 155, 156, 157 (13 calls). Rerun: flint replay 24
+
+call set_campaign_status(campaign c, {scheduled, running, paused, cancelled} status) as user u
+  case u.role = viewer                           -> 403
+      -- seen in tries 11, 50, 70, 92, 96, 115, 117, 160, 161, 172, 226, 228, 235, 236, 239 (15 calls). Rerun: flint replay 11
+  case status = running and c.status = draft     -> 200, c.status = status
+      -- seen in tries 78, 79, 82, 86, 92, 97, 98, 100, 102, 103, 104, 105, 106, 108, 110, 162, 163, 164, 171, 202, 203, 204, 205, 206, 207, 208, 209, 228, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239 (38 calls). Rerun: flint replay 78
+  case c.status = running and status = cancelled -> 200, c.status = status
+      -- seen in tries 171, 230, 231, 232, 233, 234, 237, 238 (8 calls). Rerun: flint replay 171
+  else                                           -> 400
+      -- seen in tries 25, 38, 58, 110, 113, 158, 159, 162, 163, 164, 165, 166, 167, 168, 169, 170, 224 (17 calls). Rerun: flint replay 25
+
+call change_template(campaign c, template t) as user u
+  case u.role = admin -> 400
+      -- seen in tries 12, 40, 51, 79, 89, 95, 100, 103, 105, 107, 109, 112, 116, 119, 121, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223, 227 (28 calls). Rerun: flint replay 12
+  else                -> 403
+      -- seen in tries 26, 62, 71, 82, 85, 93, 98, 102, 104, 106, 108, 111, 114, 118, 120, 122, 202, 204, 206, 208, 210, 212, 214, 216, 218, 220, 222, 225, 229 (29 calls). Rerun: flint replay 26
+
+call archive_campaign(campaign c, bool archive) as user u
+  case u.role = admin -> 200, c.archive = archive
+      -- seen in tries 13, 51, 63, 72, 78, 93, 94, 97, 99, 101, 102, 103, 107, 111, 112, 117, 122, 158, 160, 163, 166, 168, 173, 200, 204, 205, 210, 211, 216, 218, 219, 220, 221, 233, 234 (37 calls). Rerun: flint replay 13
+  else                -> 403
+      -- seen in tries 27, 41, 86, 90, 173, 199 (6 calls). Rerun: flint replay 27
+
+call send_optin(subscriber s) as user u
+  case u.role = admin -> 200
+      -- seen in tries 28, 64, 73, 176, 178, 182 (6 calls). Rerun: flint replay 28
+  else                -> 403
+      -- seen in tries 14, 42, 52 (3 calls). Rerun: flint replay 14
+
+-- tests
+--   34 invented tests in behaviour.evidence.jsonl, rerun all: flint replay --all

@@ -1,0 +1,87 @@
+"""What Flint saw when it made one call, and the paths it can name in that call.
+
+A transition keeps Flint's believed state before the call, the result code,
+and the records the call touched as they were read back afterwards. The
+learner reads the transition through paths: an argument (`qty`), an
+argument's field (`o.status`), or one step through a reference
+(`o.product.stock`), the same paths the rule language allows.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from flint.records.engine import value_of
+from flint.records.schema import Call, CallSig, Path, Ref, Schema, State, Value
+
+
+@dataclass(frozen=True)
+class Transition:
+    call: Call
+    before: State  # Flint's believed state
+    code: int
+    after: State  # observed values of the touched records only
+    touched: frozenset[Ref]
+    try_n: int
+    at_call: int  # the adapter's calls_made when the call was sent
+
+
+@dataclass(frozen=True)
+class PathInfo:
+    """A path the rules of one call can name, with what kind of value it holds."""
+
+    path: Path
+    kind: str  # int | bool | word | ref
+    words: tuple[str, ...] = ()
+    target: str | None = None  # the record type a ref path points at
+
+
+def same(a: Value, b: Value) -> bool:
+    """Equal values of the same kind (True is not 1)."""
+    return type(a) is type(b) and a == b
+
+
+def binding(sig: CallSig, call: Call) -> dict[str, Value]:
+    bind: dict[str, Value] = dict(call.args)
+    if sig.caller:
+        bind[sig.caller] = call.caller
+    return bind
+
+
+def left_to_engine(sig: CallSig, t: Transition) -> bool:
+    """True when the engine itself decides this call (401 or 404) from the
+    believed state, so no case is needed for it."""
+    bind = binding(sig, t.call)
+    if sig.caller and bind.get(sig.caller) not in t.before.get("user", {}):
+        return True
+    return any(p.kind == "record" and bind.get(p.name) not in t.before.get(p.type, {})
+               for p in sig.params)
+
+
+def catalog(sig: CallSig, schema: Schema) -> list[PathInfo]:
+    """Every path of the call: arguments first, then their fields, then one
+    step through a reference."""
+    roots = []
+    for p in sig.params:
+        if p.kind == "record":
+            roots.append(PathInfo((p.name,), "ref", target=p.type))
+        else:
+            roots.append(PathInfo((p.name,), p.kind, words=p.words))
+    if sig.caller:
+        roots.append(PathInfo((sig.caller,), "ref", target="user"))
+    two, three = [], []
+    for root in roots:
+        if root.kind != "ref":
+            continue
+        for f in schema.record(root.target).fields:
+            two.append(PathInfo(root.path + (f.name,), f.kind, f.words, f.target))
+            if f.kind == "ref":
+                for g in schema.record(f.target).fields:
+                    three.append(PathInfo(root.path + (f.name, g.name), g.kind, g.words, g.target))
+    return roots + two + three
+
+
+def values(t: Transition, sig: CallSig, schema: Schema, cat: list[PathInfo]) -> dict[Path, Value]:
+    """The value of every catalog path in the state before the call."""
+    bind = binding(sig, t.call)
+    return {pi.path: value_of(pi.path, bind, t.before, sig, schema) for pi in cat}

@@ -1,0 +1,34 @@
+{
+ "game": "keys",
+ "seed": 0,
+ "learned_rules": 3,
+ "candidates": 240,
+ "tried": 240,
+ "work_seconds": 122.9,
+ "rejected": {
+  "a new lose condition only makes the old game harder": 98,
+  "can't be won": 32,
+  "no 3 levels found": 10,
+  "too easy: fewest moves under 8": 93,
+  "won at start": 4
+ },
+ "best": {
+  "change": {
+   "kind": "swap",
+   "before": "on move >: [ c2 | c13 ] -> [  | c11 ]",
+   "after": "on move >: [ c2 | c14 ] -> [  | c11 ]"
+  },
+  "fewest": [
+   10,
+   11,
+   16
+  ],
+  "random_wins": [
+   0,
+   1,
+   0
+  ],
+  "depth": 12.333333333333334
+ },
+ "from": "evidence/invented/keys-s0-20261210-002739.json"
+}

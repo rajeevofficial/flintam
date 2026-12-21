@@ -1,0 +1,59 @@
+game Chameleon
+layers background solid
+objects
+  c0 background 0
+  c3 background 3
+  c12 background 12
+  c9 background 9
+  c4 background 4
+  c13 background 13
+  c1 background 1
+  c11 background 11
+  c5 solid 5
+  c2 solid 2
+  c10 solid 10
+  c15 solid 15
+  c14 solid 14
+kinds
+  hue = c2 c10 c15 c14
+legend
+  . = c0
+  G = c3
+  r = c12
+  b = c9
+  y = c4
+  R = c13
+  B = c1
+  Y = c11
+  # = c5
+  P = c0 c2
+rules
+  on move >: [ hue | c12 ] -> [ | c10 c12 ]
+  on move >: [ hue | c9 ] -> [ | c15 c9 ]
+  on move >: [ hue | c4 ] -> [ | c14 c4 ]
+  on move >: [ c10 | c13 ] -> [ | c10 c13 ]
+  on move >: [ c15 | c1 ] -> [ | c15 c1 ]
+  on move >: [ c14 | c11 ] -> [ | c14 c11 ]
+  on move >: [ hue | no solid no c13 no c1 no c11 ] -> [ | hue ]
+win
+  some hue on c3
+levels
+#########
+#P..r...#
+#.......#
+####R####
+#G......#
+#########
+
+##########
+#P.#.b.#.#
+#..R.y.B.#
+#r.#####G#
+##########
+
+############
+#P.r#...y..#
+#...R.####.#
+#b..#.B.G#.#
+#####.##.Y.#
+############

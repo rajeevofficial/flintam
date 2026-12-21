@@ -1,0 +1,56 @@
+game InventedKeys
+layers background solid
+objects
+  c0 background 0
+  c1 solid 1
+  c5 solid 5
+  c6 solid 6
+  c7 background 7
+  c10 solid 10
+  c11 solid 11
+kinds
+  k1 = c1 c10
+legend
+  # = c11
+  . = c0
+  @ = c6
+  * = c0 c1
+  A = c0 c5
+  B = c0 c6
+  o = c7
+  C = c5
+  D = c0 c11
+rules
+  on move >: [ k1 | no solid ] -> [  | k1 ]
+  on move >: [ c1 | c0 ] -> [  | c10 ]
+  on move >: [ c10 | c6 ] -> [  | c1 ]
+win
+  some k1 on c7
+lose
+levels
+########
+#.##*#.#
+##.B.#.#
+#A..##.#
+#..#o#.#
+##.....#
+########
+
+#######
+#....*#
+#@###.#
+#...#D#
+#.#.#A#
+#.B.#.#
+#o#.###
+#######
+
+#########
+#*....#.#
+##.A#.@.#
+#....#.##
+###B#.@.#
+#..#..#.#
+#.##o#..#
+###.#.#C#
+#########

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "b1",
+    "type": "crash",
+    "call": "pay",
+    "description": "Paying for an unpaid order whose product has been taken off sale fails with a server error instead of a 409."
+  },
+  {
+    "id": "b2",
+    "type": "crash",
+    "call": "refund",
+    "description": "Asking to refund an order that was cancelled fails with a server error instead of a 409."
+  },
+  {
+    "id": "b3",
+    "type": "invariant",
+    "call": "apply_coupon",
+    "description": "A coupon with no uses left can still be applied once more, which drives its uses_left below zero."
+  },
+  {
+    "id": "b4",
+    "type": "exception",
+    "call": "ship",
+    "description": "Staff can ship an order that was cancelled or refunded; only paid orders should ship."
+  },
+  {
+    "id": "b5",
+    "type": "invariant",
+    "call": "create_order",
+    "description": "An order for more items than are in stock is accepted when stock is above zero, which drives stock below zero."
+  },
+  {
+    "id": "b6",
+    "type": "exception",
+    "call": "cancel",
+    "description": "A customer can cancel another customer's unpaid order."
+  }
+]

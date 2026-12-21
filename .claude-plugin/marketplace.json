@@ -1,0 +1,14 @@
+{
+  "name": "flintam",
+  "owner": {
+    "name": "Spanflux"
+  },
+  "plugins": [
+    {
+      "name": "flint",
+      "source": "./plugins/flint",
+      "description": "FlintAM learns how a service behaves by trying it in a sandbox, and shows what a change would do."
+    }
+  ],
+  "description": "FlintAM learns how a service behaves by trying it in a sandbox, and shows what a change would do."
+}

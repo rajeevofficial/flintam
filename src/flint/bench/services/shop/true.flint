@@ -1,0 +1,64 @@
+-- shop: products with stock, coupons, and orders.
+-- These are the intended rules of the service.
+world shop
+
+record user
+  role       {customer, staff}
+record product
+  stock      int
+  active     bool
+record coupon
+  uses_left  int
+record order
+  status     {unpaid, paid, shipped, cancelled, refunded}
+  items      int
+  product    -> product
+  customer   -> user
+  coupon     -> coupon
+
+call create_order(product p, int qty) as user u
+  case qty < 1               -> 400
+  case p.active = false      -> 409
+  case p.stock >= qty        -> 201, new order(status=unpaid, items=qty, product=p, customer=u, coupon=none), p.stock -= qty
+  else                       -> 409
+
+call apply_coupon(order o, coupon c) as user u
+  case o.customer != u       -> 403
+  case o.status != unpaid    -> 409
+  case o.coupon is not none  -> 409
+  case c.uses_left < 1       -> 409
+  else                       -> 200, o.coupon = c, c.uses_left -= 1
+
+call pay(order o) as user u
+  case o.customer != u           -> 403
+  case o.status != unpaid        -> 409
+  case o.product.active = false  -> 409
+  else                           -> 200, o.status = paid
+
+call ship(order o) as user u
+  case u.role != staff       -> 403
+  case o.status = paid       -> 200, o.status = shipped
+  else                       -> 409
+
+call cancel(order o) as user u
+  case o.customer != u and u.role = customer        -> 403
+  case o.status = unpaid and o.coupon is not none   -> 200, o.status = cancelled, o.product.stock += o.items, o.coupon.uses_left += 1
+  case o.status = unpaid                            -> 200, o.status = cancelled, o.product.stock += o.items
+  else                                              -> 409
+
+call refund(order o) as user u
+  case u.role != staff       -> 403
+  case o.status = paid       -> 200, o.status = refunded, o.product.stock += o.items
+  else                       -> 409
+
+call restock(product p, int n) as user u
+  case u.role != staff       -> 403
+  case n < 1                 -> 400
+  else                       -> 200, p.stock += n
+
+call set_active(product p, bool active) as user u
+  case u.role != staff       -> 403
+  else                       -> 200, p.active = active
+
+expect product.stock >= 0
+expect coupon.uses_left >= 0

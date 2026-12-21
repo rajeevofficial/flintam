@@ -1,0 +1,40 @@
+-- Walk: reach the green goal. Walls block the way.
+game Walk
+layers background solid
+objects
+  floor  background 0
+  goal   background 3
+  wall   solid 5
+  player solid 2
+legend
+  . = floor
+  # = floor wall
+  P = floor player
+  G = goal
+rules
+  on move >: [ player | no solid ] -> [ | player ]
+win
+  some player on goal
+levels
+#####
+#P..#
+#.#.#
+#..G#
+#####
+
+#######
+#P#...#
+#.#.#.#
+#.#.#.#
+#...#G#
+#######
+
+#########
+#P......#
+#######.#
+#.....#.#
+#.###.#.#
+#.#G..#.#
+#.#####.#
+#.......#
+#########

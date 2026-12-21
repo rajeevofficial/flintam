@@ -1,0 +1,42 @@
+-- a small shop
+world shop
+
+record user
+  role {customer, staff}
+record product
+  stock int
+  price int
+record order
+  status  {unpaid, paid, shipped, cancelled, refunded}
+  coupon  bool
+  items   int
+  product -> product
+
+call create_order(product p, int qty, bool coupon) as user u
+  case qty < 1        -> 400
+  case p.stock >= qty -> 201, new order(status=unpaid, coupon=coupon, items=qty, product=p), p.stock -= qty
+  else                -> 409
+
+call cancel(order o) as user u
+  case o.status in {paid, unpaid} -> 200, o.status = cancelled, o.product.stock += o.items
+  else                            -> 409
+
+call pay(order o) as user u
+  case o.status != unpaid -> 409
+  else                    -> 200, o.status = paid
+
+call ship(order o) as user u
+  case u.role != staff -> 403
+  case o.status = paid -> 200, o.status = shipped
+  else                 -> 409
+
+call refund(order o) as user u
+  case u.role != staff              -> 403
+  case o.status in {paid, shipped}  -> 200, o.status = refunded, o.product.stock += o.items
+  else                              -> 409
+
+call restock(product p, int n) as user u
+  case u.role != staff -> 403
+  else                 -> 200, p.stock += n
+
+expect product.stock >= 0

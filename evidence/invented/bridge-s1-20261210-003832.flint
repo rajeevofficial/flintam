@@ -1,0 +1,56 @@
+game InventedBridge
+layers background solid
+objects
+  c0 background 0
+  c1 solid 1
+  c2 background 2
+  c4 solid 4
+  c10 solid 10
+  c15 solid 15
+legend
+  # = c1
+  . = c0
+  @ = c0 c4
+  * = c0 c10
+  A = c4
+  B = c10
+  C = c0 c15
+  o = c2
+rules
+  on move >: [ c15 | c4 | no solid ] -> [  | c15 | c4 ]
+  on move >: [ c15 | c4 | c1 ] -> [  | c15 |  ]
+  on move >: [ c15 | no solid ] -> [  | c15 ]
+win
+  some c15 on c2
+lose
+levels
+#########
+##..B..##
+#*.#....#
+#.##...##
+#.#*@...#
+#..######
+##..##.C#
+#oA..##@#
+#.......#
+#########
+
+##########
+###@.#...#
+#..*#.A..#
+#.#@B*##.#
+#.o.#....#
+#####..#.#
+#...##.#.#
+#......#C#
+##########
+
+##########
+#.C*.*..##
+##.@.#.#B#
+#####..A.#
+#.#..##.@#
+#o..#..#.#
+#....##.##
+#..#.....#
+##########

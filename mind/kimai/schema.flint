@@ -1,0 +1,41 @@
+world kimai
+
+record user
+  -- boss is the super admin; worker is an ordinary user
+  role {admin, worker}
+record project
+  visible bool
+record activity
+  -- an activity with a project belongs to it; one without is global
+  visible bool
+  project -> project
+record timesheet
+  exported bool
+  billable bool
+  project -> project
+  activity -> activity
+  user -> user
+
+call start(project p, activity a) as user u
+
+call stop(timesheet t) as user u
+
+call restart(timesheet t) as user u
+
+call duplicate(timesheet t) as user u
+
+call toggle_export(timesheet t) as user u
+
+call set_billable(timesheet t, bool billable) as user u
+
+call move(timesheet t, project p, activity a) as user u
+
+call create_project() as user u
+
+call create_activity() as user u
+
+call create_project_activity(project p) as user u
+
+call show_project(project p, bool visible) as user u
+
+call show_activity(activity a, bool visible) as user u

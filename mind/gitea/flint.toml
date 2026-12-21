@@ -1,0 +1,92 @@
+[service]
+name = "gitea"
+base = "http://localhost:3000/api/v1"
+reset = "cmd: sh reset.sh"
+allow = ["GET /*", "POST /*", "PUT /*", "PATCH /*"]
+
+[identity]
+scheme = "token"
+tokens = { 1 = "GITEA_ALICE", 2 = "GITEA_BOB" }
+roles = { 1 = "admin", 2 = "member" }
+
+[records.issue]
+read = "GET /repos/alice/demo/issues/{id}"
+list = "GET /repos/alice/demo/issues?state=all&type=issues"
+key = "number"
+
+[records.comment]
+read = "GET /repos/alice/demo/issues/comments/{id}"
+list = "GET /repos/alice/demo/issues/comments"
+
+[records.label]
+read = "GET /repos/alice/demo/labels/{id}"
+list = "GET /repos/alice/demo/labels"
+
+[records.milestone]
+read = "GET /repos/alice/demo/milestones/{id}"
+list = "GET /repos/alice/demo/milestones?state=all"
+
+[calls.create_issue]
+request = "POST /repos/alice/demo/issues"
+fixed = { title = "flint" }
+creates = "issue"
+
+[calls.set_state]
+request = "PATCH /repos/alice/demo/issues/{i}"
+body = { state = "state" }
+
+[calls.lock]
+request = "PUT /repos/alice/demo/issues/{i}/lock"
+fixed = { lock_reason = "spam" }
+
+[calls.comment]
+request = "POST /repos/alice/demo/issues/{i}/comments"
+fixed = { body = "flint" }
+creates = "comment"
+
+[calls.edit_comment]
+request = "PATCH /repos/alice/demo/issues/comments/{c}"
+fixed = { body = "flint edited" }
+
+[calls.create_label]
+request = "POST /repos/alice/demo/labels"
+body = { exclusive = "exclusive" }
+fixed = { name = "flint{n}", color = "#00aabb" }
+creates = "label"
+
+[calls.add_label]
+request = "POST /repos/alice/demo/issues/{i}/labels"
+body = { labels = "[l]" }
+
+[calls.create_milestone]
+request = "POST /repos/alice/demo/milestones"
+fixed = { title = "flint{n}" }
+creates = "milestone"
+
+[calls.set_milestone]
+request = "PATCH /repos/alice/demo/issues/{i}"
+body = { milestone = "m" }
+
+[calls.set_milestone_state]
+request = "PATCH /repos/alice/demo/milestones/{m}"
+body = { state = "state" }
+
+[calls.depend]
+request = "POST /repos/alice/demo/issues/{i}/dependencies"
+body = { index = "o" }
+fixed = { owner = "alice", repo = "demo" }
+
+[calls.react]
+request = "POST /repos/alice/demo/issues/{i}/reactions"
+fixed = { content = "+1" }
+
+[calls.pin]
+request = "POST /repos/alice/demo/issues/{i}/pin"
+
+[calls.add_time]
+request = "POST /repos/alice/demo/issues/{i}/times"
+body = { time = "time" }
+
+[calls.add_bob]
+request = "PUT /repos/alice/demo/collaborators/bob"
+body = { permission = "permission" }

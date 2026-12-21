@@ -1,0 +1,75 @@
+[service]
+name = "redmine"
+base = "http://localhost:3001"
+reset = "cmd: sh reset.sh"
+allow = ["GET /*", "POST /*", "PUT /*"]
+
+[identity]
+token_header = "X-Redmine-API-Key"
+tokens = { 1 = "RM_ADMIN", 5 = "RM_DEV" }
+roles = { 1 = "admin", 5 = "developer" }
+
+[records.issue]
+read = "GET /issues/{id}.json"
+list = "GET /issues.json?status_id=*&limit=100"
+
+[records.version]
+read = "GET /versions/{id}.json"
+list = "GET /projects/1/versions.json"
+
+[calls.create_issue]
+request = "POST /issues.json"
+fixed = { "issue.project_id" = 1, "issue.tracker_id" = 1, "issue.subject" = "flint{n}" }
+creates = "issue"
+
+[calls.create_subtask]
+request = "POST /issues.json"
+body = { "issue.parent_issue_id" = "p" }
+fixed = { "issue.project_id" = 1, "issue.tracker_id" = 1, "issue.subject" = "flint{n}" }
+creates = "issue"
+
+[calls.start_work]
+request = "PUT /issues/{i}.json"
+fixed = { "issue.status_id" = 2 }
+
+[calls.resolve]
+request = "PUT /issues/{i}.json"
+fixed = { "issue.status_id" = 3 }
+
+[calls.close]
+request = "PUT /issues/{i}.json"
+fixed = { "issue.status_id" = 5 }
+
+[calls.reopen]
+request = "PUT /issues/{i}.json"
+fixed = { "issue.status_id" = 1 }
+
+[calls.set_done]
+request = "PUT /issues/{i}.json"
+body = { "issue.done_ratio" = "done" }
+
+[calls.set_version]
+request = "PUT /issues/{i}.json"
+body = { "issue.fixed_version_id" = "v" }
+
+[calls.set_parent]
+request = "PUT /issues/{i}.json"
+body = { "issue.parent_issue_id" = "p" }
+
+[calls.create_version]
+request = "POST /projects/1/versions.json"
+fixed = { "version.name" = "flint{n}" }
+creates = "version"
+
+[calls.set_version_status]
+request = "PUT /versions/{v}.json"
+body = { "version.status" = "status" }
+
+[calls.relate]
+request = "POST /issues/{i}/relations.json"
+body = { "relation.issue_to_id" = "o", "relation.relation_type" = "type" }
+
+[calls.log_time]
+request = "POST /time_entries.json"
+body = { "time_entry.issue_id" = "i", "time_entry.hours" = "hours" }
+fixed = { "time_entry.activity_id" = 9 }

@@ -1,0 +1,80 @@
+-- behaviour.flint: learned by Flint 0.1.0 from Redmine 6.1.7
+-- seed 0, 1996 calls in 176 tries. Rerun: flint learn --seed 0
+-- the call budget ran out before learning finished
+world redmine
+
+record user
+  role {admin, developer}
+record issue
+  status        int
+  done_ratio    int
+  fixed_version -> version
+  parent        -> issue
+  author        -> user
+record version
+  status {open, locked, closed}
+
+call create_issue() as user u
+  else -> 201, new issue(status=1, done_ratio=0, fixed_version=none, parent=none, author=u)
+      -- seen in tries 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 37, 38, 39, 40, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176 (193 calls). Rerun: flint replay 1
+
+call create_subtask(issue p) as user u
+  else -> 201, p.done_ratio = 0, new issue(status=1, done_ratio=0, fixed_version=none, parent=p, author=u)
+      -- seen in tries 4, 14, 26, 27, 29, 30, 31, 32, 33, 35, 36, 43, 50, 57, 58, 65, 66, 69, 74, 77, 78, 81, 82, 85, 88, 91, 94, 97, 99, 101, 102, 103, 104, 105, 107, 110, 112, 119, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176 (90 calls). Rerun: flint replay 4
+
+call start_work(issue i) as user u
+  else -> 204, i.status += 1
+      -- seen in tries 5, 15, 29, 37, 45, 52, 60 (7 calls). Rerun: flint replay 5
+
+call resolve(issue i) as user u
+  else -> 204, i.status += 2
+      -- seen in tries 6, 16, 30, 38, 46, 53, 61 (7 calls). Rerun: flint replay 6
+
+call close(issue i) as user u
+  else -> 204, i.status += 4, i.parent.done_ratio += 100
+      -- seen in tries 7, 17, 31, 39, 47, 54, 62, 81, 85, 88, 91, 94, 97, 129, 130, 131 (16 calls). Rerun: flint replay 7
+
+call reopen(issue i) as user u
+  else -> 204
+      -- seen in tries 8, 18, 32, 40, 48, 55, 63 (7 calls). Rerun: flint replay 8
+
+call set_done(issue i, int done) as user u
+  case i.done_ratio < i.parent.done_ratio -> 204, i.done_ratio += done
+      -- seen in tries 85, 88, 91, 94, 97, 129, 130, 131 (8 calls). Rerun: flint replay 85
+  else                                    -> 204, i.done_ratio = done, i.parent.done_ratio = done
+      -- seen in tries 9, 19, 33, 41, 49, 56, 64, 68, 71, 78, 82, 112, 128, 136, 137, 144, 145, 146, 147 (22 calls). Rerun: flint replay 9
+
+call set_version(issue i, version v) as user u
+  case v.status = open             -> 204, i.fixed_version = v
+      -- seen in tries 10, 20, 37, 38, 39, 40, 41, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 59, 70, 72, 73, 75, 76, 79, 84, 86, 92, 93, 97, 98, 106, 113, 114, 115, 116, 117, 118, 120, 122, 129, 130, 140, 141, 142, 143, 144, 145, 146, 150, 151, 152, 153, 154, 155, 157, 158, 159, 161, 162, 163, 165, 166, 167, 169, 170, 171, 173, 174, 175 (72 calls). Rerun: flint replay 10
+  case i.fixed_version is not none -> 204, i.fixed_version = v
+      -- seen in tries 20, 150, 151 (3 calls). Rerun: flint replay 20
+  else                             -> 422
+      -- seen in tries 148, 149 (2 calls). Rerun: flint replay 148
+
+call set_parent(issue i, issue p) as user u
+  case p.parent is none and i != p -> 204, i.parent = p, p.done_ratio = i.done_ratio
+      -- seen in tries 21, 65, 69, 86, 89, 92, 95, 113, 114, 115, 116, 136, 137 (13 calls). Rerun: flint replay 21
+  else                             -> 422
+      -- seen in tries 11, 25, 26, 27, 57, 72, 75, 79, 83, 153, 154, 155, 156, 157, 158, 159, 160 (17 calls). Rerun: flint replay 11
+
+call create_version() as user u
+  else -> 201, new version(status=open)
+      -- seen in tries 2, 22 (2 calls). Rerun: flint replay 2
+
+call set_version_status(version v, {open, locked, closed} status) as user u
+  else -> 204, v.status = status
+      -- seen in tries 3, 23, 34, 42, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 59, 73, 75, 76, 79, 108, 113, 114, 115, 116, 117, 118, 120, 122, 129, 130, 142, 143, 145, 146, 148, 149, 150, 151, 154, 155, 158, 159, 162, 163, 166, 167, 170, 171, 174, 175 (53 calls). Rerun: flint replay 3
+
+call relate(issue i, issue o, {relates, blocks, precedes, duplicates} type) as user u
+  case o.parent is none and i.parent is none and i != o -> 201
+      -- seen in tries 24, 90, 93, 96, 98, 100, 106, 109, 111, 117, 118, 120, 122 (13 calls). Rerun: flint replay 24
+  else                                                  -> 422
+      -- seen in tries 12, 35, 43, 50, 58, 66, 70, 73, 76, 80, 84, 87, 102, 104, 124, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176 (31 calls). Rerun: flint replay 12
+
+call log_time(issue i, int hours) as user u
+  else -> 201
+      -- seen in tries 13, 28, 36, 44, 51, 59, 67, 71, 74, 77, 81 (11 calls). Rerun: flint replay 13
+
+-- tests
+--   34 invented tests in behaviour.evidence.jsonl, rerun all: flint replay --all

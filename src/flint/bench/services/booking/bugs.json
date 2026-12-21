@@ -1,0 +1,38 @@
+[
+  {
+    "id": "b1",
+    "type": "crash",
+    "call": "claim",
+    "description": "Claiming a free seat with a hold that is not waiting for it fails with a server error when nobody is waiting, instead of a 409."
+  },
+  {
+    "id": "b2",
+    "type": "crash",
+    "call": "release",
+    "description": "Releasing a waiting hold answers with the seat record instead of the hold, which breaks the described response."
+  },
+  {
+    "id": "b3",
+    "type": "exception",
+    "call": "request_hold",
+    "description": "A hold can be requested on a seat of a closed show."
+  },
+  {
+    "id": "b4",
+    "type": "exception",
+    "call": "confirm",
+    "description": "An admin can confirm another user's hold; only the hold's owner should."
+  },
+  {
+    "id": "b5",
+    "type": "invariant",
+    "call": "cancel_booking",
+    "description": "A booking that was already cancelled or released can be cancelled again, adding its seat to the show's free count again, so free can exceed capacity."
+  },
+  {
+    "id": "b6",
+    "type": "invariant",
+    "call": "place",
+    "description": "Placing a hold on a seat that is held but not booked takes the seat instead of joining the waitlist, so the show's free count can go below zero."
+  }
+]

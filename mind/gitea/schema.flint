@@ -1,0 +1,49 @@
+world gitea
+
+record user
+  -- alice owns the repo and is the site admin; bob is an ordinary user
+  role {admin, member}
+record issue
+  state {open, closed}
+  is_locked bool
+  comments int
+  milestone -> milestone
+  user -> user
+record comment
+  user -> user
+record label
+  exclusive bool
+record milestone
+  state {open, closed}
+  open_issues int
+  closed_issues int
+
+call create_issue() as user u
+
+call set_state(issue i, {open, closed} state) as user u
+
+call lock(issue i) as user u
+
+call comment(issue i) as user u
+
+call edit_comment(comment c) as user u
+
+call create_label(bool exclusive) as user u
+
+call add_label(issue i, label l) as user u
+
+call create_milestone() as user u
+
+call set_milestone(issue i, milestone m) as user u
+
+call set_milestone_state(milestone m, {open, closed} state) as user u
+
+call depend(issue i, issue o) as user u
+
+call react(issue i) as user u
+
+call pin(issue i) as user u
+
+call add_time(issue i, int time) as user u
+
+call add_bob({read, write, admin} permission) as user u

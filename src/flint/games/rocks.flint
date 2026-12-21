@@ -1,0 +1,49 @@
+-- Rocks: dig through dirt and collect the gems. Rocks fall into empty space.
+-- Never stand right under a rock. Push rocks sideways to get at what's below.
+game Rocks
+layers background solid
+objects
+  floor   background 0
+  wall    solid 5
+  dirt    solid 7
+  rock    solid 8
+  gem     solid 4
+  player  solid 2
+  crushed solid 9
+legend
+  . = floor
+  # = floor wall
+  d = floor dirt
+  R = floor rock
+  g = floor gem
+  P = floor player
+rules
+  on move >: [ player | rock | no solid ] -> [ | player | rock ]
+  on move >: [ player | gem ] -> [ | player ]
+  on move >: [ player | dirt ] -> [ | player ]
+  on move >: [ player | no solid ] -> [ | player ]
+  every down: [ rock | no solid ] -> [ | rock ]
+  every down: [ rock | player ] -> [ rock | crushed ]
+win
+  no gem
+lose
+  some crushed
+levels
+#######
+#P....#
+#ddddd#
+#dgddd#
+#######
+
+#######
+#P....#
+#..R..#
+#d.g.d#
+#######
+
+########
+#P.....#
+#.R..R.#
+#.g..g.#
+#dddddd#
+########

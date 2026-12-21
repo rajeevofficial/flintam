@@ -1,0 +1,35 @@
+-- The shop's records and calls. Flint learns the cases; the expect lines say what should always hold.
+world shop
+
+record user
+  role {customer, staff}
+record product
+  stock  int
+  active bool
+record coupon
+  uses_left int
+record order
+  status   {unpaid, paid, shipped, cancelled, refunded}
+  items    int
+  product  -> product
+  customer -> user
+  coupon   -> coupon
+
+call create_order(product p, int qty) as user u
+
+call apply_coupon(order o, coupon c) as user u
+
+call pay(order o) as user u
+
+call ship(order o) as user u
+
+call cancel(order o) as user u
+
+call refund(order o) as user u
+
+call restock(product p, int n) as user u
+
+call set_active(product p, bool active) as user u
+
+expect product.stock >= 0
+expect coupon.uses_left >= 0

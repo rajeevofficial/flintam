@@ -1,0 +1,18 @@
+game Both
+layers background solid
+objects
+  floor  background 0
+  goal   background 3
+  player solid 2
+legend
+  . = floor
+  P = floor player
+  G = goal
+rules
+  on move >: [ player | no solid ] -> [ | player ]
+win
+  some player on goal
+lose
+  some player on goal
+levels
+PG...

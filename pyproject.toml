@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flint-am"
+version = "0.1.0"
+description = "FlintAM learns the rules of anything it can try and remembers all it finds."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{name = "Spanflux LLC", email = "hello@flintam.com"}]
+keywords = ["artificial mind", "world model", "invention", "api testing", "property testing", "games"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = ["numpy"]
+
+[project.urls]
+Homepage = "https://flintam.com"
+Repository = "https://github.com/spanflux/flintam"
+Issues = "https://github.com/spanflux/flintam/issues"
+Documentation = "https://github.com/spanflux/flintam/tree/main/docs"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+hosted = ["keyring"]
+llm = ["anthropic"]
+fuzz = ["schemathesis"]
+gemini = [
+    "google-genai>=3.8.0",
+]
+
+[project.scripts]
+flint = "flint.cli:main"
+flint-am = "flint.cli:main"  # so `uvx flint-am mcp` starts the MCP server
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"flint.games" = ["*.flint"]
+"flint.hosted" = ["*.toml"]
+"flint.tool.demo_data" = ["*.flint", "*.json"]
+"flint.bench.services.booking" = ["*.flint", "*.json", "*.toml"]
+"flint.bench.services.shop" = ["*.flint", "*.json", "*.toml"]
+"flint.bench.services.workspace" = ["*.flint", "*.json", "*.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

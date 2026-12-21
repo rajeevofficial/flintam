@@ -1,0 +1,398 @@
+"""Learn the rules of a call from the calls Flint made.
+
+This is the method of the grid learner (`flint.mind.select`) written for
+records: rules are kept because they explain what was seen, simpler rules win
+ties, and every rule keeps the transitions behind it.
+
+1. Group the call's transitions by outcome: same code and one effect list that
+   explains all of them (intersect each field's candidate sets; a transition
+   that doesn't fit starts a new group).
+2. The else group: the largest group with code >= 400, or the largest group
+   if none.
+3. Decision list: repeat until only the else group is left: for every
+   remaining group, find the shortest conjunction (at most 3 tests, chosen
+   greedily: the test that keeps all of the group's transitions and excludes
+   the most of the other remaining groups' transitions; ties by fewer values
+   in a set, then by order of `test_candidates`) that holds on all of the
+   group and none of the other remaining groups. Take the group with the
+   shortest such conjunction (ties: most transitions, then lowest code); it
+   becomes the next case. A group no conjunction separates is split by its
+   best single test and retried; after 3 splits it is folded into the else
+   case.
+4. Alternatives: for each case, every other conjunction of the same length
+   that separates equally.
+5. Exceptions: a case B is an exception when another case A has the same code
+   and effects, B has more tests than A, and B's support is at most a third
+   of A's.
+6. Crashes: cases with code >= 500.
+
+Choices within the method:
+
+- Transitions are grouped with the ones that changed the most first, so a
+  call that changed nothing (an order already cancelled) joins the group whose
+  effects leave it as it was.
+- A field of a touched record that stayed the same rules out every effect
+  that would have changed it; records the call did not touch say nothing.
+- Groups with the same code and effects need not be told apart, so a case
+  only has to exclude transitions with a different outcome.
+- Splitting waits until no remaining group can be separated, and then splits
+  one group (the largest) by the test whose halves separate best.
+- Calls the engine decides by itself (401 without a known caller, 404 for a
+  record argument Flint believes is gone) are left to the engine.
+- Each conjunction evaluated counts one unit in `Effort.cases`.
+"""
+
+from __future__ import annotations
+
+import itertools
+from dataclasses import dataclass, replace
+
+from flint.effort import Effort
+from flint.records.engine import holds, step
+from flint.records.observe import (
+    Transition,
+    binding,
+    catalog,
+    left_to_engine,
+    same,
+    values,
+)
+from flint.records.propose import (
+    Change,
+    changes,
+    effect_key,
+    raw_tests,
+    set_size,
+    value_key,
+)
+from flint.records.rules import CallRules, Case, Effect, Expect, Test, World
+from flint.records.schema import CallSig, Schema
+
+MAX_TESTS_IN_CASE = 3
+MAX_SPLITS = 3
+MAX_SPLIT_TESTS = 60  # split tests tried per group
+MAX_ALTERNATIVES = 32  # per case
+MAX_TRIPLE_POOL = 40  # tests combined when looking for alternatives of three tests
+UNTRIED_CODE = 200  # the else case of a call never seen
+
+
+@dataclass
+class Learned:
+    rules: CallRules
+    alternatives: dict[int, list[tuple[Test, ...]]]  # case index -> other conjunctions
+    support: dict[int, list[int]]  # case index -> indices of the transitions behind it
+    exceptions: list[int]
+    crashes: list[int]
+
+
+@dataclass
+class _Part:
+    code: int
+    slots: list[Change]
+    members: list[int]  # positions in the call's own list
+    splits: int = 0
+
+    def effects(self) -> tuple[Effect, ...]:
+        fields, rest = [], []
+        for s in self.slots:
+            if s.kind == "new":
+                named = tuple((n, min(o, key=value_key)) for n, o in s.fields if o is not None)
+                rest.insert(0, Effect("new", type=s.type, fields=named))
+            elif s.options:
+                eff = min(s.options, key=effect_key)
+                (fields if s.kind == "field" else rest).append(eff)
+        fields.sort(key=lambda e: len(e.target))  # an argument's own fields first
+        return tuple(fields + rest)
+
+    def outcome(self) -> tuple:
+        return (self.code, self.effects())
+
+
+class _Call:
+    """One call's transitions, their values, and the tests' truth on each."""
+
+    def __init__(self, sig: CallSig, items: list[tuple[int, Transition]], schema: Schema):
+        self.sig, self.schema = sig, schema
+        self.cat = catalog(sig, schema)
+        self.by_path = {pi.path: pi for pi in self.cat}
+        self.index = [i for i, _ in items]
+        self.trans = [t for _, t in items]
+        self.vals = [values(t, sig, schema, self.cat) for t in self.trans]
+        self.binds = [binding(sig, t.call) for t in self.trans]
+        self.changes = [changes(t, sig, schema, self.cat, v) for t, v in zip(self.trans, self.vals)]
+        self._masks: dict[Test, int] = {}
+
+    def mask(self, test: Test) -> int:
+        m = self._masks.get(test)
+        if m is None:
+            m = 0
+            for k, t in enumerate(self.trans):
+                if holds(test, self.binds[k], t.before, self.sig, self.schema):
+                    m |= 1 << k
+            self._masks[test] = m
+        return m
+
+    def members(self, mask: int) -> list[int]:
+        return [k for k in range(len(self.trans)) if mask >> k & 1]
+
+    def candidates(self, part: int, others: int, mode: str = "hold") -> list[Test]:
+        group = [self.vals[k] for k in self.members(part)]
+        other = [self.vals[k] for k in self.members(others)]
+        tests = raw_tests(group, other, self.cat, mode)
+        if mode == "hold":
+            return [t for t in tests if self.mask(t) & part == part]
+        return [t for t in tests if 0 != self.mask(t) & part != part]
+
+    # ---------------------------------------------------------------- effects
+
+    def consistent(self, e: Effect, k: int) -> bool:
+        """False only when the transition shows the field this effect writes
+        ending at another value than the effect would give."""
+        t, vals = self.trans[k], self.vals[k]
+        holder = e.target[:-1]
+        rid = vals[holder]
+        typ = self.by_path[holder].target
+        if rid is None or (typ, rid) not in t.touched:
+            return True
+        before = t.before.get(typ, {}).get(rid)
+        after = t.after.get(typ, {}).get(rid)
+        name = e.target[-1]
+        if before is None or after is None or name not in after:
+            return True
+        v = vals[e.value] if isinstance(e.value, tuple) else e.value
+        if e.kind == "set":
+            new = v
+        else:
+            cur = before.get(name) or 0
+            new = cur + (v or 0) if e.kind == "add" else cur - (v or 0)
+        return same(new, after[name])
+
+    def fit(self, slots: list[Change], k: int) -> list[Change] | None:
+        """The group's slots narrowed to also explain transition k, or None."""
+        found = self.changes[k]
+
+        def meet(s: Change, ch: Change) -> Change | None:
+            if s.kind != ch.kind:
+                return None
+            if s.kind != "new":
+                both = s.options & ch.options
+                return replace(s, options=both) if both else None
+            if s.type != ch.type:
+                return None
+            fields = []
+            for (name, a), (_, b) in zip(s.fields, ch.fields):
+                both = b if a is None else a if b is None else a & b
+                if both is not None and not both:
+                    return None
+                fields.append((name, both))
+            return replace(s, fields=tuple(fields))
+
+        def go(ci: int, taken: dict[int, Change]) -> list[Change] | None:
+            if ci == len(found):
+                out = []
+                for si, s in enumerate(slots):
+                    if si in taken:
+                        out.append(taken[si])
+                        continue
+                    if s.kind != "field":
+                        return None
+                    keep = frozenset(e for e in s.options if self.consistent(e, k))
+                    if not keep:
+                        return None
+                    out.append(replace(s, options=keep))
+                return out
+            for si, s in enumerate(slots):
+                if si not in taken:
+                    m = meet(s, found[ci])
+                    if m is not None:
+                        r = go(ci + 1, {**taken, si: m})
+                        if r is not None:
+                            return r
+            return None
+
+        return go(0, {}) if len(found) <= len(slots) else None
+
+    def group(self) -> list[_Part]:
+        parts: list[_Part] = []
+        for k in sorted(range(len(self.trans)), key=lambda k: (-len(self.changes[k]), k)):
+            code = self.trans[k].code
+            for p in parts:
+                if p.code == code:
+                    slots = self.fit(p.slots, k)
+                    if slots is not None:
+                        p.slots = slots
+                        p.members.append(k)
+                        break
+            else:
+                parts.append(_Part(code, list(self.changes[k]), [k]))
+        for p in parts:
+            p.members.sort()
+        return parts
+
+    # ------------------------------------------------------------------ tests
+
+    def separate(self, part: int, others: int) -> tuple[Test, ...] | None:
+        """The greedy conjunction that keeps `part` and excludes `others`."""
+        pool = self.candidates(part, others)
+        left = others
+        conj: list[Test] = []
+        while left:
+            if len(conj) == MAX_TESTS_IN_CASE:
+                return None
+            best, best_key = None, None
+            for i, t in enumerate(pool):
+                Effort.cases += 1
+                gone = (left & ~self.mask(t)).bit_count()
+                if gone:
+                    key = (-gone, set_size(t), i)
+                    if best_key is None or key < best_key:
+                        best, best_key = t, key
+            if best is None:
+                return None
+            conj.append(best)
+            left &= self.mask(best)
+        return tuple(conj)
+
+    def alternatives(self, part: int, others: int, conj: tuple[Test, ...]) -> list[tuple[Test, ...]]:
+        pool = [t for t in self.candidates(part, others) if others & ~self.mask(t)]
+        if len(conj) == 3:
+            pool = pool[:MAX_TRIPLE_POOL]
+        out = []
+        for combo in itertools.combinations(pool, len(conj)):
+            Effort.cases += 1
+            if set(combo) == set(conj):
+                continue
+            m = part | others
+            for t in combo:
+                m &= self.mask(t)
+            if not m & others:
+                out.append(combo)
+                if len(out) == MAX_ALTERNATIVES:
+                    break
+        return out
+
+    def split(self, part: int, others: int) -> tuple[int, int] | None:
+        """Cut a group in two by the test whose halves separate best."""
+        best, best_key = None, None
+        for i, t in enumerate(self.candidates(part, others, "split")[:MAX_SPLIT_TESTS]):
+            halves = (part & self.mask(t), part & ~self.mask(t))
+            conjs = [self.separate(h, others) for h in halves]
+            ok = [c for c in conjs if c is not None]
+            if not ok:
+                continue
+            key = (-len(ok), sum(len(c) for c in ok) + MAX_TESTS_IN_CASE * (2 - len(ok)), i)
+            if best_key is None or key < best_key:
+                best, best_key = halves, key
+        return best
+
+
+def _bits(members: list[int]) -> int:
+    m = 0
+    for k in members:
+        m |= 1 << k
+    return m
+
+
+def _untried(sig: CallSig) -> Learned:
+    return Learned(CallRules(sig, (Case((), UNTRIED_CODE),)), {}, {0: []}, [], [])
+
+
+def learn_call(sig: CallSig, transitions: list[Transition], schema: Schema) -> Learned:
+    """Learn one call's cases from the transitions of that call in the list.
+    Support lists indices into `transitions`."""
+    items = [(i, t) for i, t in enumerate(transitions)
+             if t.call.name == sig.name and not left_to_engine(sig, t)]
+    if not items:
+        return _untried(sig)
+    c = _Call(sig, items, schema)
+    parts = c.group()
+    big = [p for p in parts if p.code >= 400] or parts
+    else_part = max(big, key=lambda p: (len(p.members), -p.code, -parts.index(p)))
+    pool = []
+    for p in parts:
+        if p is not else_part and p.outcome() == else_part.outcome():
+            else_part.members = sorted(else_part.members + p.members)
+        else:
+            pool.append(p)
+
+    chosen: list[tuple[tuple[Test, ...], _Part, list]] = []
+    while len(pool) > 1:
+        tried = []
+        for p in pool:
+            if p is else_part:
+                continue
+            others = _bits([k for q in pool if q.outcome() != p.outcome() for k in q.members])
+            tried.append((p, others, c.separate(_bits(p.members), others)))
+        ok = [x for x in tried if x[2] is not None]
+        if ok:
+            p, others, conj = min(ok, key=lambda x: (len(x[2]), -len(x[0].members), x[0].code,
+                                                     pool.index(x[0])))
+            chosen.append((conj, p, c.alternatives(_bits(p.members), others, conj)))
+            pool.remove(p)
+            continue
+        p, others, _ = max(tried, key=lambda x: (len(x[0].members), -pool.index(x[0])))
+        halves = None
+        if p.splits < MAX_SPLITS and len(p.members) > 1:
+            halves = c.split(_bits(p.members), others)
+        at = pool.index(p)
+        pool.remove(p)
+        if halves is not None:  # retried; otherwise folded into the else case
+            for h in reversed(halves):
+                pool.insert(at, _Part(p.code, p.slots, c.members(h), p.splits + 1))
+
+    cases = [Case(conj, p.code, p.effects()) for conj, p, _ in chosen]
+    cases.append(Case((), else_part.code, else_part.effects()))
+    sources = [p for _, p, _ in chosen] + [else_part]
+    support = {i: [c.index[k] for k in p.members] for i, p in enumerate(sources)}
+    alternatives = {i: alts for i, (_, _, alts) in enumerate(chosen)}
+    exceptions = sorted(
+        b for b, cb in enumerate(cases)
+        if any(a != b and (ca.code, ca.effects) == (cb.code, cb.effects)
+               and len(cb.tests) > len(ca.tests)
+               and 3 * len(support[b]) <= len(support[a])
+               for a, ca in enumerate(cases)))
+    crashes = [i for i, case in enumerate(cases) if case.code >= 500]
+    return Learned(CallRules(sig, tuple(cases)), alternatives, support, exceptions, crashes)
+
+
+def learn_world(schema: Schema, transitions: list[Transition],
+                expects: tuple[Expect, ...] = ()) -> tuple[World, dict[str, Learned]]:
+    """Learn every call of the schema. A call never seen gets a lone else case."""
+    learned = {sig.name: learn_call(sig, transitions, schema) for sig in schema.calls}
+    world = World(schema, tuple(learned[sig.name].rules for sig in schema.calls), expects)
+    return world, learned
+
+
+def _matches(observed: dict, predicted: dict | None) -> bool:
+    return predicted is not None and all(same(predicted.get(k), v) for k, v in observed.items())
+
+
+def predicts(world: World, t: Transition) -> bool:
+    """Whether the world gives the observed code and the observed touched
+    records. Created records are compared by type and fields, not by id."""
+    outcome, new, _ = step(world, t.before, t.call)
+    if outcome.code != t.code:
+        return False
+    seen_new = []
+    for typ, rid in sorted(t.touched):
+        after = t.after.get(typ, {}).get(rid)
+        if rid in t.before.get(typ, {}):
+            predicted = new.get(typ, {}).get(rid)
+            if after is None:
+                if predicted is not None:
+                    return False
+            elif not _matches(after, predicted):
+                return False
+        elif after is not None:
+            seen_new.append((typ, after))
+    made = [(typ, rec) for typ in sorted(new) for rid, rec in sorted(new[typ].items())
+            if rid not in t.before.get(typ, {})]
+    if len(made) != len(seen_new):
+        return False
+    for typ, after in seen_new:
+        hit = next((m for m in made if m[0] == typ and _matches(after, m[1])), None)
+        if hit is None:
+            return False
+        made.remove(hit)
+    return True
+

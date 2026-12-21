@@ -1,0 +1,45 @@
+-- Push: push every crate onto a green pad. A crate on a pad turns yellow.
+game Push
+layers background solid
+objects
+  floor  background 0
+  pad    background 3
+  wall   solid 5
+  player solid 2
+  crate  solid 9
+  placed solid 4
+legend
+  . = floor
+  # = floor wall
+  P = floor player
+  C = floor crate
+  o = pad
+  X = pad placed
+rules
+  on move >: [ player | crate | no solid ] -> [ | player | crate ]
+  on move >: [ player | placed | no solid ] -> [ | player | crate ]
+  on move >: [ player | no solid ] -> [ | player ]
+  every any: [ crate pad ] -> [ placed pad ]
+win
+  no crate
+levels
+#######
+#P....#
+#..C..#
+#..o..#
+#######
+
+#######
+#.....#
+#.CC..#
+#P..oo#
+#.....#
+#######
+
+########
+#..#...#
+#.C..C.#
+#.#oo#.#
+#P..C..#
+#...o..#
+########

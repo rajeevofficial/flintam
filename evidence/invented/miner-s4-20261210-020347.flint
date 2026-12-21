@@ -1,0 +1,49 @@
+game InventedMiner
+layers background solid
+objects
+  c0 background 0
+  c8 background 8
+  c12 solid 12
+  c13 solid 13
+  c14 solid 14
+legend
+  # = c13
+  . = c0
+  @ = c0 c14
+  o = c8
+  * = c0 c12
+rules
+  on move >: [ c12 | no solid ] -> [  | c12 ]
+  on act any: [ c14 | c12 ] -> [  | c12 ]
+  every up: [ c12 c14 ] -> [ c0 c12 ] when some c14
+  every left: [ c8 | no solid ] -> [ c0 |  ] when no c14
+win
+  some c12 on c8
+lose
+levels
+###########
+#....@*.@##
+#.@#..#.#o#
+#.@.@#.#.@#
+#.@...o#o.#
+#..##.#...#
+#.###..#.##
+###########
+
+###########
+#....@#.@##
+##.*.#.o..#
+#@..#.o@#.#
+#..#..##o##
+#@....#.###
+#...#.@#@.#
+###########
+
+###########
+#.@#*.##..#
+#.#.@.#...#
+#....@.#.##
+#.@...#@o.#
+##@##..##o#
+#.#...@.o##
+###########

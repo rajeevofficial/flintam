@@ -1,0 +1,55 @@
+[service]
+name = "workspace"
+base = "http://127.0.0.1:0"
+spec = "openapi.json"
+reset = "POST /__reset"
+allow = ["GET /*", "POST /*"]
+
+[identity]
+header = "X-User"
+
+[records.user]
+read = "GET /users/{id}"
+list = "GET /users"
+
+[records.project]
+read = "GET /projects/{id}"
+list = "GET /projects"
+
+[records.invitation]
+read = "GET /invitations/{id}"
+list = "GET /invitations"
+
+[records.membership]
+read = "GET /memberships/{id}"
+list = "GET /memberships"
+
+[calls.create_project]
+request = "POST /projects"
+body = { limit = "limit" }
+creates = "project"
+
+[calls.invite]
+request = "POST /projects/{p}/invitations"
+body = { user_id = "v", role = "role" }
+creates = "invitation"
+
+[calls.accept]
+request = "POST /invitations/{i}/accept"
+creates = "membership"
+
+[calls.decline]
+request = "POST /invitations/{i}/decline"
+
+[calls.revoke]
+request = "POST /invitations/{i}/revoke"
+
+[calls.change_role]
+request = "POST /memberships/{m}/role"
+body = { role = "role" }
+
+[calls.remove_member]
+request = "POST /memberships/{m}/remove"
+
+[calls.archive]
+request = "POST /projects/{p}/archive"

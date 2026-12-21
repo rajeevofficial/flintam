@@ -1,0 +1,47 @@
+[service]
+name = "directus"
+base = "http://localhost:8055"
+reset = "cmd: sh reset.sh"
+allow = ["GET /*", "POST /*", "PATCH /*"]
+
+[identity]
+scheme = "Bearer"
+tokens = { 1 = "DIR_ADMIN", 2 = "DIR_EDITOR" }
+roles = { 1 = "admin", 2 = "editor" }
+
+[records.category]
+read = "GET /items/categories/{id}"
+list = "GET /items/categories"
+
+[records.article]
+read = "GET /items/articles/{id}"
+list = "GET /items/articles"
+
+[calls.create_category]
+request = "POST /items/categories"
+body = { archived = "archived" }
+fixed = { name = "flint" }
+creates = "category"
+
+[calls.archive_category]
+request = "PATCH /items/categories/{c}"
+body = { archived = "archived" }
+
+[calls.create_article]
+request = "POST /items/articles"
+body = { status = "status", category = "c", views = "views", featured = "featured" }
+fixed = { title = "flint" }
+creates = "article"
+
+[calls.update_article]
+request = "PATCH /items/articles/{a}"
+body = { status = "status", views = "views", featured = "featured" }
+
+[calls.move_article]
+request = "PATCH /items/articles/{a}"
+body = { category = "c" }
+
+[calls.comment]
+request = "POST /comments"
+body = { item = "a" }
+fixed = { collection = "articles", comment = "flint" }

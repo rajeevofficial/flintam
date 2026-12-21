@@ -1,0 +1,58 @@
+world vikunja
+
+record user
+  -- the service can't read a user by id: the users are the ones [identity] tokens name
+  role {user}
+record project
+  is_archived bool
+  owner -> user
+  parent -> project
+record task
+  done bool
+  priority int
+  project -> project
+  created_by -> user
+record label
+  created_by -> user
+record team
+  created_by -> user
+
+call create_project() as user u
+
+call archive_project(project p, bool is_archived) as user u
+
+call create_task(project p) as user u
+
+call update_task(task t, bool done, int priority) as user u
+
+call move_task(task t, project p) as user u
+
+call create_label() as user u
+
+call add_label(task t, label l) as user u
+
+call create_team() as user u
+
+call share_with_team(project p, team m, int permission) as user u
+
+call share_with_bob(project p, int permission) as user u
+
+call comment(task t) as user u
+
+call assign(task t, user a) as user u
+
+call duplicate_project(project p) as user u
+
+call reparent(project p, project q) as user u
+
+call relate(task t, task o, {subtask, parenttask, related, duplicateof, duplicates, blocking, blocked, precedes, follows, copiedfrom, copiedto} kind) as user u
+
+call duplicate_task(task t) as user u
+
+call subscribe_task(task t) as user u
+
+call subscribe_project(project p) as user u
+
+call link_share(project p, int permission, int sharing_type) as user u
+
+call set_position(task t, int view, int position) as user u

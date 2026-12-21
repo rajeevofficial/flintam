@@ -1,0 +1,66 @@
+# The FlintAM mind's scheduled learner: learns the public apps in mind/worlds.toml,
+# scores the result on the sample services and cuts a version when anything changed.
+name: mind
+
+on:
+  schedule:
+    - cron: "17 4 * * *"  # daily; a cut happens only when something changed
+  workflow_dispatch:
+    inputs:
+      write:
+        description: "Save the version to the FlintAM mind (otherwise only the review folder)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mind
+  cancel-in-progress: false
+
+jobs:
+  cut:
+    # scheduled runs only on the public repo, where Actions minutes are free
+    if: github.event_name != 'schedule' || !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - name: Cut
+        env:
+          FLINT_SERVICE_KEY: ${{ secrets.FLINT_SERVICE_KEY }}
+          WRITE: ${{ github.event_name == 'schedule' || inputs.write }}
+        run: |
+          if [ "$WRITE" = "true" ]; then
+            if [ -z "$FLINT_SERVICE_KEY" ]; then
+              echo "::error::FLINT_SERVICE_KEY isn't set, so this run can't save a version. Add the secret, or run it by hand without write."
+              exit 1
+            fi
+            uv run python -m flint.hosted.cut cut --write
+          else
+            uv run python -m flint.hosted.cut cut
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mind-cut
+          # cut/held holds a held app's rules and crash calls: never uploaded,
+          # since a public repo's artifacts are public
+          path: |
+            cut/
+            !cut/held/
+          if-no-files-found: ignore
+      # last, once the rest of the cut is saved and uploaded: a held app fails the
+      # job, so the owner hears of it, and the public log names nothing
+      - name: Held for review
+        if: always()
+        run: |
+          if [ -n "$(ls -A cut/held 2>/dev/null)" ]; then
+            echo "::error::An app was held for review; see the run locally."
+            exit 1
+          fi

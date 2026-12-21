@@ -1,0 +1,37 @@
+-- Paint: every step paints the floor. You can't step on paint. Paint it all.
+game Paint
+layers background solid
+objects
+  floor  background 0
+  paint  background 4
+  wall   solid 5
+  player solid 2
+legend
+  . = floor
+  # = wall
+  P = paint player
+rules
+  on move >: [ player | floor no solid ] -> [ | paint player ]
+win
+  no floor
+levels
+#####
+#P..#
+#...#
+#...#
+#####
+
+######
+#P...#
+#..#.#
+#....#
+#....#
+######
+
+#######
+#P....#
+#..#..#
+#.....#
+#.#...#
+#.....#
+#######

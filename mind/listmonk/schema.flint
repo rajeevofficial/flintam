@@ -1,0 +1,47 @@
+world listmonk
+
+record user
+  -- the API users the tokens name: one admin, one that may only read
+  role {admin, viewer}
+record subscriber
+  status {enabled, disabled, blocklisted}
+record list
+  type {public, private, temporary}
+  optin {single, double}
+  subscriber_count int
+record template
+  type {campaign, campaign_visual, tx}
+  is_default bool
+record campaign
+  status {draft, scheduled, running, paused, cancelled, finished}
+  type {regular, optin}
+  template -> template
+  archive bool
+
+call create_subscriber({enabled, disabled, blocklisted} status) as user u
+
+call set_subscriber_status(subscriber s, {enabled, disabled, blocklisted} status) as user u
+
+call blocklist(subscriber s) as user u
+
+call create_list({public, private, temporary} type, {single, double} optin) as user u
+
+call update_list(list l, {public, private, temporary} type, {single, double} optin) as user u
+
+call add_to_list(subscriber s, list l) as user u
+
+call remove_from_list(subscriber s, list l) as user u
+
+call create_template({campaign, tx} type) as user u
+
+call make_default(template t) as user u
+
+call create_campaign(list l, template t, {regular, optin} type) as user u
+
+call set_campaign_status(campaign c, {scheduled, running, paused, cancelled} status) as user u
+
+call change_template(campaign c, template t) as user u
+
+call archive_campaign(campaign c, bool archive) as user u
+
+call send_optin(subscriber s) as user u

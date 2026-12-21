@@ -1,0 +1,29 @@
+{
+  "name": "flint",
+  "version": "0.1.0",
+  "description": "FlintAM learns how a service behaves by trying it in a sandbox, and shows what a change would do.",
+  "author": {
+    "name": "Spanflux LLC",
+    "email": "hello@flintam.com",
+    "url": "https://flintam.com"
+  },
+  "homepage": "https://flintam.com",
+  "repository": "https://github.com/spanflux/flintam",
+  "license": "Apache-2.0",
+  "keywords": [
+    "api",
+    "testing",
+    "mcp",
+    "rules",
+    "what-if"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "FlintAM",
+    "shortDescription": "FlintAM learns how a service behaves by trying it.",
+    "developerName": "Spanflux LLC",
+    "websiteURL": "https://flintam.com",
+    "logo": "./.claude-plugin/icon.png"
+  }
+}

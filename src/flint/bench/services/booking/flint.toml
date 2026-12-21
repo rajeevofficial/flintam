@@ -1,0 +1,48 @@
+[service]
+name = "booking"
+base = "http://127.0.0.1:0"
+spec = "openapi.json"
+reset = "POST /__reset"
+allow = ["GET /*", "POST /*"]
+
+[identity]
+header = "X-User"
+
+[records.user]
+read = "GET /users/{id}"
+list = "GET /users"
+
+[records.show]
+read = "GET /shows/{id}"
+list = "GET /shows"
+
+[records.seat]
+read = "GET /seats/{id}"
+list = "GET /seats"
+
+[records.hold]
+read = "GET /holds/{id}"
+list = "GET /holds"
+
+[calls.request_hold]
+request = "POST /holds"
+body = { seat_id = "s" }
+creates = "hold"
+
+[calls.place]
+request = "POST /holds/{h}/place"
+
+[calls.confirm]
+request = "POST /holds/{h}/confirm"
+
+[calls.release]
+request = "POST /holds/{h}/release"
+
+[calls.claim]
+request = "POST /holds/{h}/claim"
+
+[calls.cancel_booking]
+request = "POST /holds/{h}/cancel"
+
+[calls.close_show]
+request = "POST /shows/{sh}/close"

@@ -1,0 +1,49 @@
+game Glide
+layers background solid
+objects
+  c0 background 0
+  c3 background 3
+  c7 background 7
+  c5 solid 5
+  c2 solid 2
+legend
+  . = c0
+  G = c3
+  R = c7
+  # = c5
+  P = c0 c2
+rules
+  on move >: [ c2 | no solid ] -> [ | c2 ]
+  on move > repeat also: [ c2 no c7 | no solid ] -> [ | c2 ]
+win
+  some c2 on c3
+levels
+#########
+#.......#
+#.....P.#
+##...#..#
+#.#....##
+###.#...#
+#..G....#
+#########
+
+##########
+#...###..#
+#........#
+#R#......#
+#....#...#
+##...#.G##
+#.R...##.#
+#......P.#
+##########
+
+###########
+#...#.R.G.#
+#.........#
+#.#.##...##
+#...#.#...#
+#...#R#.#.#
+##.RP..#..#
+#...#.....#
+#.......#.#
+###########

@@ -1,0 +1,1432 @@
+{
+ "game": "bridge",
+ "seed": 2,
+ "budget": 600.0,
+ "learned_rules": 3,
+ "candidates": 226,
+ "tried": 226,
+ "seconds": 631.3,
+ "work_seconds": 365.3,
+ "cut_short": false,
+ "rejected": {
+  "a new lose condition only makes the old game harder": 72,
+  "no 3 levels found": 6,
+  "can't be won": 58,
+  "too easy: fewest moves under 8": 77,
+  "won at start": 4
+ },
+ "best": {
+  "change": {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c0 ]"
+  },
+  "fewest": [
+   11,
+   13,
+   18
+  ],
+  "random_wins": [
+   2,
+   2,
+   0
+  ],
+  "depth": 14.0
+ },
+ "runners_up": [
+  {
+   "change": {
+    "kind": "swap",
+    "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+    "after": "on move >: [ c13 | c12 | c10 ] -> [  | c9 |  ]"
+   },
+   "fewest": [
+    9,
+    11,
+    21
+   ],
+   "random_wins": [
+    4,
+    1,
+    0
+   ],
+   "depth": 13.666666666666666
+  },
+  {
+   "change": {
+    "kind": "swap",
+    "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+    "after": "on move >: [ c13 | no solid ] -> [  | c9 ]"
+   },
+   "fewest": [
+    11,
+    14,
+    15
+   ],
+   "random_wins": [
+    4,
+    1,
+    0
+   ],
+   "depth": 13.333333333333334
+  },
+  {
+   "change": {
+    "kind": "swap",
+    "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+    "after": "on move >: [ c9 | c12 | c13 ] -> [  | c9 |  ]"
+   },
+   "fewest": [
+    9,
+    10,
+    17
+   ],
+   "random_wins": [
+    0,
+    3,
+    0
+   ],
+   "depth": 12.0
+  },
+  {
+   "change": {
+    "kind": "swap",
+    "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+    "after": "on move >: [ c9 | c13 | c10 ] -> [  | c9 |  ]"
+   },
+   "fewest": [
+    8,
+    10,
+    13
+   ],
+   "random_wins": [
+    2,
+    2,
+    2
+   ],
+   "depth": 10.333333333333334
+  },
+  {
+   "change": {
+    "kind": "swap",
+    "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+    "after": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c3 ]"
+   },
+   "fewest": [
+    8,
+    10,
+    13
+   ],
+   "random_wins": [
+    4,
+    2,
+    0
+   ],
+   "depth": 10.333333333333334
+  }
+ ],
+ "rejected_list": [
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c3 on c0",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c10 on c9",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c9 on c0",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c0 on c10",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c12 on c0",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c12 on c3",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c12 on c10",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c12 on c0",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c10",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c0",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c13 on c9",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "no c13",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c12 on c10",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c3 on c9",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c10 on c9",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c13 on c10",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c13 on c10",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c9 on c13",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c10 on c0",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c13 on c9",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c10 on c0",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "no c12",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c3 on c12",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c12 on c9",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c10 on c3",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c9 on c3",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c0 on c10",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c0 on c12",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "no c9",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c13 on c0",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c9 on c10",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c0 on c3",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "no c10",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c13 on c12",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "no c3",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c13 on c3",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c9 on c12",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c9 on c12",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c3 on c10",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c9 on c13",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c0 on c9",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "no c0",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c3 on c12",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c3",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c13",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c10 on c13",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c9",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c12 on c3",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c0 on c3",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c12 on c9",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c13 on c0",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c10 on c12",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c12 on c13",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c12",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c13 on c3",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c3 on c10",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c3 on c13",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c3 on c9",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c9 on c10",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c0 on c13",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c0 on c13",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c9 on c3",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c10 on c12",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c9 on c0",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c10 on c3",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c0 on c9",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c12 on c13",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c10 on c13",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c3 on c0",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c13 on c12",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "all c0 on c12",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "lose",
+   "before": "",
+   "after": "some c3 on c13",
+   "reason": "a new lose condition only makes the old game harder"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c0 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "no 3 levels found"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c3 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c10 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "no 3 levels found"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c12 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c13 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "no 3 levels found"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c0 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c3 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c9 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c10 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "no 3 levels found"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid ] -> [  | c0 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid ] -> [  | c3 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid ] -> [  | c10 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid ] -> [  | c12 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid ] -> [  | c13 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c9 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c10 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c13 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move up: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move down: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move left: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move right: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move any: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ no solid | c12 | c9 ] -> [ c12 | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 no background | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 no solid | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 no c0 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 no c3 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 no c10 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 no c12 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 no c13 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 no background | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 no solid | no solid ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 no c0 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 no c3 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 no c9 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 no c10 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 no c13 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid no background ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid no c0 ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid no c3 ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid no c9 ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid no c10 ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid no c12 ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on move >: [ c9 | c12 | no solid no c13 ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "trigger",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on up >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "trigger",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on down >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "trigger",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on left >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "trigger",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "on right >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "remove",
+   "before": "on move >: [ c9 | c12 | no solid ] -> [  | c9 | c12 ]",
+   "after": "",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c0 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c3 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c10 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c12 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c3 | c10 ] -> [  | c9 |  ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c9 | c10 ] -> [  | c9 |  ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c10 | c10 ] -> [  | c9 |  ]",
+   "reason": "no 3 levels found"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c0 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c3 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c9 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c12 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c10 ] -> [  | c0 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c10 ] -> [  | c3 |  ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c10 ] -> [  | c10 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c10 ] -> [  | c12 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c10 ] -> [  | c13 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move up: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move down: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move left: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move right: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move any: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c10 | c12 | c9 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 no background | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 no solid | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 no c0 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 no c3 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 no c10 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 no c12 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 no c13 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 no background | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 no solid | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 no c0 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 no c3 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 no c9 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 no c10 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 no c13 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c10 no background ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c10 no solid ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c10 no c0 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c10 no c3 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c10 no c9 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c10 no c12 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on move >: [ c9 | c12 | c10 no c13 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "trigger",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on up >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "trigger",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on down >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "trigger",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on left >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "trigger",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "on right >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "remove",
+   "before": "on move >: [ c9 | c12 | c10 ] -> [  | c9 |  ]",
+   "after": "",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c0 | no solid ] -> [  | c9 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c3 | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c10 | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c12 | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 | no solid ] -> [  | c0 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 | no solid ] -> [  | c3 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 | no solid ] -> [  | c10 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 | no solid ] -> [  | c12 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "swap",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 | no solid ] -> [  | c13 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move up: [ c9 | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move down: [ c9 | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move left: [ c9 | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move right: [ c9 | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move any: [ c9 | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "direction",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ no solid | c9 ] -> [ c9 |  ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 no background | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 no solid | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 no c0 | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 no c3 | no solid ] -> [  | c9 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 no c10 | no solid ] -> [  | c9 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 no c12 | no solid ] -> [  | c9 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 no c13 | no solid ] -> [  | c9 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 |  ] -> [  | c9 ]",
+   "reason": "no 3 levels found"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 | no solid no background ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 | no solid no c0 ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 | no solid no c3 ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 | no solid no c9 ] -> [  | c9 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 | no solid no c10 ] -> [  | c9 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 | no solid no c12 ] -> [  | c9 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "negation",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on move >: [ c9 | no solid no c13 ] -> [  | c9 ]",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "trigger",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on up >: [ c9 | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "trigger",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on down >: [ c9 | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "trigger",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on left >: [ c9 | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "trigger",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "on right >: [ c9 | no solid ] -> [  | c9 ]",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "remove",
+   "before": "on move >: [ c9 | no solid ] -> [  | c9 ]",
+   "after": "",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "win",
+   "before": "some c9 on c3",
+   "after": "all c9 on c3",
+   "reason": "too easy: fewest moves under 8"
+  },
+  {
+   "kind": "win",
+   "before": "some c9 on c3",
+   "after": "no c9",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "win",
+   "before": "some c9 on c3",
+   "after": "some c9",
+   "reason": "won at start"
+  },
+  {
+   "kind": "win",
+   "before": "some c9 on c3",
+   "after": "some c0 on c3",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "win",
+   "before": "some c9 on c3",
+   "after": "some c3 on c3",
+   "reason": "won at start"
+  },
+  {
+   "kind": "win",
+   "before": "some c9 on c3",
+   "after": "some c10 on c3",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "win",
+   "before": "some c9 on c3",
+   "after": "some c12 on c3",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "win",
+   "before": "some c9 on c3",
+   "after": "some c13 on c3",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "win",
+   "before": "some c9 on c3",
+   "after": "some c9 on c0",
+   "reason": "won at start"
+  },
+  {
+   "kind": "win",
+   "before": "some c9 on c3",
+   "after": "some c9 on c9",
+   "reason": "won at start"
+  },
+  {
+   "kind": "win",
+   "before": "some c9 on c3",
+   "after": "some c9 on c10",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "win",
+   "before": "some c9 on c3",
+   "after": "some c9 on c12",
+   "reason": "can't be won"
+  },
+  {
+   "kind": "win",
+   "before": "some c9 on c3",
+   "after": "some c9 on c13",
+   "reason": "can't be won"
+  }
+ ]
+}

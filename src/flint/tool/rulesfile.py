@@ -1,0 +1,183 @@
+"""`behaviour.flint` and the evidence file beside it.
+
+The rules file is the learned world in the rule language, with a comment
+under every case saying which tries support it and how to rerun one, a
+list of surprises and a line about the invented tests. Every added line
+starts with `--`, so `read_rules` parses the file back to the same world.
+The evidence file starts with one JSON line holding the start state as
+read after a reset (record fields only), then has one JSON line per try:
+calls and outcomes, never response bodies or headers.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from importlib import metadata
+from pathlib import Path
+
+from flint.records.lang import format_world, parse
+from flint.records.memory import fingerprint, read_json
+from flint.records.mind import LearnResult, Surprise
+from flint.records.rules import World
+from flint.records.schema import Call, Outcome, Schema, State
+
+EVIDENCE_NAME = "behaviour.evidence.jsonl"
+NOT_SEEN = "not seen yet"
+
+
+@dataclass
+class Try:
+    """One try as the evidence file keeps it."""
+
+    n: int
+    calls: list[Call]
+    outcomes: list[Outcome]
+    test: bool = False
+
+
+def flint_version() -> str:
+    try:
+        import flint
+
+        v = getattr(flint, "__version__", None)
+        if v:
+            return str(v)
+    except ImportError:  # pragma: no cover
+        pass
+    try:
+        return metadata.version("flint-am")
+    except metadata.PackageNotFoundError:
+        return "unknown"
+
+
+def _plural(n: int, word: str) -> str:
+    return f"{n} {word}" if n == 1 else f"{n} {word}s"
+
+
+def _tries(ns: list[int]) -> str:
+    return ", ".join(str(n) for n in ns)
+
+
+def _header(result: LearnResult, source: str, seed: int, date: str | None) -> list[str]:
+    stats = f"seed {seed}, {result.calls} calls in {len(result.tries)} tries"
+    if date:
+        stats += f", {date}"
+    lines = [f"behaviour.flint: learned by Flint {flint_version()} from {source}",
+             f"{stats}. Rerun: flint learn --seed {seed}"]
+    if result.budget_spent:
+        lines.append("the call budget ran out before learning finished")
+    if result.stopped:
+        lines.append("stopped early: " + " ".join(result.stopped.split()))
+    return lines
+
+
+def _notes(result: LearnResult) -> dict[tuple[str, int], list[str]]:
+    notes: dict[tuple[str, int], list[str]] = {}
+    for rules in result.world.calls:
+        name = rules.sig.name
+        ld = result.learned.get(name)
+        for i in range(len(rules.cases)):
+            support = ld.support.get(i, []) if ld else []
+            lines = []
+            if not support:
+                lines.append(NOT_SEEN)
+            else:
+                tries = sorted({result.transitions[j].try_n for j in support})
+                lines.append(f"seen in tries {_tries(tries)} ({_plural(len(support), 'call')}). "
+                             f"Rerun: flint replay {tries[0]}")
+            if ld and i in ld.exceptions:
+                lines.append(f"surprise: exception to the next case. Rerun: flint replay {_first_try(result, ld, i)}")
+            if ld and i in ld.crashes:
+                lines.append(f"surprise: crash. Rerun: flint replay {_first_try(result, ld, i)}")
+            notes[(name, i)] = lines
+    return notes
+
+
+def _first_try(result: LearnResult, ld, i: int) -> int:
+    support = ld.support.get(i, [])
+    return min((result.transitions[j].try_n for j in support), default=0)
+
+
+def surprise_line(s: Surprise) -> str:
+    if s.kind == "broken" and s.try_n == 0 and s.call == "(start)":
+        return f"{s.kind:<10} {s.text}"
+    return f"{s.kind:<10} {s.text} (try {s.try_n}). Rerun: flint replay {s.try_n}"
+
+
+def write_rules(result: LearnResult, path: Path, source: str, seed: int, date: str | None = None) -> None:
+    text = format_world(result.world, notes=_notes(result),
+                        surprises=[surprise_line(s) for s in result.surprises],
+                        header=_header(result, source, seed, date))
+    n_tests = len(result.tests)
+    text += "\n-- tests\n"
+    text += (f"--   {_plural(n_tests, 'invented test')} in {EVIDENCE_NAME}, rerun all: flint replay --all\n")
+    Path(path).write_text(text)
+
+
+def read_rules(path: Path) -> World:
+    return parse(Path(path).read_text())
+
+
+# -------------------------------------------------------------------- evidence
+
+
+def _call_json(c: Call) -> dict:
+    return {"name": c.name, "args": {k: v for k, v in c.args}, "caller": c.caller}
+
+
+def _outcome_json(o: Outcome) -> dict:
+    return {"code": o.code, "created": list(o.created) if o.created else None}
+
+
+def write_evidence(result: LearnResult, path: Path, schema: Schema | None = None) -> None:
+    """With `schema`, the file is also Flint's memory of the system: the first
+    line gains the schema's fingerprint and each try what was read back after
+    each call (see flint.records.memory)."""
+    tests = set(result.tests)
+    head: dict = {"start": result.start}
+    if schema is not None:
+        head["fingerprint"] = fingerprint(schema)
+    lines = [json.dumps(head, separators=(",", ":"), sort_keys=True)]
+    broke = {s.try_n: s.call for s in result.surprises if s.kind == "broken" and s.try_n}
+    by_try: dict[int, list[dict]] = {}
+    for k, t in enumerate(result.transitions):
+        by_try.setdefault(t.try_n, []).append(read_json(t, k in result.cut))
+    for t in result.tries:
+        line = {
+            "try": t.n, "test": t.n in tests,
+            "calls": [_call_json(c) for c in t.calls],
+            "outcomes": [_outcome_json(o) for o in t.outcomes],
+        }
+        if schema is not None:
+            line["reads"] = by_try.get(t.n, [])
+            if t.n in broke:
+                line["broke"] = broke[t.n]
+        lines.append(json.dumps(line, separators=(",", ":")))
+    Path(path).write_text("".join(line + "\n" for line in lines))
+
+
+def read_evidence(path: Path) -> list[Try]:
+    tries = []
+    for line in Path(path).read_text().splitlines():
+        if not line.strip():
+            continue
+        d = json.loads(line)
+        if "try" not in d:
+            continue
+        calls = [Call(c["name"], tuple(c["args"].items()), c["caller"]) for c in d["calls"]]
+        outcomes = [Outcome(o["code"], None, tuple(o["created"]) if o["created"] else None)
+                    for o in d["outcomes"]]
+        tries.append(Try(d["try"], calls, outcomes, d["test"]))
+    return tries
+
+
+def read_start(path: Path) -> State:
+    """The start state kept in the evidence file ({} if it has none)."""
+    for line in Path(path).read_text().splitlines():
+        if line.strip():
+            d = json.loads(line)
+            if "start" in d:
+                return {typ: {int(rid): rec for rid, rec in recs.items()}
+                        for typ, recs in d["start"].items()}
+    return {}

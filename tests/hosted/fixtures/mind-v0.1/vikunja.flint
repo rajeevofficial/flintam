@@ -1,0 +1,146 @@
+-- behaviour.flint: learned by Flint 0.1.0 from Vikunja v2.9.1
+-- seed 0, 1461 calls in 188 tries. Rerun: flint learn --seed 0
+world vikunja
+
+record user
+  role {user}
+record project
+  is_archived bool
+  owner       -> user
+  parent      -> project
+record task
+  done       bool
+  priority   int
+  project    -> project
+  created_by -> user
+record label
+  created_by -> user
+record team
+  created_by -> user
+
+call create_project() as user u
+  else -> 201, new project(is_archived=false, owner=u, parent=none)
+      -- seen in tries 1, 85, 113, 148 (4 calls). Rerun: flint replay 1
+
+call archive_project(project p, bool is_archived) as user u
+  case is_archived = false and p.owner = u -> 200
+      -- seen in tries 21, 137 (2 calls). Rerun: flint replay 21
+  case p.owner = u                         -> 412
+      -- seen in tries 51, 143 (2 calls). Rerun: flint replay 51
+  else                                     -> 403
+      -- seen in tries 2, 50, 149, 152 (4 calls). Rerun: flint replay 2
+
+call create_task(project p) as user u
+  case p.owner = u -> 201, new task(done=false, priority=0, project=p, created_by=u)
+      -- seen in tries 3, 11, 12, 13, 15, 16, 17, 18, 19, 20, 22, 23, 24, 27, 28, 31, 32, 33, 36, 37, 38, 39, 42, 43, 45, 46, 47, 49, 52, 54, 55, 56, 58, 59, 61, 62, 64, 65, 67, 68, 69, 71, 72, 74, 76, 77, 79, 80, 81, 83, 84, 85, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 135, 139, 141, 142, 144, 146, 147, 150, 154, 156, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187 (157 calls). Rerun: flint replay 3
+  else             -> 403
+      -- seen in tries 60, 188 (2 calls). Rerun: flint replay 60
+
+call update_task(task t, bool done, int priority) as user u
+  case t.created_by = u -> 200, t.done = done, t.priority = priority
+      -- seen in tries 11, 37, 38, 39, 42, 43, 45, 46, 47, 49, 52, 54, 55, 56, 58, 59, 68, 71, 72, 76, 77, 81, 84, 90, 107, 110, 113, 114, 115, 126, 127, 128, 129, 142, 146, 147, 150, 156, 163, 164, 165, 171, 174, 177, 178, 179, 187 (51 calls). Rerun: flint replay 11
+  else                  -> 403
+      -- seen in tries 22, 107, 171 (3 calls). Rerun: flint replay 22
+
+call move_task(task t, project p) as user u
+  case t.created_by = u and p.owner = u -> 200, t.done = false, t.project = p
+      -- seen in tries 38, 79, 85, 113 (4 calls). Rerun: flint replay 38
+  else                                  -> 403
+      -- seen in tries 12, 23, 59, 61, 72, 77 (6 calls). Rerun: flint replay 12
+
+call create_label() as user u
+  else -> 201, new label(created_by=u)
+      -- seen in tries 4, 13, 24, 39, 52, 65, 144, 150 (8 calls). Rerun: flint replay 4
+
+call add_label(task t, label l) as user u
+  case l.created_by = u -> 201
+      -- seen in tries 13, 52, 144, 150 (4 calls). Rerun: flint replay 13
+  else                  -> 403
+      -- seen in tries 24, 39, 65 (3 calls). Rerun: flint replay 24
+
+call create_team() as user u
+  else -> 201, new team(created_by=u)
+      -- seen in tries 5, 14, 25, 40, 132, 138, 145, 151, 153 (9 calls). Rerun: flint replay 5
+
+call share_with_team(project p, team m, int permission) as user u
+  case permission >= 4                  -> 400
+      -- seen in tries 132, 145 (2 calls). Rerun: flint replay 132
+  case m.created_by = u and p.owner = u -> 201
+      -- seen in tries 14, 151, 153 (3 calls). Rerun: flint replay 14
+  else                                  -> 403
+      -- seen in tries 25, 40, 138 (3 calls). Rerun: flint replay 25
+
+call share_with_bob(project p, int permission) as user u
+  case permission >= 3 -> 400
+      -- seen in tries 26, 66, 73 (3 calls). Rerun: flint replay 26
+  case p.owner = u     -> 409
+      -- seen in tries 53, 111, 157 (3 calls). Rerun: flint replay 53
+  else                 -> 403
+      -- seen in tries 6, 41, 78, 155, 159 (5 calls). Rerun: flint replay 6
+
+call comment(task t) as user u
+  case t.created_by = u -> 201
+      -- seen in tries 15, 42, 139, 146 (4 calls). Rerun: flint replay 15
+  else                  -> 403
+      -- seen in tries 27, 114 (2 calls). Rerun: flint replay 27
+
+call assign(task t, user a) as user u
+  case t.created_by = u and a = u -> 201
+      -- seen in tries 16, 68, 154, 156 (4 calls). Rerun: flint replay 16
+  else                            -> 403
+      -- seen in tries 28, 43, 54, 67, 115 (5 calls). Rerun: flint replay 28
+
+call duplicate_project(project p) as user u
+  case p.owner = u -> 201
+      -- seen in tries 29, 130 (2 calls). Rerun: flint replay 29
+  else             -> 403
+      -- seen in tries 7, 133 (2 calls). Rerun: flint replay 7
+
+call reparent(project p, project q) as user u
+  case p = q and p.owner = u       -> 412
+      -- seen in tries 8, 140 (2 calls). Rerun: flint replay 8
+  case p.owner = u and q.owner = u -> 200
+      -- seen in tries 148 (1 call). Rerun: flint replay 148
+  else                             -> 403
+      -- seen in tries 30, 44, 134 (3 calls). Rerun: flint replay 30
+
+call relate(task t, task o, {subtask, parenttask, related, duplicateof, duplicates, blocking, blocked, precedes, follows, copiedfrom, copiedto} kind) as user u
+  case t != o and o.created_by = u -> 201
+      -- seen in tries 31, 62, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 166, 167, 168, 169, 170, 172, 173, 175, 176, 178, 179 (24 calls). Rerun: flint replay 31
+  case o.created_by = u            -> 400
+      -- seen in tries 45, 74, 80, 87, 91, 94, 96, 98, 100, 102, 104, 106 (12 calls). Rerun: flint replay 45
+  else                             -> 403
+      -- seen in tries 17, 55, 69, 83, 89, 93, 95, 97, 99, 101, 103, 105, 108, 109, 116, 180, 181, 182, 183, 184, 185, 186, 187 (23 calls). Rerun: flint replay 17
+
+call duplicate_task(task t) as user u
+  case t.created_by = u -> 201
+      -- seen in tries 18, 56, 141, 147 (4 calls). Rerun: flint replay 18
+  else                  -> 403
+      -- seen in tries 32, 46 (2 calls). Rerun: flint replay 32
+
+call subscribe_task(task t) as user u
+  else -> 401
+      -- seen in tries 19, 33, 47, 135, 142 (5 calls). Rerun: flint replay 19
+
+call subscribe_project(project p) as user u
+  else -> 401
+      -- seen in tries 9, 34, 131, 136 (4 calls). Rerun: flint replay 9
+
+call link_share(project p, int permission, int sharing_type) as user u
+  case permission < 3 and p.owner = u -> 201
+      -- seen in tries 35, 57, 70, 75, 160, 161 (6 calls). Rerun: flint replay 35
+  case permission < 3                 -> 403
+      -- seen in tries 48, 112 (2 calls). Rerun: flint replay 48
+  else                                -> 400
+      -- seen in tries 10, 63, 82, 86, 158 (5 calls). Rerun: flint replay 10
+
+call set_position(task t, int view, int position) as user u
+  case t.created_by = u and view >= 1 -> 200
+      -- seen in tries 20, 76, 81, 88, 90, 92, 129, 162, 163, 164 (10 calls). Rerun: flint replay 20
+  case t.created_by = u               -> 404
+      -- seen in tries 64, 128 (2 calls). Rerun: flint replay 64
+  else                                -> 403
+      -- seen in tries 36, 49, 58, 71, 84, 165 (6 calls). Rerun: flint replay 36
+
+-- tests
+--   16 invented tests in behaviour.evidence.jsonl, rerun all: flint replay --all

@@ -1,0 +1,55 @@
+game Flip
+layers background solid
+objects
+  c0 background 0
+  c3 background 3
+  c12 background 12
+  c5 solid 5
+  c2 solid 2
+  c10 solid 10
+kinds
+  body = c2 c10
+legend
+  . = c0
+  G = c3
+  X = c12
+  # = c5
+  P = c0 c2
+rules
+  on act up: [ c2 ] -> [ c10 ]
+  on act up: [ c10 ] -> [ c2 ]
+  on left >: [ body | no solid ] -> [ | body ]
+  on right >: [ body | no solid ] -> [ | body ]
+  every down repeat: [ c2 no c3 no c12 | no solid ] -> [ | c2 ]
+  every up repeat: [ c10 no c3 no c12 | no solid ] -> [ | c10 ]
+win
+  some body on c3
+lose
+  some body on c12
+levels
+#########
+#G#.....#
+#.....#.#
+#.X...#.#
+#.#.#P#X#
+#...##X.#
+#########
+
+##########
+#....#.#X#
+#.#.....##
+#..X.X##.#
+##PX..#..#
+#.###.X..#
+#.G.....##
+##########
+
+###########
+#X....#...#
+###.X.#.#.#
+##........#
+##...#.XG##
+#...X##..##
+#..X##X.#X#
+##..PX....#
+###########

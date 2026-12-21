@@ -1,0 +1,62 @@
+-- booking: shows, seats, holds on seats, and a one-place waitlist per seat.
+-- These are the intended rules of the service.
+world booking
+
+record user
+  role       {member, admin}
+record show
+  status     {open, closed}
+  capacity   int
+  free       int
+record seat
+  status     {free, held, booked}
+  show       -> show
+  holder     -> hold
+  next_hold  -> hold
+record hold
+  status     {pending, active, waiting, confirmed, released}
+  seat       -> seat
+  show       -> show
+  user       -> user
+
+call request_hold(seat s) as user u
+  case s.show.status = closed  -> 409
+  else                         -> 201, new hold(status=pending, seat=s, show=s.show, user=u)
+
+call place(hold h) as user u
+  case h.user != u                                        -> 403
+  case h.status != pending                                -> 409
+  case h.show.status = closed                             -> 409
+  case h.seat.status = free and h.seat.next_hold is none  -> 200, h.status = active, h.seat.status = held, h.seat.holder = h, h.show.free -= 1
+  case h.seat.status != free and h.seat.next_hold is none -> 200, h.status = waiting, h.seat.next_hold = h
+  else                                                    -> 409
+
+call confirm(hold h) as user u
+  case h.user != u           -> 403
+  case h.status = active     -> 200, h.status = confirmed, h.seat.status = booked
+  else                       -> 409
+
+call release(hold h) as user u
+  case h.user != u and u.role = member  -> 403
+  case h.status = active                -> 200, h.status = released, h.seat.status = free, h.seat.holder = none, h.show.free += 1
+  case h.status = waiting               -> 200, h.status = released, h.seat.next_hold = none
+  case h.status = pending               -> 200, h.status = released
+  else                                  -> 409
+
+call claim(hold h) as user u
+  case h.user != u                                 -> 403
+  case h.status = waiting and h.seat.status = free -> 200, h.status = active, h.seat.status = held, h.seat.holder = h, h.seat.next_hold = none, h.show.free -= 1
+  else                                             -> 409
+
+call cancel_booking(hold h) as user u
+  case u.role != admin       -> 403
+  case h.status = confirmed  -> 200, h.status = released, h.seat.status = free, h.seat.holder = none, h.show.free += 1
+  else                       -> 409
+
+call close_show(show sh) as user u
+  case u.role != admin       -> 403
+  case sh.status = closed    -> 409
+  else                       -> 200, sh.status = closed
+
+expect show.free >= 0
+expect show.free <= show.capacity

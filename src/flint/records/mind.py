@@ -1,0 +1,707 @@
+"""Learn a system of records by experimenting on it.
+
+The loop: reset and read the whole start state once (reset is deterministic,
+so it is kept). Then tries: each try resets, plans to the first reachable
+target, makes the planned calls, and after each call reads back what the call
+could have touched. Before each call Flint guesses the outcome with its
+current rules; a wrong guess is a surprise, the call's rules are relearned
+from all its calls, and the try ends there. At the end of each try every call
+is relearned in hindsight. Learning stops when no target is reachable or the
+budget is spent; a try cut short by the budget is kept as far as it went.
+"""
+
+from __future__ import annotations
+
+import copy
+import random
+from collections import Counter
+from collections.abc import Callable
+from dataclasses import dataclass, replace
+
+from flint.adapters.base import Adapter, AdapterError, BudgetSpent, Counted
+from flint.mind.trace import Trace
+from flint.records.engine import broken, step
+from flint.records.experiment import Target, describe, domain, plan_search, targets
+from flint.records.lang import format_case, format_tests
+from flint.records.learn import Learned, learn_call, predicts
+from flint.records.memory import Memory, episode_transitions
+from flint.records.observe import Transition
+from flint.records.rewrite import SAME, expect_search, invented, met, system_sequences
+from flint.records.rules import Expect, World
+from flint.records.schema import Call, Outcome, Ref, Schema, State
+
+MAX_DEPTH = 6
+MAX_ATTEMPTS = 3  # tries at one target before Flint gives it up
+PLAN_STATES = 500  # states one plan may search while learning (reached targets took under 100)
+UNREACHABLE = f"unreachable in {MAX_DEPTH} calls"
+NOT_FOUND = f"not found within {PLAN_STATES} plan states"
+NOT_REACHED = f"not reached in {MAX_ATTEMPTS} tries"
+CHECK_SHARE = 0.60  # a run with memory checks remembered tries up to this share
+LEARN_SHARE = 0.60  # learning starts no new try past this share of the budget
+INVENT_SHARE = 0.85  # invented tests stop here when expects are left to search for
+START = "(start)"  # the call named by an expect broken in the reset state
+
+
+@dataclass
+class Try:
+    n: int
+    calls: list[Call]
+    outcomes: list[Outcome]
+    start_call: int  # the adapter's calls_made when the try began
+
+
+@dataclass
+class Surprise:
+    kind: str  # crash | exception | broken
+    call: str
+    text: str
+    try_n: int
+    at_call: int  # calls made before the call that shows it
+    found_at: int = 0  # calls made when Flint first flagged it
+
+
+@dataclass
+class LearnResult:
+    world: World
+    learned: dict[str, Learned]
+    tries: list[Try]
+    transitions: list[Transition]
+    surprises: list[Surprise]
+    tests: list[int]  # tries kept as tests (invented tests that matched)
+    dropped: list[tuple[str, str]]  # (target, why it was dropped), targets first, no repeats
+    calls: int
+    resets: int
+    budget_spent: bool
+    start: State
+    stopped: str | None = None  # why the run ended early, when the system failed
+    cut: frozenset[int] = frozenset()  # transitions whose read-back was cut short
+    recalled: int = 0  # transitions recalled from memory
+    checked: int = 0  # remembered tries replayed to check the system
+    changed: frozenset[str] = frozenset()  # calls whose remembered rules no longer held
+    check_calls: int = 0  # calls used by the start and the check (memory's rules back in use)
+
+
+def _show(call: Call, state: State, schema: Schema) -> str:
+    """`cancel on order#2 (status=shipped) as user#1`: record arguments with
+    their word and bool fields, other arguments by name."""
+    sig = schema.call(call.name)
+    args = dict(call.args)
+    parts = []
+    for p in sig.params:
+        v = args.get(p.name)
+        if p.kind != "record":
+            parts.append(f"{p.name}={_word(v)}")
+            continue
+        rec = state.get(p.type, {}).get(v)
+        if rec is None:
+            parts.append(f"{p.type}#{v} (gone)")
+            continue
+        shown = [f"{f.name}={_word(rec.get(f.name))}" for f in schema.record(p.type).fields
+                 if f.kind in ("word", "bool")]
+        parts.append(f"{p.type}#{v}" + (f" ({', '.join(shown)})" if shown else ""))
+    text = call.name + (" on " + ", ".join(parts) if parts else "")
+    return text + (f" as user#{call.caller}" if call.caller is not None else "")
+
+
+def _names(calls: list[Call]) -> str:
+    return ", ".join(c.name for c in calls)
+
+
+def _word(v) -> str:
+    if v is None:
+        return "none"
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    return str(v)
+
+
+
+class _Mind:
+    """One learning run: the adapter behind its budget, and what Flint has
+    seen and believes so far."""
+
+    def __init__(self, adapter: Adapter, schema: Schema, expects: tuple[Expect, ...], seed: int,
+                 max_calls: int, say: Callable[[str], None], trace: Trace | None,
+                 only: frozenset[str] | None, keep: World | None):
+        if only is not None and keep is None:
+            raise ValueError("learning only some calls needs the rules to keep for the others")
+        names = {s.name for s in schema.calls}
+        for name in sorted(only or ()):
+            if name not in names:
+                raise ValueError(f"learn: no call named {name!r} in the schema")
+        self.io = Counted(adapter, max_calls)
+        self.schema = schema
+        self.expects = expects
+        self.rng = random.Random(seed)
+        self.say = say
+        self.trace = trace
+        self.only = only
+        self.keep = keep
+        self.resets0 = adapter.resets
+        self.start: State = {}
+        self.transitions: list[Transition] = []
+        self.cut: set[int] = set()  # transitions whose read-back the budget cut short
+        self.recalled = 0  # transitions recalled from memory come first
+        self.prior: list[Target] = []  # experiments from the shapes of earlier systems, first
+        self.watch: Callable[[World, int], None] | None = None
+        self.recalled_tries = 0
+        self.recalled_broke: dict[int, str] = {}  # remembered try -> call that broke an expect
+        self.checked = 0
+        self.check_calls = 0
+        self.changed: set[str] = set()
+        self.tries: list[Try] = []
+        self.found: list[Surprise] = []  # surprises found after learning (broken expects)
+        self.tests: list[int] = []
+        self.broken: set[Expect] = set()  # expects found broken on the system
+        self.dropped: list[tuple[str, str]] = []  # added after learning (invented tests)
+        self.attempts: Counter = Counter()
+        self.unreachable: dict[tuple, tuple[tuple, str]] = {}  # target -> (the world's effects, why)
+        self.need = 1  # calls that must meet a target before it is done; 2 in the second pass
+        self.flagged: dict[tuple[str, str], int] = {}  # (call, exception case) -> calls made then
+        self.world, self.learned = self._learn_all()
+        self._flag()
+
+    def _flag(self) -> None:
+        """Note when each exception case is first flagged, by its call and text."""
+        for name, ld in self.learned.items():
+            for i in ld.exceptions:
+                self.flagged.setdefault((name, format_case(ld.rules.cases[i])), self.io.calls_made)
+
+    # ---------------------------------------------------------------- rules
+
+    def learnable(self, name: str) -> bool:
+        return self.only is None or name in self.only
+
+    def _kept(self, name: str) -> Learned:
+        rules = self.keep.rules(name)
+        return Learned(rules, {}, {i: [] for i in range(len(rules.cases))}, [], [])
+
+    def _build(self) -> World:
+        return World(self.schema, tuple(self.learned[s.name].rules for s in self.schema.calls),
+                     self.expects)
+
+    def effects(self) -> tuple:
+        """What the calls of the learned world can do. What the planner can
+        reach changes mostly with these, so an unreachable target is planned
+        again only when they change."""
+        return tuple(tuple(case.effects for case in rules.cases) for rules in self.world.calls)
+
+    def _learn_all(self) -> tuple[World, dict[str, Learned]]:
+        evidence = self.evidence()
+        self.learned = {s.name: learn_call(s, evidence, self.schema)
+                        if self.learnable(s.name) else self._kept(s.name)
+                        for s in self.schema.calls}
+        return self._build(), self.learned
+
+    def evidence(self) -> list[Transition]:
+        """The transitions to learn from: a transition whose read-back the
+        budget cut short stays in its place (support indices point into
+        `transitions`) but under a call name no rule has, since what it shows
+        is incomplete (a created record not yet read looks like none made)."""
+        if not self.cut:
+            return self.transitions
+        return [replace(t, call=replace(t.call, name="")) if k in self.cut else t
+                for k, t in enumerate(self.transitions)]
+
+    def relearn(self, name: str) -> None:
+        """Relearn one call from all its transitions."""
+        if self.learnable(name):
+            self.learned[name] = learn_call(self.schema.call(name), self.evidence(), self.schema)
+            self.world = self._build()
+            self._flag()
+
+    def hindsight(self) -> None:
+        """Relearn every call from everything seen."""
+        self.world, self.learned = self._learn_all()
+
+    # ------------------------------------------------------------ the system
+
+    def read_start(self) -> None:
+        self.io.reset()
+        state: State = {r.name: {} for r in self.schema.records}
+        self.start = state
+        for r in self.schema.records:
+            for rid in self.io.list(r.name):
+                rec = self.io.read((r.name, rid))
+                if rec is not None:
+                    state[r.name][rid] = rec
+        self.say(f"Read the start: {sum(len(v) for v in state.values())} records.")
+
+    def _read_back(self, call: Call, before: State, out: Outcome):
+        """Read the argument records, the records one reference away and the
+        created record, and list a type when a record of it was created or
+        went away. Returns what was read, the records read, the new believed
+        state, and what cut it short on the way (the budget or a failed
+        request), if anything."""
+        schema = self.schema
+        sig = schema.call(call.name)
+        args = dict(call.args)
+        roots: list[Ref] = []
+        for p in sig.params:
+            if p.kind == "record" and args.get(p.name) is not None and (p.type, args[p.name]) not in roots:
+                roots.append((p.type, args[p.name]))
+        after: State = {}
+        touched: set[Ref] = set()
+        state = copy.deepcopy(before)
+        listed: list[str] = []
+
+        def read(ref: Ref) -> None:
+            typ, rid = ref
+            rec = self.io.read(ref)
+            touched.add(ref)
+            if rec is None:
+                if state.get(typ, {}).pop(rid, None) is not None and typ not in listed:
+                    listed.append(typ)
+            else:
+                after.setdefault(typ, {})[rid] = rec
+                state.setdefault(typ, {})[rid] = dict(rec)
+
+        try:
+            for ref in roots:
+                read(ref)
+            near: list[Ref] = []
+            for typ, rid in roots:
+                for rec in (before.get(typ, {}).get(rid), after.get(typ, {}).get(rid)):
+                    for f in schema.record(typ).fields:
+                        if rec and f.kind == "ref" and rec.get(f.name) is not None:
+                            ref = (f.target, rec[f.name])
+                            if ref not in roots and ref not in near:
+                                near.append(ref)
+            if out.created and out.created not in roots and out.created not in near:
+                near.append(out.created)
+            if not 400 <= out.code < 500:  # a refused call changes nothing beyond its arguments
+                for ref in near:
+                    read(ref)
+            if out.created and out.created[0] not in listed:
+                listed.append(out.created[0])
+            for typ in listed:
+                ids = self.io.list(typ)
+                for rid in sorted(set(state.get(typ, {})) - set(ids)):
+                    state[typ].pop(rid)
+                    touched.add((typ, rid))
+                for rid in ids:
+                    if rid not in state.get(typ, {}):
+                        read((typ, rid))
+        except (BudgetSpent, AdapterError) as e:
+            return after, touched, state, e
+        return after, touched, state, None
+
+    def run_try(self, calls: list[Call], watch: tuple[Expect, ...] = ()) -> tuple[Try, bool]:
+        """Reset, then make the calls, guessing each outcome first. Stops at
+        the first surprise. Returns the try and whether every guess held.
+        After each call, the expects in `watch` are checked on the records as
+        read back; a call that breaks one is a `broken` surprise, and the try
+        ends there too."""
+        n = len(self.tries) + 1
+        self.io.reset()
+        tr = Try(n, [], [], self.io.calls_made)
+        self.tries.append(tr)
+        state = copy.deepcopy(self.start)
+        planned = copy.deepcopy(self.start)  # the try as imagined when it was planned
+        ids: dict[Ref, Ref] = {}  # a record the plan named -> the one the service made
+        for call in calls:
+            made, planned, _ = step(self.world, planned, call)
+            call = self._as_made(call, ids)
+            guess, guessed, _ = step(self.world, state, call)
+            at = self.io.calls_made
+            try:
+                out = self.io.call(call)
+            except BudgetSpent:
+                if not tr.calls:  # the budget ran out before the try made any call
+                    self.tries.remove(tr)
+                raise
+            tr.calls.append(call)
+            tr.outcomes.append(out)
+            if made.created and out.created and made.created[0] == out.created[0]:
+                ids[made.created] = out.created  # the service chose another id
+            if 400 <= out.code < 500 and out.code == guess.code and guessed == state:
+                # refused as guessed, with nothing changed: reading back would
+                # only show the same records again
+                after, touched, new_state, cut = {}, set(), copy.deepcopy(state), None
+            else:
+                after, touched, new_state, cut = self._read_back(call, state, out)
+            t = Transition(call, state, out.code, after, frozenset(touched), n, at)
+            self.transitions.append(t)
+            ok = predicts(self.world, t)
+            broke = bool(watch) and self._check(watch, new_state, tr, at)
+            line = f"Guess: {call.name} -> {guess.code}. Trying {_show(call, state, self.schema)}... "
+            if isinstance(cut, BudgetSpent):
+                line += f"{out.code}; the budget ran out while reading back."
+            elif cut is not None:
+                line += f"{out.code}; reading back failed."
+            elif ok:
+                line += f"{out.code}, as guessed."
+            elif out.code == guess.code:
+                line += f"surprise, {out.code} with other changes."
+            else:
+                line += f"surprise, {out.code}."
+            self.say(line)
+            if self.trace is not None:
+                self.trace.add("call", try_n=n, call=call.name, guess=guess.code, got=out.code,
+                               surprise=not ok or broke)
+            if cut is not None:
+                self.cut.add(len(self.transitions) - 1)
+                if isinstance(cut, AdapterError):
+                    raise cut
+                raise BudgetSpent("budget spent while reading back")
+            if not ok:
+                self.relearn(call.name)
+                return tr, False
+            if broke:
+                return tr, False
+            state = new_state
+        return tr, True
+
+    def _as_made(self, call: Call, ids: dict[Ref, Ref]) -> Call:
+        """The call with each record the plan imagined creating replaced by the
+        record the service really made: a service picks its own ids, so the
+        next one is not always one past the largest it has."""
+        if not ids:
+            return call
+        types = {p.name: p.type for p in self.schema.call(call.name).params if p.kind == "record"}
+        args = tuple((n, ids.get((types[n], v), (None, v))[1]) if n in types else (n, v)
+                     for n, v in call.args)
+        return replace(call, args=args)
+
+    # ------------------------------------------------------------- the loop
+
+    def next_plan(self) -> tuple[Target, list[Call]] | None:
+        """The first target Flint can plan to. A target found unreachable is
+        not planned again until the world's effects change."""
+        dom = domain(self.schema, self.transitions, self.world, start=self.start)
+        effects = self.effects()
+        early = [tg for tg in self.prior if not met(tg, self.transitions, self.schema)]
+        for tg in early + self.spread(targets(self.world, self.learned, self.transitions, self.schema,
+                                               need=self.need)):
+            key = (tg.call, tg.tests)
+            if not self.learnable(tg.call) or self.attempts[key] >= MAX_ATTEMPTS:
+                continue
+            if key in self.unreachable and self.unreachable[key][0] == effects:
+                continue
+            plan, how = plan_search(self.world, self.start, tg, self.schema, dom, self.rng,
+                                    MAX_DEPTH, PLAN_STATES)
+            if plan is None:
+                self.unreachable[key] = (effects, NOT_FOUND if how == "cap" else UNREACHABLE)
+                continue
+            self.unreachable.pop(key, None)
+            self.attempts[key] += 1
+            return tg, plan
+        return None
+
+    def spread(self, tgs: list[Target]) -> list[Target]:
+        """The targets with the least-tried calls first, keeping calls never
+        tried at the front and, for one call, the order of its targets.
+        Otherwise the calls first in the schema take the whole learning share
+        before the last are looked at."""
+        made = Counter(t.call.name for t in self.transitions)
+        return sorted(tgs, key=lambda tg: (tg.reason != "untried", made[tg.call]))
+
+    def passed_over(self) -> list[tuple[str, str]]:
+        """The targets still open that Flint gave up on or couldn't plan to,
+        in target order: tried too often, or not planned the last time."""
+        out = []
+        for tg in targets(self.world, self.learned, self.transitions, self.schema):
+            key = (tg.call, tg.tests)
+            if not self.learnable(tg.call):
+                continue
+            if self.attempts[key] >= MAX_ATTEMPTS:
+                out.append((describe(tg), NOT_REACHED))
+            elif key in self.unreachable:
+                out.append((describe(tg), self.unreachable[key][1]))
+        return out
+
+    def explore(self, share: int) -> bool:
+        """Learn until no target is within reach (returns False) or a try
+        would start past `share` calls of the budget (returns True: cut
+        short)."""
+        while True:
+            found = self.next_plan()
+            if found is None:
+                self.say("Nothing left to find out within reach.")
+                return False
+            if self.io.used >= share:
+                self.say(f"Learning stops at its share of the budget, {share} calls.")
+                return True
+            tg, plan = found
+            self.say(f"Try {len(self.tries) + 1} ({tg.reason}): {describe(tg)}.")
+            if self.trace is not None:
+                self.trace.add("try", n=len(self.tries) + 1, reason=tg.reason, target=describe(tg),
+                               calls=len(plan))
+            self.run_try(plan)
+            self.hindsight()
+            if self.watch is not None:
+                self.watch(self.world, self.io.used)
+
+    def invent_tests(self) -> None:
+        """Each rewrite of the learned rules, in order. A rewrite the same as
+        the learned rule, or none of whose own targets could be met or
+        planned, is dropped with its reason. A target some call already met
+        is skipped. The others are planned and made as their own tries; a try
+        whose every outcome the learned rules gave is kept as a test, and a
+        surprise is relearned as in learning. The targets that cross a
+        rewrite's place with another value are tried after every rewrite's
+        own, and are not listed when they can't be planned."""
+        items = invented(self.world, self.schema, self.only)
+        left = Counter(desc for desc, tg, own in items if own)
+        why: dict[str, str] = {}  # rewrite -> why its first target wasn't made
+        made: set[str] = set()
+        for desc, tg, own in items:
+            if own:
+                left[desc] -= 1
+            if tg is None:
+                why.setdefault(desc, SAME)
+            elif met(tg, self.transitions, self.schema):
+                made.add(desc)
+            else:
+                dom = domain(self.schema, self.transitions, self.world, start=self.start)
+                plan, how = plan_search(self.world, self.start, tg, self.schema, dom, self.rng,
+                                        MAX_DEPTH, PLAN_STATES)
+                if plan is None:
+                    why.setdefault(desc, NOT_FOUND if how == "cap" else UNREACHABLE)
+                else:
+                    made.add(desc)
+                    self.say(f"Try {len(self.tries) + 1} (rewrite): {desc}; {describe(tg)}.")
+                    if self.trace is not None:
+                        self.trace.add("try", n=len(self.tries) + 1, reason="rewrite",
+                                       target=describe(tg), calls=len(plan))
+                    tr, ok = self.run_try(plan)
+                    if ok:
+                        self.tests.append(tr.n)
+                    self.hindsight()
+            if own and not left[desc] and desc not in made:
+                self.dropped.append((desc, why[desc]))
+
+    def recall(self, memory: Memory) -> None:
+        """Take every learnable episode of `memory` as an earlier try, before
+        any try of this run, and learn from them. An episode with a call the
+        schema no longer has is left out."""
+        names = {s.name for s in self.schema.calls}
+        for ep in memory.episodes:
+            if not ep.learnable or any(c.name not in names for c in ep.calls):
+                continue
+            n = len(self.tries) + 1
+            self.tries.append(Try(n, list(ep.calls), list(ep.outcomes), -1))
+            if ep.broke:
+                self.recalled_broke[n] = ep.broke
+            self.transitions += episode_transitions(memory.start, ep, n)
+        self.recalled = len(self.transitions)
+        self.recalled_tries = len(self.tries)
+        self.hindsight()
+        self.say(f"Recalled {self.recalled} calls in {self.recalled_tries} tries from memory.")
+
+    def check(self, share: int) -> None:
+        """Replay the fewest remembered tries that cover every learned case, until
+        `share` calls of the budget. A surprise means the system changed for
+        that call: its remembered transitions are set aside (kept in memory,
+        not learned from) and it is relearned from this run's calls."""
+        covers: dict[int, set] = {}  # remembered try -> the cases it supports
+        for s in self.schema.calls:
+            for case, sup in self.learned[s.name].support.items():
+                for k in sup:
+                    if k < self.recalled:
+                        covers.setdefault(self.transitions[k].try_n, set()).add((s.name, case))
+        left = set().union(*covers.values()) if covers else set()
+        picked: list[int] = []
+        while left:  # fewest tries that still cover every case, ties to the earliest try
+            n = max(sorted(covers), key=lambda m: len(covers[m] & left))
+            picked.append(n)
+            left -= covers[n]
+        # the tries behind remembered surprises first: a fixed bug changes them
+        remembered = [s for s in self.surprises() if 0 < s.try_n <= self.recalled_tries]
+        broke = self.recalled_broke
+        surprised = sorted({s.try_n for s in remembered} | set(broke))
+        order = surprised + [n for n in sorted(picked) if n not in surprised]
+        for n in order:
+            if self.io.used >= share:
+                self.check_calls = self.io.used
+                self.say(f"Checked {self.checked} of {len(order)} remembered tries in "
+                         f"{self.io.used} calls; the check was cut short at its share of the "
+                         f"budget, {share} calls.")
+                return
+            self.checked += 1
+            watch = self.expects if n in broke else ()
+            found = len(self.found)
+            tr, ok = self.run_try(list(self.tries[n - 1].calls), watch=watch)
+            if n in broke and len(self.found) > found:
+                continue  # it breaks an expect again, as remembered
+            if n in broke and ok:  # the expect it broke holds now
+                name = broke[n]
+                self.changed.add(name)
+                self.say(f"{name} no longer breaks the expect Flint remembered.")
+                continue
+            if not ok:
+                name = tr.calls[-1].name
+                self.changed.add(name)
+                self.cut |= {k for k in range(self.recalled) if self.transitions[k].call.name == name}
+                self.say(f"{name} no longer does what Flint remembered; relearning it.")
+                self.relearn(name)
+        self.check_calls = self.io.used
+        self.say(f"Checked {self.checked} remembered tries in {self.io.used} calls"
+                 + (f"; changed: {', '.join(sorted(self.changed))}." if self.changed else "; nothing changed."))
+
+    def check_expects(self) -> None:
+        """Look in the model for the shortest sequence breaking each expect
+        and make it on the system. For the expects still not broken, make
+        short sequences on the system itself, checking after each call."""
+        if not self.expects:
+            return
+        with_expects = World(self.schema, self.world.calls, self.expects)
+        for ex in dict.fromkeys(ex for ex, _ in broken(with_expects, self.start)):
+            self._found_broken(ex, [], 0, self.io.calls_made)
+        open_ = self._open()
+        if not open_:
+            return
+        dom = domain(self.schema, self.transitions, self.world, start=self.start)
+        model = World(self.schema, self.world.calls, open_)
+        for ex, calls in expect_search(model, self.start, self.schema, dom):
+            if ex in self.broken:
+                continue
+            self.say(f"Try {len(self.tries) + 1} (expect): the model breaks expect "
+                     f"{format_tests(ex.tests)} with {_names(calls)}.")
+            self._trace_try("expect", calls)
+            self.run_try(calls, watch=self._open())
+            self.hindsight()
+        if not self._open():
+            return
+        model = World(self.schema, self.world.calls, self._open())
+        dom = domain(self.schema, self.transitions, self.world, start=self.start)
+        for calls in system_sequences(model, self.start, dom):
+            watch = self._open()
+            if not watch:
+                return
+            self.say(f"Try {len(self.tries) + 1} (expect): looking for a broken expect on the "
+                     f"system with {_names(calls)}.")
+            self._trace_try("expect", calls)
+            self.run_try(calls, watch=watch)
+            self.hindsight()
+
+    def _open(self) -> tuple[Expect, ...]:
+        return tuple(ex for ex in dict.fromkeys(self.expects) if ex not in self.broken)
+
+    def _trace_try(self, reason: str, calls: list[Call]) -> None:
+        if self.trace is not None:
+            self.trace.add("try", n=len(self.tries) + 1, reason=reason, target=_names(calls),
+                           calls=len(calls))
+
+    def _check(self, watch: tuple[Expect, ...], state: State, tr: Try, at: int) -> bool:
+        """A `broken` surprise for each watched expect the state breaks that
+        wasn't found broken before. Returns whether there was one."""
+        world = World(self.schema, self.world.calls, watch)
+        new = [ex for ex in dict.fromkeys(ex for ex, _ in broken(world, state))
+               if ex not in self.broken]
+        for ex in new:
+            self._found_broken(ex, tr.calls, tr.n, at)
+        return bool(new)
+
+    def _found_broken(self, ex: Expect, calls: list[Call], try_n: int, at: int) -> None:
+        self.broken.add(ex)
+        text = f"expect {format_tests(ex.tests)}: {_names(calls) if calls else 'at the start'}"
+        self.found.append(Surprise("broken", calls[-1].name if calls else START, text, try_n, at, at))
+        self.say(f"Broken: {text}.")
+
+    # ----------------------------------------------------------- the result
+
+    def surprises(self) -> list[Surprise]:
+        out = []
+        for sig in self.schema.calls:
+            ld = self.learned[sig.name]
+            for kind, cases in (("crash", ld.crashes), ("exception", ld.exceptions)):
+                for i in cases:
+                    sup = ld.support.get(i, [])
+                    first = self.transitions[sup[0]] if sup else None
+                    case = format_case(ld.rules.cases[i])
+                    text = f"{sig.name}: {case} ({len(sup)} calls)"
+                    at = first.at_call if first else 0
+                    found = self.flagged.get((sig.name, case), self.io.calls_made) \
+                        if kind == "exception" else at
+                    out.append(Surprise(kind, sig.name, text, first.try_n if first else 0, at, found))
+        return out + self.found
+
+    def result(self, budget_spent: bool, stopped: str | None = None) -> LearnResult:
+        dropped = []
+        for item in self.passed_over() + self.dropped:
+            if item not in dropped:
+                dropped.append(item)
+                if self.trace is not None:
+                    self.trace.add("dropped", target=item[0], why=item[1])
+        return LearnResult(self.world, self.learned, self.tries, self.transitions,
+                           self.surprises(), self.tests, dropped,
+                           self.io.used, self.io.resets - self.resets0,
+                           budget_spent, self.start, stopped, frozenset(self.cut),
+                           self.recalled, self.checked, frozenset(self.changed), self.check_calls)
+
+
+def learn(adapter: Adapter, schema: Schema, expects: tuple[Expect, ...] = (), seed: int = 0,
+          max_calls: int = 500, say: Callable[[str], None] = lambda s: None,
+          trace: Trace | None = None, only: frozenset[str] | None = None,
+          keep: World | None = None, memory: Memory | None = None,
+          library: Counter | None = None,
+          watch: Callable[[World, int], None] | None = None) -> LearnResult:
+    """Learn the rules of the system behind `adapter` within `max_calls` calls
+    (calls plus reads). With `only`, targets and relearning are limited to
+    those calls, and every other call keeps its rules from `keep`.
+
+    The budget is shared in phases: learning starts no new try past 60% of
+    it; invented tests may use calls up to 85% (all of it when there are no
+    expects to search for, or with `only`); the expect search uses the rest.
+    `budget_spent` says learning or the invented tests were cut short; the
+    expect search using up its share doesn't count.
+
+    When the system fails (an AdapterError: no answer, or an answer the
+    adapter can't use), the run ends there and the result keeps what was
+    learned so far, with `stopped` saying why."""
+    mind = _Mind(adapter, schema, expects, seed, max_calls, say, trace, only, keep)
+    mind.watch = watch
+    if library:
+        from flint.records.shapes import fit
+        mind.prior = fit(library, schema)
+        say(f"{len(library)} rule shapes from earlier systems give {len(mind.prior)} first experiments.")
+    searching = bool(expects) and only is None
+    invent_cap = int(max_calls * INVENT_SHARE) if searching else max_calls
+    mind.io.max_calls = invent_cap
+    spent = False
+    stopped: str | None = None
+    try:
+        try:
+            if memory is not None:
+                mind.recall(memory)
+            mind.read_start()
+            if memory is not None:
+                try:
+                    mind.check(int(max_calls * CHECK_SHARE))
+                except BudgetSpent:
+                    say("The check was cut short: the budget ran out.")
+                    raise
+            spent = mind.explore(int(max_calls * LEARN_SHARE))
+        except BudgetSpent:
+            spent = True
+        mind.hindsight()
+        try:
+            mind.invent_tests()
+        except BudgetSpent:
+            spent = True
+            say(f"Invented tests stop at their share of the budget, {invent_cap} calls.")
+        mind.hindsight()
+        if searching:
+            mind.io.max_calls = max_calls
+            try:
+                mind.check_expects()
+            except BudgetSpent:
+                say(f"Budget of {max_calls} calls spent.")
+            mind.hindsight()
+        if not spent and mind.io.used < max_calls:
+            # budget left: meet every target a second time, in another state
+            mind.io.max_calls = max_calls
+            mind.need = 2
+            mind.attempts.clear()
+            say("Every target was met once; meeting each again with the budget left.")
+            try:
+                mind.explore(max_calls)
+            except BudgetSpent:
+                say(f"Budget of {max_calls} calls spent.")
+            mind.hindsight()
+    except AdapterError as e:
+        stopped = str(e)
+        say(f"Stopped early: {stopped}.")
+        mind.hindsight()
+    return mind.result(spent, stopped)

@@ -1,0 +1,73 @@
+game Vault
+layers background solid
+objects
+  c0 background 0
+  c3 background 3
+  c5 solid 5
+  c2 solid 2
+  c8 solid 8
+  c4 solid 4
+  c9 solid 9
+legend
+  . = c0
+  G = c3
+  # = c5
+  _ = c0 c5
+  P = c0 c2
+  C = c0 c8
+  k = c0 c4
+  D = c0 c9
+rules
+  on move >: [ c2 | c9 ] -> [ c2 | c9 ] when all c4 on c0
+  on move >: [ c2 | c9 ] -> [ | c2 ] then one c4 -> c9
+  on move >: [ c2 | c4 c0 ] -> [ | c2 c0 ] then one c0 -> c4
+  on move >: [ c2 | c8 | no solid no c3 ] -> [ | c2 | c8 ]
+  on move >: [ c2 | no solid ] -> [ | c2 ]
+  every right repeat: [ c9 no background | c4 no background ] -> [ c4 | c9 ]
+  every up: [ c9 no background ] -> [ c5 c0 ]
+win
+  some c2 on c3
+levels
+#________#
+#P.C..#..#
+#..k.CD.G#
+#.....#..#
+##########
+
+#_________#
+#k.C...#..#
+#.C.#C.D.G#
+#P..#..#..#
+#.C.#C.####
+#...D..#k.#
+#####..C..#
+#####..D..#
+###########
+
+#__________#
+#P..C..#...#
+#.CC.C.D.k.#
+#.C.#..#.C.#
+#.k.#C.##D##
+##D##..#..G#
+#..C...D...#
+#.k.C..#.C.#
+############
+
+#_________#
+#P..C..#k.#
+#.###C.#..#
+#.k#...D..#
+#..#.C.##D#
+#.......#G#
+###########
+
+#__________#
+#P.C.#k..C.#
+#.C..#.CC..#
+#..C.D..#..#
+#.k..#..#D##
+#C.C.#..#..#
+######.C#.G#
+#k.....C#..#
+############

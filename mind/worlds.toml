@@ -1,0 +1,46 @@
+# The public apps the FlintAM mind learns (python -m flint.hosted.cut).
+# Each folder holds setup.sh (start and seed in Docker), reset.sh, flint.toml and
+# schema.flint. `known` lists calls whose crashes are already reported to the
+# project; a crash on any other call holds the app back for review.
+
+[[world]]
+name = "gitea"
+source = "Gitea"
+folder = "gitea"
+address = "http://localhost:3000"
+known = ["depend"]  # go-gitea/gitea#41012, reported Dec 19
+
+[[world]]
+name = "vikunja"
+source = "Vikunja"
+folder = "vikunja"
+address = "http://localhost:3456"
+known = []
+
+[[world]]
+name = "kimai"
+source = "Kimai"
+folder = "kimai"
+address = "http://localhost:8001"
+known = []
+
+[[world]]
+name = "redmine"
+source = "Redmine"
+folder = "redmine"
+address = "http://localhost:3001"
+known = []
+
+[[world]]
+name = "listmonk"
+source = "listmonk"
+folder = "listmonk"
+address = "http://localhost:9000"
+known = []  # knadh/listmonk#3440 is a lost template, not a crash
+
+[[world]]
+name = "directus"
+source = "Directus"  # source-available (BSL)
+folder = "directus"
+address = "http://localhost:8055"
+known = []

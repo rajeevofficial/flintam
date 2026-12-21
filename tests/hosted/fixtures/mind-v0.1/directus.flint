@@ -1,0 +1,50 @@
+-- behaviour.flint: learned by Flint 0.1.0 from Directus 12.7.0
+-- seed 0, 558 calls in 55 tries. Rerun: flint learn --seed 0
+world directus
+
+record user
+  role {admin, editor}
+record category
+  archived bool
+record article
+  status   {draft, published, archived, deleted}
+  views    int
+  featured bool
+  category -> category
+
+call create_category(bool archived) as user u
+  case u.role = admin -> 200, new category(archived=archived)
+      -- seen in tries 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55 (55 calls). Rerun: flint replay 2
+  else                -> 403
+      -- seen in tries 1, 22 (2 calls). Rerun: flint replay 1
+
+call archive_category(category c, bool archived) as user u
+  case u.role = admin -> 200, c.archived = archived
+      -- seen in tries 3, 36, 37, 38 (4 calls). Rerun: flint replay 3
+  else                -> 403
+      -- seen in tries 8, 24, 25 (3 calls). Rerun: flint replay 8
+
+call create_article({draft, published, archived, deleted} status, category c, int views, bool featured) as user u
+  case status != deleted -> 200, new article(status=status, views=views, featured=featured, category=c)
+      -- seen in tries 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 27, 28, 29, 30, 31, 32, 33, 34, 35, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55 (42 calls). Rerun: flint replay 4
+  else                   -> 400
+      -- seen in tries 15, 26 (2 calls). Rerun: flint replay 15
+
+call update_article(article a, {draft, published, archived, deleted} status, int views, bool featured) as user u
+  case status != deleted -> 200, a.status = status, a.views = views, a.featured = featured
+      -- seen in tries 9, 12, 16, 19, 21, 43, 46, 51, 52, 53, 54, 55 (12 calls). Rerun: flint replay 9
+  else                   -> 400
+      -- seen in tries 5, 28, 29, 30, 49 (5 calls). Rerun: flint replay 5
+
+call move_article(article a, category c) as user u
+  else -> 200, a.category = c
+      -- seen in tries 6, 10, 13, 17, 20, 31, 32, 39, 41, 44, 47 (11 calls). Rerun: flint replay 6
+
+call comment(article a) as user u
+  case u.role = admin -> 200
+      -- seen in tries 11, 14, 18, 40, 42, 45, 48, 50 (8 calls). Rerun: flint replay 11
+  else                -> 403
+      -- seen in tries 7, 33, 34, 35 (4 calls). Rerun: flint replay 7
+
+-- tests
+--   11 invented tests in behaviour.evidence.jsonl, rerun all: flint replay --all

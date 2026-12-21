@@ -1,0 +1,46 @@
+game InventedPush
+layers background solid
+objects
+  c0 background 0
+  c1 solid 1
+  c2 solid 2
+  c5 solid 5
+  c12 solid 12
+  c15 background 15
+legend
+  # = c5
+  . = c0
+  o = c15
+  @ = c0 c12
+  * = c0 c2
+  A = c15 c12
+rules
+  on move >: [ c2 | c12 | no solid ] -> [  | c2 | c12 ]
+  on move >: [ c12 | c1 | no solid ] -> [  | c2 | c12 ]
+  on move >: [ c2 | no solid ] -> [  | c2 ]
+  every up: [ c12 c15 ] -> [ c15 c1 ]
+win
+  no c12
+lose
+levels
+######
+#...##
+#....#
+#.#Ao#
+#..@.#
+#..o.#
+######
+
+#######
+#.....#
+#....@#
+#*..oo#
+#..@..#
+#######
+
+#######
+#...o.#
+#@....#
+#.*@..#
+#.o...#
+#######

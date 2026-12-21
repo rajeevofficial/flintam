@@ -1,0 +1,577 @@
+"""The tool's commands: learn a service, replay, why, what-if, diff, init.
+
+Each command finds `flint.toml` in the current folder unless `--config`
+names it (or the folder holding it), and keeps `behaviour.flint` and
+`behaviour.evidence.jsonl` beside it. Only the command line can widen the
+sandbox: `--allow-host NAME` asks for a typed `yes` first.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+from flint.adapters.base import Counted
+from flint.adapters.config import ConfigError, ServiceConfig, load_config
+from flint.adapters.draft import draft_config
+from flint.adapters.http import HttpAdapter
+from flint.records.experiment import Domain
+from flint.records.lang import format_case, parse_expects, parse_schema
+from flint.records.mind import _word, learn
+from flint.records.rules import Expect
+from flint.records.schema import Call, Schema
+from flint.tool.diff import compare_domain, diff
+from flint.tool.replay import matches, replay, same_outcome
+from flint.records.memory import Memory, fingerprint, read_memory
+from flint.tool.rulesfile import (
+    EVIDENCE_NAME,
+    read_evidence,
+    read_rules,
+    read_start,
+    surprise_line,
+    write_evidence,
+    write_rules,
+)
+from flint.tool import whatif
+from flint.tool.whatif import parse_change, what_if
+from flint.tool.why import why
+
+RULES_NAME = "behaviour.flint"
+MAX_CALLS = 1_000  # the default call budget (calls plus reads)
+
+
+class Stopped(Exception):
+    """The person running the command said no."""
+
+
+def is_service(arg: str) -> bool:
+    """True when `arg` is a `flint.toml` or a folder holding one."""
+    p = Path(arg)
+    return (p.is_file() and p.name == "flint.toml") or (p.is_dir() and (p / "flint.toml").is_file())
+
+
+def _folder(config: str | None) -> Path:
+    p = Path(config) if config else Path.cwd()
+    return p if p.is_dir() else p.parent
+
+
+def confirm_hosts(hosts: list[str] | None) -> set[str]:
+    """Each host named with --allow-host, after a warning and a typed `yes`."""
+    allowed = set()
+    if hosts and not sys.stdin.isatty():
+        raise Stopped(f"--allow-host needs a person at the terminal; {', '.join(hosts)} "
+                      f"can't be confirmed through a pipe or in CI")
+    for host in hosts or []:
+        print(f"Warning: --allow-host {host} lets Flint make real calls to {host}, which is not "
+              f"a local or staging host. Its calls can change the data there.")
+        try:
+            answer = input(f"Type yes to let Flint experiment on {host}: ")
+        except EOFError:
+            answer = ""
+        if answer.strip() != "yes":
+            raise Stopped(f"not experimenting on {host}")
+        allowed.add(host.lower())
+    return allowed
+
+
+def _service(config_arg: str | None, hosts: list[str] | None
+             ) -> tuple[ServiceConfig, Schema, tuple[Expect, ...], HttpAdapter]:
+    config = load_config(Path(config_arg) if config_arg else Path.cwd())
+    if not config.schema_file.is_file():
+        raise ConfigError(f"no schema file at {config.schema_file} (set `schema` in flint.toml)")
+    text = config.schema_file.read_text()
+    schema = parse_schema(text)
+    adapter = HttpAdapter(config, schema, confirm_hosts(hosts))
+    return config, schema, parse_expects(text), adapter
+
+
+def call_text(c: Call) -> str:
+    args = ", ".join(f"{k}={_word(v)}" for k, v in c.args)
+    return f"{c.name}({args})" + (f" as user#{c.caller}" if c.caller is not None else "")
+
+
+def _calls_text(calls: list[Call]) -> str:
+    return ", ".join(call_text(c) for c in calls) if calls else "(no calls: the start)"
+
+
+def _seed_of(rules: Path) -> int:
+    m = re.search(r"^-- seed (\d+),", rules.read_text(), re.M)
+    return int(m[1]) if m else 0
+
+
+def _need(path: Path, hint: str) -> Path:
+    if not path.is_file():
+        raise ConfigError(f"no {path.name} in {path.parent}; {hint}")
+    return path
+
+
+def _memory_of(config: ServiceConfig, schema: Schema) -> Memory | None:
+    """What Flint remembers of this system: the evidence file, when it holds
+    read-backs and was written for the same schema."""
+    path = config.folder / EVIDENCE_NAME
+    if not path.is_file():
+        return None
+    memory = read_memory(path)
+    if memory.fingerprint is None:
+        print(f"{EVIDENCE_NAME} was written before Flint kept memory; starting fresh.")
+        return None
+    if memory.fingerprint != fingerprint(schema):
+        print(f"The schema changed since {EVIDENCE_NAME} was written; starting fresh.")
+        return None
+    return memory
+
+
+def _learn_and_write(config: ServiceConfig, schema: Schema, expects, adapter, seed: int,
+                     max_calls: int, dated: bool, write_if_stopped: bool = True,
+                     memory: Memory | None = None, library=None) -> int:
+    result = learn(adapter, schema, expects, seed=seed, max_calls=max_calls,
+                   say=lambda s: print(s, flush=True), memory=memory, library=library)
+    rules = config.folder / RULES_NAME
+    if result.stopped and not result.tries:
+        print(f"\nNothing answered at {config.base}. Start the service first, then run this again. "
+              f"{RULES_NAME} was not changed.")
+        return 1
+    if result.stopped and not write_if_stopped:
+        print(f"\nThe service stopped answering during relearning: {result.stopped}. "
+              f"{RULES_NAME} was not rewritten.")
+        return 2
+    write_rules(result, rules, source=config.name, seed=seed,
+                date=date.today().isoformat() if dated else None)
+    write_evidence(result, config.folder / EVIDENCE_NAME, schema=schema)
+    n_cases = sum(len(r.cases) for r in result.world.calls)
+    print(f"\nLearned {n_cases} cases for {len(result.world.calls)} calls from {result.calls} calls "
+          f"in {len(result.tries)} tries" + (" (the budget ran out)." if result.budget_spent else "."))
+    if memory is not None:
+        changed = ", ".join(sorted(result.changed)) or "nothing"
+        print(f"Memory: recalled {result.recalled} calls, checked {result.checked} remembered tries "
+              f"in {result.check_calls} calls; changed: {changed}.")
+    if result.surprises:
+        print("Surprises:")
+        for s in result.surprises:
+            print(f"  {surprise_line(s)}")
+    else:
+        print("No surprises.")
+    print(f"Rules: {rules}\nEvidence: {config.folder / EVIDENCE_NAME}")
+    if result.stopped:
+        print(f"Stopped early: {result.stopped}. The rules file holds what was learned before it.")
+        return 1
+    return 0
+
+
+# ------------------------------------------------------------------ commands
+
+
+def _hosted(config: ServiceConfig, schema: Schema, args):
+    """This system's hosted memory, or None (not signed in, --local, or unreachable)."""
+    if getattr(args, "local", False):
+        return None
+    from flint.hosted.client import HostedError
+    from flint.hosted.sync import connect
+    try:
+        remote = connect(config.name, fingerprint(schema))
+    except HostedError as e:
+        print(f"Hosted memory: {e}; memory stays on this machine.")
+        return None
+    if remote is None:
+        print("Not signed in: memory stays on this machine.")
+    return remote
+
+
+PUBLIC_RULES = "behaviour.public.flint"  # a public system's rules, when the OpenAPI file matched one
+PUBLIC_WEIGHT = 1000  # its shapes come before the library's
+
+
+def _starting_mind(config: ServiceConfig, args):
+    """The rule shapes this run starts from, and the line that says so: the FlintAM
+    mind's version (--mind, else the one pinned in flint.toml, else the latest),
+    plus a matched public system's rules. Never stops the run."""
+    from collections import Counter
+
+    from flint.hosted import mind
+    from flint.hosted.client import HostedError
+    from flint.records.shapes import shapes_of
+    lib: Counter = Counter()
+    lines = []
+    toml = config.folder / "flint.toml"
+    wanted = getattr(args, "mind", None) or (mind.pinned(toml) if toml.is_file() else None)
+    cache = config.folder / ".flint" / "mind"
+    try:
+        h = None if getattr(args, "local", False) else mind.reachable()
+        if h is None and wanted is None:
+            if getattr(args, "local", False):
+                lines.append("FlintAM mind: not used (--local).")
+        else:
+            version = mind.resolve(h, wanted) if h is not None else mind.cached(cache, wanted)
+            if version is None:
+                lines.append("FlintAM mind: no version yet; starting from what this run finds.")
+            else:
+                snap = mind.fetch(h, version, cache)
+                lib.update(mind.library(snap))
+                lines.append(f"Starting from FlintAM mind {mind.label(snap)}: {len(lib)} rule shapes.")
+    except HostedError as e:
+        lines.append(f"FlintAM mind: {e}; starting without it.")
+    public = config.folder / PUBLIC_RULES
+    if public.is_file():
+        try:
+            for shape in shapes_of(read_rules(public)):
+                lib[shape] += PUBLIC_WEIGHT
+            lines.append(f"Its rules for this API ({PUBLIC_RULES}) come first.")
+        except Exception:  # a hand-edited file Flint can't read is left out, never fatal
+            lines.append(f"{PUBLIC_RULES} can't be read; left out.")
+    return (lib or None), " ".join(lines)
+
+
+def _share(remote, config: ServiceConfig, schema: Schema, args) -> str | None:
+    """Shapes are shared by default after a signed-in run: no names or values,
+    and a shape joins the library only once 10 systems from 5 accounts have it."""
+    from flint.hosted import mind
+    from flint.hosted.client import HostedError
+    from flint.hosted.commands import share_payload
+    toml = config.folder / "flint.toml"
+    if getattr(args, "private", False) or (toml.is_file() and mind.private(toml)):
+        return "Rule shapes kept private: nothing shared."
+    if getattr(remote, "token", None) or not getattr(remote, "system", None):
+        return None  # CI tokens keep memory only
+    rules = config.folder / RULES_NAME
+    if not rules.is_file():
+        return None
+    payload = share_payload(read_rules(rules))
+    if not payload:
+        return None
+    try:
+        added = remote.hosted.rpc("contribute", {"target": remote.system, "shapes": payload})
+    except HostedError as e:
+        return f"Rule shapes not shared: {e}."
+    return (f"Shared {len(payload)} rule shapes with the FlintAM mind ({added} new from this system); "
+            f"they hold no names or values. --private keeps them here.")
+
+
+def learn_service(args) -> int:
+    from flint.hosted.client import HostedError
+    from flint.hosted.sync import pull, push
+    config, schema, expects, adapter = _service(args.game, args.allow_host)
+    remote = _hosted(config, schema, args)
+    if remote is not None and not getattr(args, "fresh", False):
+        try:
+            print(pull(remote, config.folder, EVIDENCE_NAME, RULES_NAME))
+        except HostedError as e:
+            print(f"Hosted memory: {e}; using the memory on this machine.")
+    memory = None if getattr(args, "fresh", False) else _memory_of(config, schema)
+    library, line = _starting_mind(config, args)
+    if line:
+        print(line)
+    code = _learn_and_write(config, schema, expects, adapter, args.seed, args.max_calls, args.date,
+                            memory=memory, library=library)
+    if remote is not None and code in (0, 1):
+        try:
+            print(push(remote, config.folder, EVIDENCE_NAME, RULES_NAME))
+        except HostedError as e:
+            print(f"Hosted memory: {e}; the new memory is saved on this machine only.")
+        if code == 0:
+            shared = _share(remote, config, schema, args)
+            if shared:
+                print(shared)
+    return code
+
+
+def cmd_replay(args) -> int:
+    config, _, _, adapter = _service(args.config, args.allow_host)
+    tries = read_evidence(_need(config.folder / EVIDENCE_NAME, "run flint learn first"))
+    if args.n is not None:
+        chosen = [t for t in tries if t.n == args.n]
+        if not chosen:
+            raise ValueError(f"no try {args.n} in {EVIDENCE_NAME}")
+    else:
+        chosen = tries
+    bad = 0
+    for t in chosen:
+        steps = replay(adapter, t)
+        ok = matches(t, steps)
+        bad += not ok
+        if len(chosen) == 1:
+            print(f"try {t.n}:")
+            for i, (c, want, got) in enumerate(steps, 1):
+                if want is None:
+                    note = "no recorded outcome"
+                elif not same_outcome(want, got):
+                    note = f"recorded {want.code}"
+                else:
+                    note = "as recorded"
+                print(f"  {i}. {call_text(c)} -> {got.code}, {note}")
+            if len(t.outcomes) > len(t.calls):
+                print(f"  {len(t.outcomes) - len(t.calls)} recorded outcomes have no call")
+        elif ok:
+            print(f"try {t.n}: matches")
+        else:
+            first = next((i for i, (_, want, got) in enumerate(steps)
+                          if not same_outcome(want, got)), None)
+            if first is None:
+                print(f"try {t.n}: has {len(t.outcomes) - len(t.calls)} recorded outcomes with no call")
+                continue
+            c, want, got = steps[first]
+            recorded = want.code if want else "nothing"
+            print(f"try {t.n}: differs at call {first + 1}, {call_text(c)} -> {got.code}, "
+                  f"recorded {recorded}")
+    if bad:
+        print(f"{bad} of {len(chosen)} tries differ from what was recorded.")
+        return 1
+    print("all tries match" if len(chosen) > 1 else "the try matches")
+    return 0
+
+
+def _arg_problem(kind: str, words: tuple[str, ...], v) -> str | None:
+    if kind in ("record", "int"):
+        if type(v) is not int:
+            return "a whole number" + (" (a record id)" if kind == "record" else "")
+    elif kind == "bool":
+        if type(v) is not bool:
+            return "true or false"
+    elif v not in words:
+        return "one of " + ", ".join(words)
+    return None
+
+
+def _read_calls(path: Path, schema: Schema) -> list[Call]:
+    """Calls as JSON: a list, or one object per line, each with name, args and
+    caller. Each is checked against the schema's signature before anything is sent."""
+    text = Path(path).read_text()
+    try:
+        items = json.loads(text)
+    except ValueError:
+        items = [json.loads(line) for line in text.splitlines() if line.strip()]
+    if isinstance(items, dict):
+        items = [items]
+    try:
+        calls = [Call(d["name"], tuple(d.get("args", {}).items()), d.get("caller")) for d in items]
+    except (KeyError, TypeError, AttributeError):
+        raise ValueError(f"{path}: each call needs a name, args and a caller") from None
+    known = {sig.name: sig for sig in schema.calls}
+    for c in calls:
+        sig = known.get(c.name)
+        if sig is None:
+            raise ValueError(f"{path}: no call named {c.name!r} in the schema")
+        params = {p.name: p for p in sig.params}
+        args = dict(c.args)
+        for name in args:
+            if name not in params:
+                raise ValueError(f"{path}: call {c.name} has no argument {name!r}; "
+                                 f"its arguments are {', '.join(params) or 'none'}")
+        for p in sig.params:
+            if p.name not in args:
+                raise ValueError(f"{path}: call {c.name} needs argument {p.name!r}")
+            want = _arg_problem(p.kind, p.words, args[p.name])
+            if want:
+                raise ValueError(f"{path}: call {c.name} argument {p.name!r} must be {want}, "
+                                 f"not {json.dumps(args[p.name])}")
+        if c.caller is not None and type(c.caller) is not int:
+            raise ValueError(f"{path}: call {c.name} caller must be a user id, "
+                             f"not {json.dumps(c.caller)}")
+    return calls
+
+
+def cmd_why(args) -> int:
+    config, schema, _, adapter = _service(args.config, args.allow_host)
+    world = read_rules(_need(config.folder / RULES_NAME, "run flint learn first"))
+    expect = args.expect
+    if args.calls:
+        calls = _read_calls(args.calls, schema)
+    else:
+        tries = read_evidence(_need(config.folder / EVIDENCE_NAME, "run flint learn first"))
+        t = next((t for t in tries if t.n == args.n), None)
+        if t is None:
+            raise ValueError(f"no try {args.n} in {EVIDENCE_NAME}")
+        calls = t.calls
+        if expect is None and len(t.outcomes) == len(t.calls) and t.outcomes:
+            expect = t.outcomes[-1].code  # the outcome the try recorded
+    known = {sig.name for sig in schema.calls}
+    for c in calls:
+        if c.name not in known:  # an error before anything is sent
+            raise ValueError(f"no call named {c.name!r} in {config.schema_file.name}")
+    if not calls:
+        raise ValueError("why needs at least one call")
+    r = why(Counted(adapter, args.max_calls), world, calls, expect)
+    last = calls[-1]
+    if not r.reproduced:
+        wanted = f"{expect}" if expect is not None else "an error code (400 or more)"
+        print(f"Not reproduced: {call_text(last)} answered {r.code}, not {wanted}.")
+        return 1
+    print(f"Reproduced: {call_text(last)} answered {r.code}.")
+    if len(r.calls) < r.original:
+        print(f"Shortened from {r.original} to {len(r.calls)} calls: {_calls_text(r.calls)}")
+    else:
+        print(f"Every one of the {len(r.calls)} calls is needed: {_calls_text(r.calls)}")
+    if r.case < 0:
+        print(f"No rule decides it: {r.call} names a record that doesn't exist (404) "
+              f"or a user that doesn't (401).")
+        return 0
+    case = world.rules(r.call).cases[r.case]
+    print(f"Decided by {r.call}: {format_case(case)}")
+    if not case.tests:
+        print("  (the else case: none of the cases above it held)")
+    reasons = []
+    for t, value, code in r.deciding:
+        path = ".".join(t.left)
+        note = "the same answer" if code == r.code else "a different answer"
+        print(f"  with {path} = {_word(value)}: {code}, {note}")
+        if code != r.code:
+            reasons.append(f"{path} = {_word(value)} gives {code}")
+    if reasons:
+        print(f"So {r.call} answered {r.code} because of this case's tests; " + "; ".join(reasons) + ".")
+    print(f"{r.experiments} experiment{'s' if r.experiments != 1 else ''}.")
+    return 0
+
+
+def _what_if_domain(schema: Schema, worlds, start, tries) -> Domain:
+    dom = compare_domain(schema, worlds, start)
+    for t in tries:
+        for c in t.calls:
+            sig = schema.call(c.name)
+            kinds = {p.name: p.kind for p in sig.params}
+            for name, v in c.args:
+                if kinds.get(name) == "int" and type(v) is int:
+                    dom.ints[name] = sorted(set(dom.ints.get(name, [])) | {v})
+    return dom
+
+
+def cmd_what_if(args) -> int:
+    folder = _folder(args.config)
+    old = read_rules(_need(folder / RULES_NAME, "run flint learn first"))
+    evidence = folder / EVIDENCE_NAME
+    tries = read_evidence(evidence) if evidence.is_file() else []
+    start = read_start(evidence) if evidence.is_file() else {}
+    if args.rules:
+        new = read_rules(args.rules)
+        what = f"the rules in {args.rules}"
+    else:
+        new = parse_change(args.change, old)
+        what = "this change"
+        block = re.match(r"\s*call\s+([A-Za-z_]\w*)", args.change)
+        name = block[1] if block else args.change.split(":", 1)[0].strip()
+        if not block and len(new.rules(name).cases) > len(old.rules(name).cases):
+            print(f"The change was added as a new first case of {name}; its other cases still "
+                  f"apply where it doesn't. To change one of them, give the same tests it has.")
+    dom = _what_if_domain(old.schema, [old, new], start, tries)
+    diffs = what_if(old, new, start, tries, old.schema, dom, depth=args.depth)
+    cut = (f"The search was cut off at {whatif.MAX_STATES:,} states, so sequences of "
+           f"{args.depth} calls were not all tried.")
+    if not diffs and diffs.cut_short:
+        print(f"Nothing differs with {what} in the {len(tries)} recorded tries or in the "
+              f"sequences searched before it stopped. {cut}")
+        return 0
+    if not diffs:
+        print(f"No difference with {what}, in the {len(tries)} recorded tries or within "
+              f"{args.depth} calls of the start.")
+        return 0
+    print(f"With {what}, in the model (nothing was sent to the system):")
+    for d in diffs:
+        print(f"  {d.kind:<11} {d.text}")
+        print(f"  {'':<11}   e.g. {_calls_text(d.example)}")
+    if diffs.cut_short:
+        print(cut)
+    return 0
+
+
+def diff_markdown(r, total: int) -> str:
+    """The diff as Markdown, for a CI job's summary page (GitHub's step summary)."""
+    out = ["## flint diff", ""]
+    if r.same:
+        out.append(f"All {total} recorded tries match: the rules stand.")
+        return "\n".join(out) + "\n\n"
+    shown = ", ".join(str(n) for n in r.mismatched)
+    out.append(f"{len(r.mismatched)} of {total} recorded tries no longer match (tries {shown}).")
+    out.append("")
+    if r.learned is not None and r.learned.stopped:
+        out.append(f"The service stopped answering during relearning: {r.learned.stopped}. "
+                   f"No rules were compared.")
+        return "\n".join(out) + "\n\n"
+    if not r.changed:
+        out.append("The relearned rules do the same as the committed ones; only the recorded "
+                   "outcomes differ.")
+    for name, a, b, n in r.changed:
+        out += [f"### {name}", "", "```", f"was  {a}", f"now  {b}", "```"]
+        if n:
+            out.append(f"Shown by try {n}. Rerun it with `flint replay {n}`.")
+        out.append("")
+    out.append("If the change is intended, run `flint diff --accept` and commit the rewritten "
+               f"`{RULES_NAME}` and `{EVIDENCE_NAME}` with it.")
+    return "\n".join(out) + "\n\n"
+
+
+def cmd_diff(args) -> int:
+    config, schema, expects, adapter = _service(args.config, args.allow_host)
+    rules = _need(config.folder / RULES_NAME, "run flint learn first")
+    committed = read_rules(rules)
+    tries = read_evidence(_need(config.folder / EVIDENCE_NAME, "run flint learn first"))
+    seed = args.seed if args.seed is not None else _seed_of(rules)
+    r = diff(adapter, committed, tries, schema, seed=seed, max_calls=args.max_calls)
+    summary = Path(args.summary) if getattr(args, "summary", None) else None
+    if summary is not None:
+        with summary.open("a") as f:
+            f.write(diff_markdown(r, len(tries)))
+    if r.same:
+        print(f"All {len(tries)} recorded tries match: the rules stand.")
+        return 0
+    shown = ", ".join(str(n) for n in r.mismatched)
+    print(f"{len(r.mismatched)} of {len(tries)} recorded tries no longer match (tries {shown}).")
+    if r.learned is not None and r.learned.stopped:
+        print(f"The service stopped answering during relearning: {r.learned.stopped}; "
+              f"no rules compared.")
+        if args.accept:
+            print(f"{RULES_NAME} was not rewritten.")
+        return 2
+    if r.changed:
+        print("Changed rules:")
+        for name, a, b, n in r.changed:
+            print(f"  {name}")
+            print(f"    was  {a}")
+            print(f"    now  {b}")
+            if n:
+                print(f"    shown by try {n}. Rerun: flint replay {n}")
+    else:
+        print("The relearned rules do the same as the committed ones; only the recorded "
+              "outcomes differ.")
+    if args.accept:
+        print("\nRelearning every call to rewrite the rules file...")
+        return _learn_and_write(config, schema, expects, adapter, seed, args.max_calls, False,
+                                write_if_stopped=False)
+    print("Run flint diff --accept to take the new rules.")
+    return 1
+
+
+def cmd_demo(args) -> int:
+    from flint.tool.demo import run_demo
+    return run_demo(Path(args.out))
+
+
+def cmd_init_codex(args) -> int:
+    from flint.tool.agents import init_codex
+    folder = Path(args.folder)
+    if not folder.is_dir():
+        raise ValueError(f"{folder} is not a folder")
+    print(f"Wrote Flint guidance to {init_codex(folder)}.")
+    from flint.tool.agents import init_codex_mcp
+    print(f"Added Flint's MCP server to {init_codex_mcp(folder)}. Codex reads it once you let Codex "
+          f"use this project's settings; `flint` must be on the PATH.")
+    return 0
+
+
+def cmd_init_service(args) -> int:
+    path = Path(args.openapi)
+    try:
+        openapi = json.loads(path.read_text())
+    except ValueError:
+        raise ValueError(f"{path} is not JSON; save the OpenAPI document as JSON") from None
+    toml, schema = draft_config(openapi, args.name)
+    here = Path.cwd()
+    for name in ("flint.toml", "schema.flint"):
+        if (here / name).exists():
+            raise ValueError(f"{name} already exists here; not overwriting it")
+    (here / "flint.toml").write_text(toml)
+    (here / "schema.flint").write_text(schema)
+    print(f"Wrote flint.toml and schema.flint for {args.name}.")
+    print("Next: fill in the reset in flint.toml, check the calls and records, "
+          "then run flint learn .")
+    return 0

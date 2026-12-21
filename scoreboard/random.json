@@ -1,0 +1,8 @@
+{
+ "name": "Random",
+ "by": "FlintAM",
+ "code": "https://github.com/spanflux/flintam/blob/main/src/flint/agents/random_agent.py",
+ "agent": "random",
+ "command": "flint bench --games outside2,transfer2 --agents random",
+ "results": "evidence/blind2/results.json"
+}

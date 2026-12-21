@@ -1,0 +1,8624 @@
+{
+ "results": [
+  {
+   "game": "glide",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    }
+   ],
+   "seconds": 66.04029254100169,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.17,
+    "surprises": 1397
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "twins",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 212,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 50,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 169,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 44.130877791001694,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 35.22,
+    "surprises": 338
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 6,
+     "actions": 78,
+     "h": 9,
+     "score": 0.013313609467455623
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 41,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 107,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 33.514129333008896,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.27,
+    "surprises": 161
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 26,
+   "score": 0.004437869822485208
+  },
+  {
+   "game": "chameleon",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 40,
+     "h": 9,
+     "score": 0.050625
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 117,
+     "h": 13,
+     "score": 0.012345679012345678
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    }
+   ],
+   "seconds": 49.02876783401007,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.78,
+    "surprises": 692
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 13,
+   "score": 0.02099022633744856
+  },
+  {
+   "game": "flip",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 293,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 457,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 39,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 42.3717574159964,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.22,
+    "surprises": 591
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "herd",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 37,
+     "h": 8,
+     "score": 0.04674945215485757
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 24,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 122.32612170898938,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 32.71,
+    "surprises": 26
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 1,
+   "score": 0.015583150718285857
+  },
+  {
+   "game": "vault",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 78,
+     "h": 10,
+     "score": 0.016436554898093356
+    },
+    {
+     "won": false,
+     "tries": 4,
+     "actions": 241,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 121.7765686250059,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.32,
+    "surprises": 14
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 6,
+   "score": 0.0032873109796186712
+  },
+  {
+   "game": "quarry",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 12,
+     "h": 9,
+     "score": 0.5625
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 700,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 3,
+     "actions": 307,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.06605287500133,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.9,
+    "surprises": 1468
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 24,
+   "score": 0.1125
+  },
+  {
+   "game": "inklock",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 24,
+     "h": 13,
+     "score": 0.29340277777777773
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 90,
+     "h": 15,
+     "score": 0.027777777777777776
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 6,
+     "actions": 868,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 122.75078958400991,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.47,
+    "surprises": 1902
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 19,
+   "score": 0.0642361111111111
+  },
+  {
+   "game": "rockslide",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 354,
+     "h": 9,
+     "score": 0.0006463659867854066
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 63,
+     "h": 15,
+     "score": 0.056689342403628114
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 223,
+     "h": 18,
+     "score": 0.006515312996440708
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 92,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.01168645899452,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.23,
+    "surprises": 1491
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.012770204277370845
+  },
+  {
+   "game": "glide",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    }
+   ],
+   "seconds": 32.470128542001476,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.39,
+    "surprises": 1397
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "twins",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 127,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 57,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 86,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 37.53099004201067,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 37.14,
+    "surprises": 192
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 6,
+     "actions": 78,
+     "h": 9,
+     "score": 0.013313609467455623
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 41,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 107,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 33.207246959005715,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 31.48,
+    "surprises": 161
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 26,
+   "score": 0.004437869822485208
+  },
+  {
+   "game": "chameleon",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 40,
+     "h": 9,
+     "score": 0.050625
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 117,
+     "h": 13,
+     "score": 0.012345679012345678
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    }
+   ],
+   "seconds": 37.09633854200365,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 33.5,
+    "surprises": 641
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 13,
+   "score": 0.02099022633744856
+  },
+  {
+   "game": "flip",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 322,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 310,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 53,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 32.37903258400911,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 31.04,
+    "surprises": 443
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "herd",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 37,
+     "h": 8,
+     "score": 0.04674945215485757
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 22,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 122.88765441700525,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 38.09,
+    "surprises": 24
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 1,
+   "score": 0.015583150718285857
+  },
+  {
+   "game": "vault",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 30,
+     "h": 10,
+     "score": 0.1111111111111111
+    },
+    {
+     "won": false,
+     "tries": 6,
+     "actions": 339,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.09531395799422,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.68,
+    "surprises": 148
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 7,
+   "score": 0.02222222222222222
+  },
+  {
+   "game": "quarry",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 12,
+     "h": 9,
+     "score": 0.5625
+    },
+    {
+     "won": false,
+     "tries": 1,
+     "actions": 62,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 125.8316254579986,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 32.48,
+    "surprises": 64
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 2,
+   "score": 0.1125
+  },
+  {
+   "game": "inklock",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 24,
+     "h": 13,
+     "score": 0.29340277777777773
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 90,
+     "h": 15,
+     "score": 0.027777777777777776
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1350,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1750,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 74.944363083996,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.18,
+    "surprises": 4052
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 33,
+   "score": 0.0642361111111111
+  },
+  {
+   "game": "rockslide",
+   "agent": "flint",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 354,
+     "h": 9,
+     "score": 0.0006463659867854066
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 63,
+     "h": 15,
+     "score": 0.056689342403628114
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 223,
+     "h": 18,
+     "score": 0.006515312996440708
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 553,
+     "h": 24,
+     "score": 0.0018835286077257373
+    }
+   ],
+   "seconds": 91.71187129200553,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 32.69,
+    "surprises": 1936
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 27,
+   "score": 0.013146909998915993
+  },
+  {
+   "game": "glide",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 103,
+     "h": 7,
+     "score": 0.004618719954755396
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 173,
+     "h": 10,
+     "score": 0.0033412409368839585
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 281,
+     "h": 12,
+     "score": 0.0018236851103709427
+    }
+   ],
+   "seconds": 0.012769541994202882,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 12,
+   "score": 0.003261215334003432
+  },
+  {
+   "game": "twins",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 146,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 232,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 326,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.009094541994272731,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 378,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 95,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 489,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.01432537499931641,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "chameleon",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 218,
+     "h": 9,
+     "score": 0.0017044019863647843
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 183,
+     "h": 13,
+     "score": 0.00504643315715608
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 291,
+     "h": 17,
+     "score": 0.0034128080679255088
+    }
+   ],
+   "seconds": 0.010567582998191938,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 12,
+   "score": 0.003387881070482124
+  },
+  {
+   "game": "flip",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 20,
+     "h": 7,
+     "score": 0.12249999999999998
+    },
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 97,
+     "h": 10,
+     "score": 0.010628122010840683
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 99,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.0034801250003511086,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 19,
+   "score": 0.044376040670280226
+  },
+  {
+   "game": "herd",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 9,
+     "actions": 346,
+     "h": 8,
+     "score": 0.0005345985499014334
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.04952558300283272,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 29,
+   "score": 0.00017819951663381112
+  },
+  {
+   "game": "vault",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 377,
+     "h": 10,
+     "score": 0.0007035861787531046
+    },
+    {
+     "won": true,
+     "tries": 9,
+     "actions": 488,
+     "h": 11,
+     "score": 0.0005080959419510885
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.07145795799442567,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 47,
+   "score": 0.0002423364241408386
+  },
+  {
+   "game": "quarry",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 75,
+     "h": 9,
+     "score": 0.0144
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 431,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 64,
+     "h": 14,
+     "score": 0.0478515625
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 954,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.06973654100147542,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 34,
+   "score": 0.0124503125
+  },
+  {
+   "game": "inklock",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 33,
+     "h": 13,
+     "score": 0.155188246097337
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 48,
+     "h": 15,
+     "score": 0.09765625
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 309,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 335,
+     "h": 27,
+     "score": 0.00649587881488082
+    },
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 312,
+     "h": 35,
+     "score": 0.012584237343852729
+    }
+   ],
+   "seconds": 0.01530050000292249,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 28,
+   "score": 0.05438492245121411
+  },
+  {
+   "game": "rockslide",
+   "agent": "explorer",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 81,
+     "h": 9,
+     "score": 0.012345679012345678
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 133,
+     "h": 15,
+     "score": 0.012719769348182485
+    },
+    {
+     "won": true,
+     "tries": 10,
+     "actions": 891,
+     "h": 18,
+     "score": 0.0004081216202428324
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 9,
+     "actions": 1072,
+     "h": 24,
+     "score": 0.0005012252171975941
+    }
+   ],
+   "seconds": 0.07624470800510608,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 33,
+   "score": 0.005194959039593718
+  },
+  {
+   "game": "glide",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.014696333004394546,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "twins",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 174,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 250,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 352,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.007756499995593913,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 425,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 129,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 442,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.012348958000075072,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "chameleon",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.015125457997783087,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "flip",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 299,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 95,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 52,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.00409429200226441,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "herd",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 400,
+     "h": 8,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.024975624997750856,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "vault",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 243,
+     "h": 10,
+     "score": 0.0016935087808430287
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 550,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.04068024999287445,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 45,
+   "score": 0.00033870175616860577
+  },
+  {
+   "game": "quarry",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 126,
+     "h": 9,
+     "score": 0.00510204081632653
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 339,
+     "h": 14,
+     "score": 0.0017055194437918223
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.04727262500091456,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 38,
+   "score": 0.0013615120520236706
+  },
+  {
+   "game": "inklock",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 40,
+     "h": 13,
+     "score": 0.10562500000000001
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 285,
+     "h": 15,
+     "score": 0.0027700831024930744
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1350,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1750,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.04179275000933558,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 35,
+   "score": 0.021679016620498617
+  },
+  {
+   "game": "rockslide",
+   "agent": "random",
+   "seed": 0,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.06128179200459272,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 50,
+   "score": 0.0
+  },
+  {
+   "game": "glide",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    }
+   ],
+   "seconds": 66.29871224999079,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.34,
+    "surprises": 1400
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "twins",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 217,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 1,
+     "actions": 10,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 125.74190287500096,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.56,
+    "surprises": 203
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 11,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 18,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 121.00899249999202,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 15.25,
+    "surprises": 12
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 0,
+   "score": 0.0
+  },
+  {
+   "game": "chameleon",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 38,
+     "h": 9,
+     "score": 0.056094182825484756
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 230,
+     "h": 17,
+     "score": 0.005463137996219282
+    }
+   ],
+   "seconds": 44.36156054199091,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.11,
+    "surprises": 593
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 14,
+   "score": 0.02051910694056801
+  },
+  {
+   "game": "flip",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 35,
+     "h": 7,
+     "score": 0.04000000000000001
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 31,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 20,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 30.41356766699755,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.24,
+    "surprises": 17
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.013333333333333336
+  },
+  {
+   "game": "herd",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 34,
+     "h": 8,
+     "score": 0.05536332179930796
+    },
+    {
+     "won": false,
+     "tries": 1,
+     "actions": 61,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 121.49857058400812,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.12,
+    "surprises": 63
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 2,
+   "score": 0.01845444059976932
+  },
+  {
+   "game": "vault",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 77,
+     "h": 10,
+     "score": 0.016866250632484394
+    },
+    {
+     "won": false,
+     "tries": 3,
+     "actions": 166,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 121.24760466600128,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.76,
+    "surprises": 14
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 5,
+   "score": 0.003373250126496879
+  },
+  {
+   "game": "quarry",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 700,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 5,
+     "actions": 430,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.07614308400662,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.55,
+    "surprises": 2020
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 35,
+   "score": 0.0
+  },
+  {
+   "game": "inklock",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 679,
+     "h": 21,
+     "score": 0.0009565309809756616
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1350,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 2,
+     "actions": 498,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.2192503749975,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.34,
+    "surprises": 358
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 39,
+   "score": 0.00019130619619513233
+  },
+  {
+   "game": "rockslide",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 34,
+     "h": 9,
+     "score": 0.07006920415224914
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 67,
+     "h": 18,
+     "score": 0.07217643127645355
+    },
+    {
+     "won": false,
+     "tries": 8,
+     "actions": 869,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 122.42597674998979,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.74,
+    "surprises": 1532
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 20,
+   "score": 0.028449127085740537
+  },
+  {
+   "game": "glide",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    }
+   ],
+   "seconds": 32.566039874989656,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.09,
+    "surprises": 1400
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "twins",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 276,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 407,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 37.77034212498984,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.88,
+    "surprises": 1573
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 65,
+     "h": 9,
+     "score": 0.019171597633136098
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 41,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 4,
+     "actions": 43,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 131.47626420900633,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 33.46,
+    "surprises": 93
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 18,
+   "score": 0.006390532544378699
+  },
+  {
+   "game": "chameleon",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 38,
+     "h": 9,
+     "score": 0.056094182825484756
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 230,
+     "h": 17,
+     "score": 0.005463137996219282
+    }
+   ],
+   "seconds": 33.507796332996804,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.71,
+    "surprises": 593
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 14,
+   "score": 0.02051910694056801
+  },
+  {
+   "game": "flip",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 35,
+     "h": 7,
+     "score": 0.04000000000000001
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 31,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 20,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 32.404678292004974,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 32.29,
+    "surprises": 17
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.013333333333333336
+  },
+  {
+   "game": "herd",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 34,
+     "h": 8,
+     "score": 0.05536332179930796
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 30,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.71252391699818,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.92,
+    "surprises": 34
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 1,
+   "score": 0.01845444059976932
+  },
+  {
+   "game": "vault",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 77,
+     "h": 10,
+     "score": 0.016866250632484394
+    },
+    {
+     "won": false,
+     "tries": 2,
+     "actions": 142,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.33942787500564,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 29.82,
+    "surprises": 14
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 4,
+   "score": 0.003373250126496879
+  },
+  {
+   "game": "quarry",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 700,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 38.82338987500407,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.22,
+    "surprises": 3406
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 50,
+   "score": 0.0
+  },
+  {
+   "game": "inklock",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 251,
+     "h": 21,
+     "score": 0.006999888890652528
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 27,
+     "h": 27,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 560,
+     "h": 35,
+     "score": 0.00390625
+    }
+   ],
+   "seconds": 41.03621879199636,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.41,
+    "surprises": 458
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 28,
+   "score": 0.20218122777813052
+  },
+  {
+   "game": "rockslide",
+   "agent": "flint",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 34,
+     "h": 9,
+     "score": 0.07006920415224914
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 35,
+     "h": 18,
+     "score": 0.2644897959183673
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 36.813709708003444,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 31.16,
+    "surprises": 2807
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 32,
+   "score": 0.0669118000141233
+  },
+  {
+   "game": "glide",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 133,
+     "h": 7,
+     "score": 0.0027700831024930744
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 128,
+     "h": 10,
+     "score": 0.006103515625
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 169,
+     "h": 12,
+     "score": 0.005041840271699171
+    }
+   ],
+   "seconds": 0.005107709002913907,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": true,
+   "tries": 10,
+   "score": 0.004638479666397415
+  },
+  {
+   "game": "twins",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 189,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 245,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 313,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.005560874997172505,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 369,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 156,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 307,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.0073779999947873875,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "chameleon",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 176,
+     "h": 9,
+     "score": 0.0026149276859504136
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 177,
+     "h": 13,
+     "score": 0.005394363050209072
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 291,
+     "h": 17,
+     "score": 0.0034128080679255088
+    }
+   ],
+   "seconds": 0.006140750003396533,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 11,
+   "score": 0.0038073662680283317
+  },
+  {
+   "game": "flip",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 80,
+     "h": 7,
+     "score": 0.007656249999999999
+    },
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 113,
+     "h": 10,
+     "score": 0.00783146683373796
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 95,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.002599334009573795,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 21,
+   "score": 0.005162572277912653
+  },
+  {
+   "game": "herd",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 400,
+     "h": 8,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.017698958006803878,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "vault",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 444,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 550,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.03104479100147728,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 50,
+   "score": 0.0
+  },
+  {
+   "game": "quarry",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 44,
+     "h": 9,
+     "score": 0.04183884297520662
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 342,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 114,
+     "h": 14,
+     "score": 0.01508156355801785
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 955,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.041080542010604404,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 34,
+   "score": 0.011384081306644894
+  },
+  {
+   "game": "inklock",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 44,
+     "h": 13,
+     "score": 0.08729338842975208
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 43,
+     "h": 15,
+     "score": 0.12168739859383451
+    },
+    {
+     "won": true,
+     "tries": 6,
+     "actions": 244,
+     "h": 21,
+     "score": 0.007407282988443967
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 372,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 412,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.009692666993942112,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 29,
+   "score": 0.04327761400240611
+  },
+  {
+   "game": "rockslide",
+   "agent": "explorer",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 44,
+     "h": 9,
+     "score": 0.04183884297520662
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 210,
+     "h": 15,
+     "score": 0.00510204081632653
+    },
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 616,
+     "h": 18,
+     "score": 0.0008538539382695226
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 416,
+     "h": 21,
+     "score": 0.0025483080621301777
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 586,
+     "h": 24,
+     "score": 0.0016773637433167537
+    }
+   ],
+   "seconds": 0.022811791990534402,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 20,
+   "score": 0.01040408190704992
+  },
+  {
+   "game": "glide",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 48,
+     "h": 12,
+     "score": 0.0625
+    }
+   ],
+   "seconds": 0.0053492080041905865,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 21,
+   "score": 0.020833333333333332
+  },
+  {
+   "game": "twins",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 153,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 262,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 306,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.004552957994746976,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 416,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 209,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 501,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.008837708010105416,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "chameleon",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.008849625010043383,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "flip",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 280,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 107,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 94,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.002606708003440872,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "herd",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 153,
+     "h": 8,
+     "score": 0.0027339911999658254
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.013909084009355865,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 24,
+   "score": 0.0009113303999886084
+  },
+  {
+   "game": "vault",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 550,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.025909292002324946,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 50,
+   "score": 0.0
+  },
+  {
+   "game": "quarry",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 215,
+     "h": 9,
+     "score": 0.0017522985397512168
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 490,
+     "h": 14,
+     "score": 0.0008163265306122448
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.030848417009110563,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 42,
+   "score": 0.0005137250140726924
+  },
+  {
+   "game": "inklock",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 127,
+     "h": 13,
+     "score": 0.010478020956041912
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1350,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1750,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.02792550000594929,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 42,
+   "score": 0.0020956041912083825
+  },
+  {
+   "game": "rockslide",
+   "agent": "random",
+   "seed": 1,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 160,
+     "h": 9,
+     "score": 0.0031640625
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 578,
+     "h": 24,
+     "score": 0.0017241172878677217
+    }
+   ],
+   "seconds": 0.029025374999037012,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 39,
+   "score": 0.0009776359575735445
+  },
+  {
+   "game": "glide",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    }
+   ],
+   "seconds": 66.22828429100628,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.18,
+    "surprises": 1391
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "twins",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 206,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 550,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 3,
+     "actions": 320,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.53604545899725,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.44,
+    "surprises": 1051
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 23,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 6,
+     "actions": 103,
+     "h": 9,
+     "score": 0.0076350268639834105
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 41,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 103,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 78.96412879199488,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 35.92,
+    "surprises": 184
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 26,
+   "score": 0.0025450089546611367
+  },
+  {
+   "game": "chameleon",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 114,
+     "h": 9,
+     "score": 0.006232686980609418
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 123,
+     "h": 13,
+     "score": 0.01117059951087316
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    }
+   ],
+   "seconds": 58.98758662500768,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.06,
+    "surprises": 857
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 15,
+   "score": 0.005801095497160859
+  },
+  {
+   "game": "flip",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 48,
+     "h": 7,
+     "score": 0.021267361111111115
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 25,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 24,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 32.01304716699815,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.52,
+    "surprises": 22
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.0070891203703703715
+  },
+  {
+   "game": "herd",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 32,
+     "h": 8,
+     "score": 0.0625
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 27,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.7626292079949,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.12,
+    "surprises": 466
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 11,
+   "score": 0.020833333333333332
+  },
+  {
+   "game": "vault",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 42,
+     "h": 10,
+     "score": 0.056689342403628114
+    },
+    {
+     "won": false,
+     "tries": 3,
+     "actions": 187,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 121.52146016700135,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 19.65,
+    "surprises": 11
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 4,
+   "score": 0.011337868480725623
+  },
+  {
+   "game": "quarry",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 42,
+     "h": 9,
+     "score": 0.04591836734693877
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 14,
+     "h": 10,
+     "score": 0.5102040816326531
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 30,
+     "h": 14,
+     "score": 0.2177777777777778
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 43,
+     "h": 16,
+     "score": 0.1384532179556517
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 126,
+     "h": 21,
+     "score": 0.027777777777777776
+    }
+   ],
+   "seconds": 36.274502292013494,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 34.55,
+    "surprises": 123
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 6,
+   "score": 0.1880262444981598
+  },
+  {
+   "game": "inklock",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 790,
+     "h": 21,
+     "score": 0.0007066175292421086
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1350,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 2,
+     "actions": 394,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.10172679099196,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.69,
+    "surprises": 283
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 40,
+   "score": 0.00014132350584842172
+  },
+  {
+   "game": "rockslide",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 31,
+     "h": 9,
+     "score": 0.08428720083246619
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 38,
+     "h": 15,
+     "score": 0.15581717451523547
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 257,
+     "h": 18,
+     "score": 0.004905448984844585
+    },
+    {
+     "won": false,
+     "tries": 2,
+     "actions": 220,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 123.27619904199673,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.05,
+    "surprises": 12
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 7,
+   "score": 0.04900196486650925
+  },
+  {
+   "game": "glide",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    }
+   ],
+   "seconds": 33.998242082991055,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.44,
+    "surprises": 1391
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "twins",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 206,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 550,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 35.05108687499887,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.26,
+    "surprises": 1773
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 63,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 43.87807595801132,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 36.27,
+    "surprises": 1232
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "chameleon",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 114,
+     "h": 9,
+     "score": 0.006232686980609418
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 123,
+     "h": 13,
+     "score": 0.01117059951087316
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    }
+   ],
+   "seconds": 39.360102041988284,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 33.24,
+    "surprises": 857
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 15,
+   "score": 0.005801095497160859
+  },
+  {
+   "game": "flip",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 48,
+     "h": 7,
+     "score": 0.021267361111111115
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 25,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 24,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 33.7451724170096,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 33.28,
+    "surprises": 22
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.0070891203703703715
+  },
+  {
+   "game": "herd",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 32,
+     "h": 8,
+     "score": 0.0625
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 1,
+     "actions": 120,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.35218783299206,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.97,
+    "surprises": 555
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 12,
+   "score": 0.020833333333333332
+  },
+  {
+   "game": "vault",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 78,
+     "h": 10,
+     "score": 0.016436554898093356
+    },
+    {
+     "won": false,
+     "tries": 3,
+     "actions": 167,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 126.20778737499495,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 32.27,
+    "surprises": 14
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 5,
+   "score": 0.0032873109796186712
+  },
+  {
+   "game": "quarry",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 42,
+     "h": 9,
+     "score": 0.04591836734693877
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 14,
+     "h": 10,
+     "score": 0.5102040816326531
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 30,
+     "h": 14,
+     "score": 0.2177777777777778
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 43,
+     "h": 16,
+     "score": 0.1384532179556517
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 126,
+     "h": 21,
+     "score": 0.027777777777777776
+    }
+   ],
+   "seconds": 36.50683491698874,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 35.86,
+    "surprises": 123
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 6,
+   "score": 0.1880262444981598
+  },
+  {
+   "game": "inklock",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 349,
+     "h": 21,
+     "score": 0.0036206599289004193
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 27,
+     "h": 27,
+     "score": 1.0
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 560,
+     "h": 35,
+     "score": 0.00390625
+    }
+   ],
+   "seconds": 46.41991804201098,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.2,
+    "surprises": 458
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 29,
+   "score": 0.20150538198578008
+  },
+  {
+   "game": "rockslide",
+   "agent": "flint",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 31,
+     "h": 9,
+     "score": 0.08428720083246619
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 38,
+     "h": 15,
+     "score": 0.15581717451523547
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 257,
+     "h": 18,
+     "score": 0.004905448984844585
+    },
+    {
+     "won": false,
+     "tries": 4,
+     "actions": 486,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.15795258300204,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 31.11,
+    "surprises": 12
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 9,
+   "score": 0.04900196486650925
+  },
+  {
+   "game": "glide",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 69,
+     "h": 7,
+     "score": 0.010291955471539594
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 177,
+     "h": 10,
+     "score": 0.003191930798940279
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 279,
+     "h": 12,
+     "score": 0.001849924846803099
+    }
+   ],
+   "seconds": 0.019012874996406026,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 11,
+   "score": 0.0051112703724276575
+  },
+  {
+   "game": "twins",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 237,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 202,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 425,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.012091207987396047,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 388,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 103,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 394,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.017228166994755156,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "chameleon",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 35,
+     "h": 9,
+     "score": 0.06612244897959182
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 177,
+     "h": 13,
+     "score": 0.005394363050209072
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 233,
+     "h": 17,
+     "score": 0.0053233620070364165
+    }
+   ],
+   "seconds": 0.008657749989652075,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": true,
+   "tries": 7,
+   "score": 0.025613391345612437
+  },
+  {
+   "game": "flip",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 45,
+     "h": 7,
+     "score": 0.02419753086419753
+    },
+    {
+     "won": true,
+     "tries": 9,
+     "actions": 144,
+     "h": 10,
+     "score": 0.0048225308641975315
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 101,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.005336125002941117,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.009673353909465022
+  },
+  {
+   "game": "herd",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 294,
+     "h": 8,
+     "score": 0.0007404322273126937
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.06063220799842384,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 28,
+   "score": 0.0002468107424375646
+  },
+  {
+   "game": "vault",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 348,
+     "h": 10,
+     "score": 0.0008257365570088519
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 550,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 787,
+     "h": 20,
+     "score": 0.0006458185669608908
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 199,
+     "h": 20,
+     "score": 0.010100755031438601
+    }
+   ],
+   "seconds": 0.06030579200887587,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 37,
+   "score": 0.002314462031081669
+  },
+  {
+   "game": "quarry",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 75,
+     "h": 9,
+     "score": 0.0144
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 368,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 114,
+     "h": 14,
+     "score": 0.01508156355801785
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 9,
+     "actions": 761,
+     "h": 21,
+     "score": 0.0007614988922867587
+    }
+   ],
+   "seconds": 0.07790533399384003,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 33,
+   "score": 0.006048612490060922
+  },
+  {
+   "game": "inklock",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 51,
+     "h": 13,
+     "score": 0.0649750096116878
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 250,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 277,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 486,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 328,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.030277249999926426,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 42,
+   "score": 0.01299500192233756
+  },
+  {
+   "game": "rockslide",
+   "agent": "explorer",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 39,
+     "h": 9,
+     "score": 0.053254437869822494
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 70,
+     "h": 15,
+     "score": 0.04591836734693877
+    },
+    {
+     "won": true,
+     "tries": 10,
+     "actions": 892,
+     "h": 18,
+     "score": 0.00040720706227754427
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 596,
+     "h": 24,
+     "score": 0.0016215485788928425
+    }
+   ],
+   "seconds": 0.0741684160020668,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 27,
+   "score": 0.020240312171586332
+  },
+  {
+   "game": "glide",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 127,
+     "h": 7,
+     "score": 0.003038006076012152
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 10,
+     "actions": 587,
+     "h": 12,
+     "score": 0.0004179133932536008
+    }
+   ],
+   "seconds": 0.01546683300693985,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 24,
+   "score": 0.0011519731564219177
+  },
+  {
+   "game": "twins",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 217,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 293,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 326,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.01027425000211224,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 419,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 140,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 294,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.012209499996970408,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "chameleon",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.016341707989340648,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "flip",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 318,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 60,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 44,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.004506958997808397,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "herd",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 400,
+     "h": 8,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.03438908398675267,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "vault",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 399,
+     "h": 10,
+     "score": 0.0006281367579349375
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 550,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.05353658300009556,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 48,
+   "score": 0.0001256273515869875
+  },
+  {
+   "game": "quarry",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 49,
+     "h": 14,
+     "score": 0.08163265306122448
+    },
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 640,
+     "h": 16,
+     "score": 0.0006250000000000001
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.05567099999461789,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 39,
+   "score": 0.016451530612244896
+  },
+  {
+   "game": "inklock",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 180,
+     "h": 13,
+     "score": 0.0052160493827160485
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 10,
+     "actions": 1036,
+     "h": 21,
+     "score": 0.0004108838568298028
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1350,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1750,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.060588916996493936,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 43,
+   "score": 0.0011253866479091702
+  },
+  {
+   "game": "rockslide",
+   "agent": "random",
+   "seed": 2,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.07733374999952503,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 50,
+   "score": 0.0
+  },
+  {
+   "game": "glide",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    }
+   ],
+   "seconds": 66.28185541598941,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.15,
+    "surprises": 1386
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "twins",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 5,
+     "actions": 85,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 124.65830016600376,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.94,
+    "surprises": 73
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 5,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 123,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 65,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 125,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 53.379323417000705,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.72,
+    "surprises": 215
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "chameleon",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 83,
+     "h": 9,
+     "score": 0.01175787487298592
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    }
+   ],
+   "seconds": 82.5098993749998,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.51,
+    "surprises": 1365
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.00391929162432864
+  },
+  {
+   "game": "flip",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 329,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 59,
+     "h": 10,
+     "score": 0.02872737719046251
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 70,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 34.009801915992284,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.42,
+    "surprises": 91
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 25,
+   "score": 0.009575792396820836
+  },
+  {
+   "game": "herd",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 31,
+     "h": 8,
+     "score": 0.06659729448491154
+    },
+    {
+     "won": false,
+     "tries": 2,
+     "actions": 167,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 121.88042783401033,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 34.77,
+    "surprises": 159
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 3,
+   "score": 0.02219909816163718
+  },
+  {
+   "game": "vault",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 38,
+     "h": 10,
+     "score": 0.06925207756232686
+    },
+    {
+     "won": false,
+     "tries": 3,
+     "actions": 202,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 121.21592429099837,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 13.07,
+    "surprises": 11
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 4,
+   "score": 0.013850415512465372
+  },
+  {
+   "game": "quarry",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 34,
+     "h": 9,
+     "score": 0.07006920415224914
+    },
+    {
+     "won": true,
+     "tries": 10,
+     "actions": 483,
+     "h": 10,
+     "score": 0.00042865287261722583
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 700,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 18,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.0578817499918,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 32.9,
+    "surprises": 1804
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 31,
+   "score": 0.014099571404973274
+  },
+  {
+   "game": "inklock",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 6,
+     "actions": 690,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 122.86302087499644,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.21,
+    "surprises": 63
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 26,
+   "score": 0.0
+  },
+  {
+   "game": "rockslide",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 38,
+     "h": 9,
+     "score": 0.056094182825484756
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 19,
+     "h": 15,
+     "score": 0.6232686980609419
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 19,
+     "h": 18,
+     "score": 0.8975069252077561
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 27,
+     "h": 21,
+     "score": 0.6049382716049383
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 29,
+     "h": 24,
+     "score": 0.6848989298454221
+    }
+   ],
+   "seconds": 35.35798975000216,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.0,
+    "surprises": 7
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 5,
+   "score": 0.5733414015089087
+  },
+  {
+   "game": "glide",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    }
+   ],
+   "seconds": 32.93149295900366,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.17,
+    "surprises": 1386
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "twins",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 183,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 169,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 961,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 46.74516000000585,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 31.62,
+    "surprises": 1168
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 81,
+     "h": 9,
+     "score": 0.012345679012345678
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 65,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 1,
+     "actions": 14,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 133.60761062501115,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.03,
+    "surprises": 109
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 16,
+   "score": 0.004115226337448559
+  },
+  {
+   "game": "chameleon",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 83,
+     "h": 9,
+     "score": 0.01175787487298592
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    }
+   ],
+   "seconds": 36.96198045799974,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.93,
+    "surprises": 1365
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.00391929162432864
+  },
+  {
+   "game": "flip",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 329,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 59,
+     "h": 10,
+     "score": 0.02872737719046251
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 70,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 31.530231416007155,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.57,
+    "surprises": 91
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 25,
+   "score": 0.009575792396820836
+  },
+  {
+   "game": "herd",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 31,
+     "h": 8,
+     "score": 0.06659729448491154
+    },
+    {
+     "won": false,
+     "tries": 3,
+     "actions": 238,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.00204849999864,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 37.9,
+    "surprises": 235
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 4,
+   "score": 0.02219909816163718
+  },
+  {
+   "game": "vault",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 35,
+     "h": 10,
+     "score": 0.08163265306122448
+    },
+    {
+     "won": false,
+     "tries": 3,
+     "actions": 196,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.19517512498714,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 13.68,
+    "surprises": 11
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 4,
+   "score": 0.016326530612244896
+  },
+  {
+   "game": "quarry",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 34,
+     "h": 9,
+     "score": 0.07006920415224914
+    },
+    {
+     "won": true,
+     "tries": 6,
+     "actions": 288,
+     "h": 10,
+     "score": 0.0012056327160493829
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 700,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 21,
+     "score": 0.6523668639053255
+    }
+   ],
+   "seconds": 38.879047541006,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.98,
+    "surprises": 1668
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 28,
+   "score": 0.1447283401547248
+  },
+  {
+   "game": "inklock",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1350,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1750,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 55.459297915993375,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.0,
+    "surprises": 239
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 50,
+   "score": 0.0
+  },
+  {
+   "game": "rockslide",
+   "agent": "flint",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 38,
+     "h": 9,
+     "score": 0.056094182825484756
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 19,
+     "h": 15,
+     "score": 0.6232686980609419
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 19,
+     "h": 18,
+     "score": 0.8975069252077561
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 32,
+     "h": 21,
+     "score": 0.4306640625
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 31,
+     "h": 24,
+     "score": 0.5993756503642039
+    }
+   ],
+   "seconds": 71.24479233298916,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 33.02,
+    "surprises": 7
+   },
+   "cut_short": false,
+   "learned": true,
+   "tries": 5,
+   "score": 0.5213819037916774
+  },
+  {
+   "game": "glide",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 126,
+     "h": 7,
+     "score": 0.0030864197530864196
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 132,
+     "h": 10,
+     "score": 0.005739210284664831
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 219,
+     "h": 12,
+     "score": 0.003002439482079189
+    }
+   ],
+   "seconds": 0.007179749998613261,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 11,
+   "score": 0.0039426898399434794
+  },
+  {
+   "game": "twins",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 158,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 219,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 274,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.005919332994380966,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 372,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 105,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 397,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.009405915989191271,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "chameleon",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 6,
+     "actions": 237,
+     "h": 9,
+     "score": 0.0014420765902900176
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 179,
+     "h": 13,
+     "score": 0.0052744920570519035
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 236,
+     "h": 17,
+     "score": 0.005188882505027291
+    }
+   ],
+   "seconds": 0.0072968749882420525,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 12,
+   "score": 0.003968483717456404
+  },
+  {
+   "game": "flip",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 7,
+     "score": 0.07248520710059171
+    },
+    {
+     "won": true,
+     "tries": 9,
+     "actions": 119,
+     "h": 10,
+     "score": 0.0070616481886872405
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 93,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.0029458750068442896,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 20,
+   "score": 0.02651561842975965
+  },
+  {
+   "game": "herd",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 100,
+     "h": 8,
+     "score": 0.0064
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.03160091600148007,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 23,
+   "score": 0.0021333333333333334
+  },
+  {
+   "game": "vault",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 139,
+     "h": 10,
+     "score": 0.005175715542673774
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 550,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.05285270800231956,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 43,
+   "score": 0.0010351431085347548
+  },
+  {
+   "game": "quarry",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 99,
+     "h": 9,
+     "score": 0.008264462809917356
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 368,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 121,
+     "h": 14,
+     "score": 0.013387063725155387
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 954,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.052520541998092085,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 35,
+   "score": 0.004330305307014548
+  },
+  {
+   "game": "inklock",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 56,
+     "h": 13,
+     "score": 0.05389030612244898
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 262,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 298,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 352,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 310,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.01347337500192225,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 42,
+   "score": 0.010778061224489797
+  },
+  {
+   "game": "rockslide",
+   "agent": "explorer",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 167,
+     "h": 9,
+     "score": 0.0029043708989207216
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 371,
+     "h": 15,
+     "score": 0.001634687338801665
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 89,
+     "h": 18,
+     "score": 0.040903926271935356
+    },
+    {
+     "won": true,
+     "tries": 6,
+     "actions": 622,
+     "h": 21,
+     "score": 0.0011398765521448292
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 470,
+     "h": 24,
+     "score": 0.0026075147125396102
+    }
+   ],
+   "seconds": 0.025223833989002742,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 20,
+   "score": 0.009838075154868436
+  },
+  {
+   "game": "glide",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 10,
+     "actions": 498,
+     "h": 10,
+     "score": 0.00040321930291446913
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.010998500001733191,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.00013440643430482304
+  },
+  {
+   "game": "twins",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 202,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 266,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 325,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.006285542011028156,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 441,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 99,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 383,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.008670541006722488,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "chameleon",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.010651374992448837,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "flip",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 10,
+     "actions": 290,
+     "h": 7,
+     "score": 0.0005826397146254459
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 69,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 47,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.002770749997580424,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.00019421323820848196
+  },
+  {
+   "game": "herd",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 278,
+     "h": 8,
+     "score": 0.000828114486827804
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.018386582989478484,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 27,
+   "score": 0.00027603816227593465
+  },
+  {
+   "game": "vault",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 41,
+     "h": 10,
+     "score": 0.059488399762046396
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 550,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.028992667008424178,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 41,
+   "score": 0.01189767995240928
+  },
+  {
+   "game": "quarry",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 700,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.04178858299565036,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 50,
+   "score": 0.0
+  },
+  {
+   "game": "inklock",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 189,
+     "h": 13,
+     "score": 0.0047311105512163705
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1350,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1750,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.03467029199237004,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 43,
+   "score": 0.0009462221102432741
+  },
+  {
+   "game": "rockslide",
+   "agent": "random",
+   "seed": 3,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.04566358300508,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 50,
+   "score": 0.0
+  },
+  {
+   "game": "glide",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    }
+   ],
+   "seconds": 66.82990645901009,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.04,
+    "surprises": 1384
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "twins",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 263,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 188,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 953,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 116.31288866698742,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.09,
+    "surprises": 1268
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 58,
+     "h": 9,
+     "score": 0.024078478002378122
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 41,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 107,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 38.60612483401201,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 35.33,
+    "surprises": 146
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 24,
+   "score": 0.00802615933412604
+  },
+  {
+   "game": "chameleon",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 80,
+     "h": 9,
+     "score": 0.01265625
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 114,
+     "h": 13,
+     "score": 0.013004001231148045
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    }
+   ],
+   "seconds": 53.570936999996775,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.63,
+    "surprises": 699
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 14,
+   "score": 0.008553417077049348
+  },
+  {
+   "game": "flip",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 47,
+     "h": 7,
+     "score": 0.02218198279764599
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 28,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 23,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 36.19459895900218,
+   "incomplete": false,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.98,
+    "surprises": 20
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.007393994265881997
+  },
+  {
+   "game": "herd",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 35,
+     "h": 8,
+     "score": 0.05224489795918367
+    },
+    {
+     "won": false,
+     "tries": 5,
+     "actions": 308,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 122.38014208400273,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 36.82,
+    "surprises": 310
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 6,
+   "score": 0.017414965986394557
+  },
+  {
+   "game": "vault",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 78,
+     "h": 10,
+     "score": 0.016436554898093356
+    },
+    {
+     "won": false,
+     "tries": 3,
+     "actions": 171,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 121.36020195799938,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.36,
+    "surprises": 14
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 5,
+   "score": 0.0032873109796186712
+  },
+  {
+   "game": "quarry",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 700,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 5,
+     "actions": 439,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.12146820800263,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.15,
+    "surprises": 2029
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 35,
+   "score": 0.0
+  },
+  {
+   "game": "inklock",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1350,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 7,
+     "actions": 1279,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.00634866699693,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 30.95,
+    "surprises": 192
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 47,
+   "score": 0.0
+  },
+  {
+   "game": "rockslide",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 36,
+     "h": 9,
+     "score": 0.0625
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 61,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 122.70342404200346,
+   "incomplete": true,
+   "setting": "library",
+   "extra": {
+    "learn_seconds": 31.22,
+    "surprises": 1651
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 21,
+   "score": 0.0125
+  },
+  {
+   "game": "glide",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    }
+   ],
+   "seconds": 32.69751137500862,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.39,
+    "surprises": 1384
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "twins",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 263,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 235,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 39.75480187499488,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 32.8,
+    "surprises": 1357
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 58,
+     "h": 9,
+     "score": 0.024078478002378122
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 41,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 107,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 42.94472374999896,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 41.06,
+    "surprises": 146
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 24,
+   "score": 0.00802615933412604
+  },
+  {
+   "game": "chameleon",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 80,
+     "h": 9,
+     "score": 0.01265625
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 114,
+     "h": 13,
+     "score": 0.013004001231148045
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    }
+   ],
+   "seconds": 34.288584334004554,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.62,
+    "surprises": 699
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 14,
+   "score": 0.008553417077049348
+  },
+  {
+   "game": "flip",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 47,
+     "h": 7,
+     "score": 0.02218198279764599
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 28,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 23,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 75.61686233300134,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.07,
+    "surprises": 20
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.007393994265881997
+  },
+  {
+   "game": "herd",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 35,
+     "h": 8,
+     "score": 0.05224489795918367
+    },
+    {
+     "won": false,
+     "tries": 4,
+     "actions": 246,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 120.05052179199993,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 39.93,
+    "surprises": 245
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 5,
+   "score": 0.017414965986394557
+  },
+  {
+   "game": "vault",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 32,
+     "h": 10,
+     "score": 0.09765625
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 550,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 2,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 0,
+     "actions": 0,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 122.69358841699432,
+   "incomplete": true,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.65,
+    "surprises": 392
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 11,
+   "score": 0.01953125
+  },
+  {
+   "game": "quarry",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 450,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 700,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 40.43633883299481,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.48,
+    "surprises": 3406
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 50,
+   "score": 0.0
+  },
+  {
+   "game": "inklock",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 784,
+     "h": 21,
+     "score": 0.0007174744897959183
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1350,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1750,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 70.2953967909998,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.87,
+    "surprises": 1410
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 48,
+   "score": 0.00014349489795918366
+  },
+  {
+   "game": "rockslide",
+   "agent": "flint",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 36,
+     "h": 9,
+     "score": 0.0625
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 44.11099895799998,
+   "incomplete": false,
+   "setting": "blank",
+   "extra": {
+    "learn_seconds": 30.45,
+    "surprises": 3811
+   },
+   "cut_short": false,
+   "learned": false,
+   "tries": 41,
+   "score": 0.0125
+  },
+  {
+   "game": "glide",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 82,
+     "h": 7,
+     "score": 0.0072873289708506855
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 144,
+     "h": 10,
+     "score": 0.0048225308641975315
+    },
+    {
+     "won": true,
+     "tries": 5,
+     "actions": 295,
+     "h": 12,
+     "score": 0.0016546969261706404
+    }
+   ],
+   "seconds": 0.01036262500565499,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 11,
+   "score": 0.004588185587072953
+  },
+  {
+   "game": "twins",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 150,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 199,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 341,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.007311749999644235,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 384,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 73,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 328,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.010001040995121002,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "chameleon",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 158,
+     "h": 9,
+     "score": 0.0032446723281525395
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 166,
+     "h": 13,
+     "score": 0.006132965597329076
+    },
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 239,
+     "h": 17,
+     "score": 0.005059435233976997
+    }
+   ],
+   "seconds": 0.007095041000866331,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": true,
+   "tries": 10,
+   "score": 0.004812357719819537
+  },
+  {
+   "game": "flip",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 21,
+     "h": 7,
+     "score": 0.1111111111111111
+    },
+    {
+     "won": true,
+     "tries": 6,
+     "actions": 82,
+     "h": 10,
+     "score": 0.014872099940511599
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 104,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.0027280420035822317,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 17,
+   "score": 0.04199440368387423
+  },
+  {
+   "game": "herd",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 400,
+     "h": 8,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.025378541002282873,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "vault",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 434,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 550,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 8,
+     "actions": 781,
+     "h": 20,
+     "score": 0.0006557796318125257
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.04540683300001547,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 48,
+   "score": 0.00013115592636250514
+  },
+  {
+   "game": "quarry",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 27,
+     "h": 9,
+     "score": 0.1111111111111111
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 372,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 46,
+     "h": 14,
+     "score": 0.09262759924385634
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 871,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.05983404199650977,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 32,
+   "score": 0.040747742070993485
+  },
+  {
+   "game": "inklock",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 57,
+     "h": 13,
+     "score": 0.05201600492459218
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 270,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 317,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 419,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 444,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.018388708995189518,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 42,
+   "score": 0.010403200984918436
+  },
+  {
+   "game": "rockslide",
+   "agent": "explorer",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 24,
+     "h": 9,
+     "score": 0.140625
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 147,
+     "h": 15,
+     "score": 0.010412328196584757
+    },
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 72,
+     "h": 18,
+     "score": 0.0625
+    },
+    {
+     "won": true,
+     "tries": 4,
+     "actions": 387,
+     "h": 21,
+     "score": 0.0029445345832582177
+    },
+    {
+     "won": true,
+     "tries": 9,
+     "actions": 1077,
+     "h": 24,
+     "score": 0.0004965821183882807
+    }
+   ],
+   "seconds": 0.03323904098942876,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 17,
+   "score": 0.043395688979646255
+  },
+  {
+   "game": "glide",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 350,
+     "h": 7,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 600,
+     "h": 12,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.012667165996390395,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "twins",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 197,
+     "h": 6,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 303,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 391,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.00782929100387264,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "patrol",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 449,
+     "h": 9,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 104,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 384,
+     "h": 16,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.010334542006603442,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 30,
+   "score": 0.0
+  },
+  {
+   "game": "chameleon",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 7,
+     "actions": 301,
+     "h": 9,
+     "score": 0.0008940298672200087
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 650,
+     "h": 13,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.011459000001195818,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 27,
+   "score": 0.0002980099557400029
+  },
+  {
+   "game": "flip",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 65,
+     "h": 7,
+     "score": 0.011597633136094675
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 101,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 42,
+     "h": 14,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.0016842500044731423,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.0038658777120315585
+  },
+  {
+   "game": "herd",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 400,
+     "h": 8,
+     "score": 0.0
+    },
+    {
+     "won": true,
+     "tries": 2,
+     "actions": 119,
+     "h": 12,
+     "score": 0.010168773391709626
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.01658037499873899,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 22,
+   "score": 0.003389591130569875
+  },
+  {
+   "game": "vault",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 6,
+     "actions": 285,
+     "h": 10,
+     "score": 0.0012311480455524776
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 550,
+     "h": 11,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 850,
+     "h": 17,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1000,
+     "h": 20,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.03485462500248104,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 46,
+   "score": 0.00024622960911049554
+  },
+  {
+   "game": "quarry",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 26,
+     "h": 9,
+     "score": 0.11982248520710058
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 500,
+     "h": 10,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 700,
+     "h": 14,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 800,
+     "h": 16,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.044744541999534704,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 41,
+   "score": 0.023964497041420115
+  },
+  {
+   "game": "inklock",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 3,
+     "actions": 186,
+     "h": 13,
+     "score": 0.004884957798589431
+    },
+    {
+     "won": true,
+     "tries": 10,
+     "actions": 719,
+     "h": 15,
+     "score": 0.0004352359268881019
+    },
+    {
+     "won": true,
+     "tries": 10,
+     "actions": 1015,
+     "h": 21,
+     "score": 0.0004280618311533888
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1350,
+     "h": 27,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1750,
+     "h": 35,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.03959974998724647,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 43,
+   "score": 0.0011496511113261844
+  },
+  {
+   "game": "rockslide",
+   "agent": "random",
+   "seed": 4,
+   "levels": [
+    {
+     "won": true,
+     "tries": 1,
+     "actions": 27,
+     "h": 9,
+     "score": 0.1111111111111111
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 750,
+     "h": 15,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 900,
+     "h": 18,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1050,
+     "h": 21,
+     "score": 0.0
+    },
+    {
+     "won": false,
+     "tries": 10,
+     "actions": 1200,
+     "h": 24,
+     "score": 0.0
+    }
+   ],
+   "seconds": 0.048690958006773144,
+   "incomplete": false,
+   "setting": "-",
+   "extra": {},
+   "cut_short": false,
+   "learned": false,
+   "tries": 41,
+   "score": 0.02222222222222222
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+world directus
+
+record user
+  -- the admin, and an editor who may read and change articles and read categories
+  role {admin, editor}
+record category
+  archived bool
+record article
+  -- status is validated to draft, published or archived; "deleted" probes that
+  status {draft, published, archived, deleted}
+  views int
+  featured bool
+  category -> category
+
+call create_category(bool archived) as user u
+
+call archive_category(category c, bool archived) as user u
+
+call create_article({draft, published, archived, deleted} status, category c, int views, bool featured) as user u
+
+call update_article(article a, {draft, published, archived, deleted} status, int views, bool featured) as user u
+
+call move_article(article a, category c) as user u
+
+call comment(article a) as user u

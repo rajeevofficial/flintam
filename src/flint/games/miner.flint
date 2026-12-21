@@ -1,0 +1,44 @@
+-- Miner: collect every gem. Cracked rock breaks when you strike it.
+game Miner
+layers background solid
+objects
+  floor  background 0
+  wall   solid 5
+  crack  solid 7
+  gem    solid 4
+  player solid 2
+legend
+  . = floor
+  # = floor wall
+  x = floor crack
+  g = floor gem
+  P = floor player
+rules
+  on act any: [ player | crack ] -> [ player | ]
+  on move >: [ player | gem ] -> [ | player ]
+  on move >: [ player | no solid ] -> [ | player ]
+win
+  no gem
+levels
+######
+#P..##
+###x##
+###g##
+######
+
+#########
+#P..#..g#
+#...x...#
+#####x###
+#...x...#
+#g..#...#
+#########
+
+###########
+#P.x...x.g#
+#..#####..#
+#x##...##x#
+#..x.g.x..#
+#..##x##..#
+#g.#...#..#
+###########

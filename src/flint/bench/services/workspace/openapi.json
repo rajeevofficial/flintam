@@ -1,0 +1,1567 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Workspace",
+    "version": "1.0.0",
+    "description": "Projects with a seat limit, invitations and memberships."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ],
+  "security": [
+    {
+      "user": []
+    }
+  ],
+  "paths": {
+    "/users/{id}": {
+      "get": {
+        "operationId": "get_user",
+        "summary": "Read one user.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "links": {
+              "get_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "id of the user",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/users": {
+      "get": {
+        "operationId": "list_users",
+        "summary": "List every user.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{id}": {
+      "get": {
+        "operationId": "get_project",
+        "summary": "Read one project.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_owner": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/owner_id"
+                }
+              },
+              "get_project": {
+                "operationId": "get_project",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "invite": {
+                "operationId": "invite",
+                "parameters": {
+                  "p": "$response.body#/id"
+                }
+              },
+              "archive": {
+                "operationId": "archive",
+                "parameters": {
+                  "p": "$response.body#/id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "id of the project",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/projects": {
+      "get": {
+        "operationId": "list_projects",
+        "summary": "List every project.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Project"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_project",
+        "summary": "Create a project with a seat limit.",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_owner": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/owner_id"
+                }
+              },
+              "get_project": {
+                "operationId": "get_project",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "invite": {
+                "operationId": "invite",
+                "parameters": {
+                  "p": "$response.body#/id"
+                }
+              },
+              "archive": {
+                "operationId": "archive",
+                "parameters": {
+                  "p": "$response.body#/id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "limit"
+                ],
+                "properties": {
+                  "limit": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/invitations/{id}": {
+      "get": {
+        "operationId": "get_invitation",
+        "summary": "Read one invitation.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invitation"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_project_by_project": {
+                "operationId": "get_project",
+                "parameters": {
+                  "id": "$response.body#/project_id"
+                }
+              },
+              "get_invitation": {
+                "operationId": "get_invitation",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "invite_by_project": {
+                "operationId": "invite",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              },
+              "accept": {
+                "operationId": "accept",
+                "parameters": {
+                  "i": "$response.body#/id"
+                }
+              },
+              "decline": {
+                "operationId": "decline",
+                "parameters": {
+                  "i": "$response.body#/id"
+                }
+              },
+              "revoke": {
+                "operationId": "revoke",
+                "parameters": {
+                  "i": "$response.body#/id"
+                }
+              },
+              "archive_by_project": {
+                "operationId": "archive",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "id of the invitation",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/invitations": {
+      "get": {
+        "operationId": "list_invitations",
+        "summary": "List every invitation.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Invitation"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/memberships/{id}": {
+      "get": {
+        "operationId": "get_membership",
+        "summary": "Read one membership.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Membership"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_project_by_project": {
+                "operationId": "get_project",
+                "parameters": {
+                  "id": "$response.body#/project_id"
+                }
+              },
+              "get_membership": {
+                "operationId": "get_membership",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "invite_by_project": {
+                "operationId": "invite",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              },
+              "change_role": {
+                "operationId": "change_role",
+                "parameters": {
+                  "m": "$response.body#/id"
+                }
+              },
+              "remove_member": {
+                "operationId": "remove_member",
+                "parameters": {
+                  "m": "$response.body#/id"
+                }
+              },
+              "archive_by_project": {
+                "operationId": "archive",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "id of the membership",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/memberships": {
+      "get": {
+        "operationId": "list_memberships",
+        "summary": "List every membership.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Membership"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{p}/invitations": {
+      "post": {
+        "operationId": "invite",
+        "summary": "Invite a user to a project.",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invitation"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_project_by_project": {
+                "operationId": "get_project",
+                "parameters": {
+                  "id": "$response.body#/project_id"
+                }
+              },
+              "get_invitation": {
+                "operationId": "get_invitation",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "invite_by_project": {
+                "operationId": "invite",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              },
+              "accept": {
+                "operationId": "accept",
+                "parameters": {
+                  "i": "$response.body#/id"
+                }
+              },
+              "decline": {
+                "operationId": "decline",
+                "parameters": {
+                  "i": "$response.body#/id"
+                }
+              },
+              "revoke": {
+                "operationId": "revoke",
+                "parameters": {
+                  "i": "$response.body#/id"
+                }
+              },
+              "archive_by_project": {
+                "operationId": "archive",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "p",
+            "in": "path",
+            "required": true,
+            "description": "id of the project",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "user_id",
+                  "role"
+                ],
+                "properties": {
+                  "user_id": {
+                    "type": "integer",
+                    "description": "id of the user"
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "viewer",
+                      "editor"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/invitations/{i}/accept": {
+      "post": {
+        "operationId": "accept",
+        "summary": "Accept an invitation and become a member.",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Membership"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_project_by_project": {
+                "operationId": "get_project",
+                "parameters": {
+                  "id": "$response.body#/project_id"
+                }
+              },
+              "get_membership": {
+                "operationId": "get_membership",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "invite_by_project": {
+                "operationId": "invite",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              },
+              "change_role": {
+                "operationId": "change_role",
+                "parameters": {
+                  "m": "$response.body#/id"
+                }
+              },
+              "remove_member": {
+                "operationId": "remove_member",
+                "parameters": {
+                  "m": "$response.body#/id"
+                }
+              },
+              "archive_by_project": {
+                "operationId": "archive",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "i",
+            "in": "path",
+            "required": true,
+            "description": "id of the invitation",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/invitations/{i}/decline": {
+      "post": {
+        "operationId": "decline",
+        "summary": "Decline an invitation.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invitation"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_project_by_project": {
+                "operationId": "get_project",
+                "parameters": {
+                  "id": "$response.body#/project_id"
+                }
+              },
+              "get_invitation": {
+                "operationId": "get_invitation",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "invite_by_project": {
+                "operationId": "invite",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              },
+              "accept": {
+                "operationId": "accept",
+                "parameters": {
+                  "i": "$response.body#/id"
+                }
+              },
+              "decline": {
+                "operationId": "decline",
+                "parameters": {
+                  "i": "$response.body#/id"
+                }
+              },
+              "revoke": {
+                "operationId": "revoke",
+                "parameters": {
+                  "i": "$response.body#/id"
+                }
+              },
+              "archive_by_project": {
+                "operationId": "archive",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "i",
+            "in": "path",
+            "required": true,
+            "description": "id of the invitation",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/invitations/{i}/revoke": {
+      "post": {
+        "operationId": "revoke",
+        "summary": "Withdraw an invitation.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invitation"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_project_by_project": {
+                "operationId": "get_project",
+                "parameters": {
+                  "id": "$response.body#/project_id"
+                }
+              },
+              "get_invitation": {
+                "operationId": "get_invitation",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "invite_by_project": {
+                "operationId": "invite",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              },
+              "accept": {
+                "operationId": "accept",
+                "parameters": {
+                  "i": "$response.body#/id"
+                }
+              },
+              "decline": {
+                "operationId": "decline",
+                "parameters": {
+                  "i": "$response.body#/id"
+                }
+              },
+              "revoke": {
+                "operationId": "revoke",
+                "parameters": {
+                  "i": "$response.body#/id"
+                }
+              },
+              "archive_by_project": {
+                "operationId": "archive",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "i",
+            "in": "path",
+            "required": true,
+            "description": "id of the invitation",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/memberships/{m}/role": {
+      "post": {
+        "operationId": "change_role",
+        "summary": "Change a member's role.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Membership"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_project_by_project": {
+                "operationId": "get_project",
+                "parameters": {
+                  "id": "$response.body#/project_id"
+                }
+              },
+              "get_membership": {
+                "operationId": "get_membership",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "invite_by_project": {
+                "operationId": "invite",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              },
+              "change_role": {
+                "operationId": "change_role",
+                "parameters": {
+                  "m": "$response.body#/id"
+                }
+              },
+              "remove_member": {
+                "operationId": "remove_member",
+                "parameters": {
+                  "m": "$response.body#/id"
+                }
+              },
+              "archive_by_project": {
+                "operationId": "archive",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "m",
+            "in": "path",
+            "required": true,
+            "description": "id of the membership",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "role"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "viewer",
+                      "editor"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/memberships/{m}/remove": {
+      "post": {
+        "operationId": "remove_member",
+        "summary": "Remove a member, or leave a project.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Membership"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/user_id"
+                }
+              },
+              "get_project_by_project": {
+                "operationId": "get_project",
+                "parameters": {
+                  "id": "$response.body#/project_id"
+                }
+              },
+              "get_membership": {
+                "operationId": "get_membership",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "invite_by_project": {
+                "operationId": "invite",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              },
+              "change_role": {
+                "operationId": "change_role",
+                "parameters": {
+                  "m": "$response.body#/id"
+                }
+              },
+              "remove_member": {
+                "operationId": "remove_member",
+                "parameters": {
+                  "m": "$response.body#/id"
+                }
+              },
+              "archive_by_project": {
+                "operationId": "archive",
+                "parameters": {
+                  "p": "$response.body#/project_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "m",
+            "in": "path",
+            "required": true,
+            "description": "id of the membership",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/projects/{p}/archive": {
+      "post": {
+        "operationId": "archive",
+        "summary": "Archive a project.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_owner": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/owner_id"
+                }
+              },
+              "get_project": {
+                "operationId": "get_project",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "invite": {
+                "operationId": "invite",
+                "parameters": {
+                  "p": "$response.body#/id"
+                }
+              },
+              "archive": {
+                "operationId": "archive",
+                "parameters": {
+                  "p": "$response.body#/id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "p",
+            "in": "path",
+            "required": true,
+            "description": "id of the project",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "user": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-User",
+        "description": "id of the calling user"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "User": {
+        "type": "object",
+        "required": [
+          "id",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "member",
+              "admin"
+            ]
+          }
+        }
+      },
+      "Project": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "limit",
+          "seats",
+          "owner_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived"
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "seats": {
+            "type": "integer"
+          },
+          "owner_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the user, or null"
+          }
+        }
+      },
+      "Invitation": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "role",
+          "project_id",
+          "user_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "accepted",
+              "declined",
+              "revoked"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "viewer",
+              "editor"
+            ]
+          },
+          "project_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the project, or null"
+          },
+          "user_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the user, or null"
+          }
+        }
+      },
+      "Membership": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "role",
+          "project_id",
+          "user_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "removed"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "viewer",
+              "editor"
+            ]
+          },
+          "project_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the project, or null"
+          },
+          "user_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the user, or null"
+          }
+        }
+      }
+    }
+  }
+}

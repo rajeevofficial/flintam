@@ -1,0 +1,1643 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Shop",
+    "version": "1.0.0",
+    "description": "Products with stock, coupons, and orders that are paid, shipped, cancelled or refunded."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ],
+  "security": [
+    {
+      "user": []
+    }
+  ],
+  "paths": {
+    "/users/{id}": {
+      "get": {
+        "operationId": "get_user",
+        "summary": "Read one user.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "links": {
+              "get_user": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "id of the user",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/users": {
+      "get": {
+        "operationId": "list_users",
+        "summary": "List every user.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/{id}": {
+      "get": {
+        "operationId": "get_product",
+        "summary": "Read one product.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            },
+            "links": {
+              "get_product": {
+                "operationId": "get_product",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "restock": {
+                "operationId": "restock",
+                "parameters": {
+                  "p": "$response.body#/id"
+                }
+              },
+              "set_active": {
+                "operationId": "set_active",
+                "parameters": {
+                  "p": "$response.body#/id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "id of the product",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/products": {
+      "get": {
+        "operationId": "list_products",
+        "summary": "List every product.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Product"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/coupons/{id}": {
+      "get": {
+        "operationId": "get_coupon",
+        "summary": "Read one coupon.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Coupon"
+                }
+              }
+            },
+            "links": {
+              "get_coupon": {
+                "operationId": "get_coupon",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "id of the coupon",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/coupons": {
+      "get": {
+        "operationId": "list_coupons",
+        "summary": "List every coupon.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Coupon"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{id}": {
+      "get": {
+        "operationId": "get_order",
+        "summary": "Read one order.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_customer": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/customer_id"
+                }
+              },
+              "get_product_by_product": {
+                "operationId": "get_product",
+                "parameters": {
+                  "id": "$response.body#/product_id"
+                }
+              },
+              "get_coupon_by_coupon": {
+                "operationId": "get_coupon",
+                "parameters": {
+                  "id": "$response.body#/coupon_id"
+                }
+              },
+              "get_order": {
+                "operationId": "get_order",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "apply_coupon": {
+                "operationId": "apply_coupon",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "pay": {
+                "operationId": "pay",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "ship": {
+                "operationId": "ship",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "cancel": {
+                "operationId": "cancel",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "refund": {
+                "operationId": "refund",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "restock_by_product": {
+                "operationId": "restock",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              },
+              "set_active_by_product": {
+                "operationId": "set_active",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "id of the order",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/orders": {
+      "get": {
+        "operationId": "list_orders",
+        "summary": "List every order.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Order"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_order",
+        "summary": "Place an order for a product.",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_customer": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/customer_id"
+                }
+              },
+              "get_product_by_product": {
+                "operationId": "get_product",
+                "parameters": {
+                  "id": "$response.body#/product_id"
+                }
+              },
+              "get_coupon_by_coupon": {
+                "operationId": "get_coupon",
+                "parameters": {
+                  "id": "$response.body#/coupon_id"
+                }
+              },
+              "get_order": {
+                "operationId": "get_order",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "apply_coupon": {
+                "operationId": "apply_coupon",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "pay": {
+                "operationId": "pay",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "ship": {
+                "operationId": "ship",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "cancel": {
+                "operationId": "cancel",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "refund": {
+                "operationId": "refund",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "restock_by_product": {
+                "operationId": "restock",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              },
+              "set_active_by_product": {
+                "operationId": "set_active",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "product_id",
+                  "qty"
+                ],
+                "properties": {
+                  "product_id": {
+                    "type": "integer",
+                    "description": "id of the product"
+                  },
+                  "qty": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{o}/coupon": {
+      "post": {
+        "operationId": "apply_coupon",
+        "summary": "Apply a coupon to an open order.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_customer": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/customer_id"
+                }
+              },
+              "get_product_by_product": {
+                "operationId": "get_product",
+                "parameters": {
+                  "id": "$response.body#/product_id"
+                }
+              },
+              "get_coupon_by_coupon": {
+                "operationId": "get_coupon",
+                "parameters": {
+                  "id": "$response.body#/coupon_id"
+                }
+              },
+              "get_order": {
+                "operationId": "get_order",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "apply_coupon": {
+                "operationId": "apply_coupon",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "pay": {
+                "operationId": "pay",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "ship": {
+                "operationId": "ship",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "cancel": {
+                "operationId": "cancel",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "refund": {
+                "operationId": "refund",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "restock_by_product": {
+                "operationId": "restock",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              },
+              "set_active_by_product": {
+                "operationId": "set_active",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "o",
+            "in": "path",
+            "required": true,
+            "description": "id of the order",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "coupon_id"
+                ],
+                "properties": {
+                  "coupon_id": {
+                    "type": "integer",
+                    "description": "id of the coupon"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{o}/pay": {
+      "post": {
+        "operationId": "pay",
+        "summary": "Pay for an order.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_customer": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/customer_id"
+                }
+              },
+              "get_product_by_product": {
+                "operationId": "get_product",
+                "parameters": {
+                  "id": "$response.body#/product_id"
+                }
+              },
+              "get_coupon_by_coupon": {
+                "operationId": "get_coupon",
+                "parameters": {
+                  "id": "$response.body#/coupon_id"
+                }
+              },
+              "get_order": {
+                "operationId": "get_order",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "apply_coupon": {
+                "operationId": "apply_coupon",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "pay": {
+                "operationId": "pay",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "ship": {
+                "operationId": "ship",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "cancel": {
+                "operationId": "cancel",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "refund": {
+                "operationId": "refund",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "restock_by_product": {
+                "operationId": "restock",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              },
+              "set_active_by_product": {
+                "operationId": "set_active",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "o",
+            "in": "path",
+            "required": true,
+            "description": "id of the order",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/orders/{o}/ship": {
+      "post": {
+        "operationId": "ship",
+        "summary": "Ship a paid order.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_customer": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/customer_id"
+                }
+              },
+              "get_product_by_product": {
+                "operationId": "get_product",
+                "parameters": {
+                  "id": "$response.body#/product_id"
+                }
+              },
+              "get_coupon_by_coupon": {
+                "operationId": "get_coupon",
+                "parameters": {
+                  "id": "$response.body#/coupon_id"
+                }
+              },
+              "get_order": {
+                "operationId": "get_order",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "apply_coupon": {
+                "operationId": "apply_coupon",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "pay": {
+                "operationId": "pay",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "ship": {
+                "operationId": "ship",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "cancel": {
+                "operationId": "cancel",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "refund": {
+                "operationId": "refund",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "restock_by_product": {
+                "operationId": "restock",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              },
+              "set_active_by_product": {
+                "operationId": "set_active",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "o",
+            "in": "path",
+            "required": true,
+            "description": "id of the order",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/orders/{o}/cancel": {
+      "post": {
+        "operationId": "cancel",
+        "summary": "Cancel an order before it is paid.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_customer": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/customer_id"
+                }
+              },
+              "get_product_by_product": {
+                "operationId": "get_product",
+                "parameters": {
+                  "id": "$response.body#/product_id"
+                }
+              },
+              "get_coupon_by_coupon": {
+                "operationId": "get_coupon",
+                "parameters": {
+                  "id": "$response.body#/coupon_id"
+                }
+              },
+              "get_order": {
+                "operationId": "get_order",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "apply_coupon": {
+                "operationId": "apply_coupon",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "pay": {
+                "operationId": "pay",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "ship": {
+                "operationId": "ship",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "cancel": {
+                "operationId": "cancel",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "refund": {
+                "operationId": "refund",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "restock_by_product": {
+                "operationId": "restock",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              },
+              "set_active_by_product": {
+                "operationId": "set_active",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "o",
+            "in": "path",
+            "required": true,
+            "description": "id of the order",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/orders/{o}/refund": {
+      "post": {
+        "operationId": "refund",
+        "summary": "Refund a paid order.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            },
+            "links": {
+              "get_user_by_customer": {
+                "operationId": "get_user",
+                "parameters": {
+                  "id": "$response.body#/customer_id"
+                }
+              },
+              "get_product_by_product": {
+                "operationId": "get_product",
+                "parameters": {
+                  "id": "$response.body#/product_id"
+                }
+              },
+              "get_coupon_by_coupon": {
+                "operationId": "get_coupon",
+                "parameters": {
+                  "id": "$response.body#/coupon_id"
+                }
+              },
+              "get_order": {
+                "operationId": "get_order",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "apply_coupon": {
+                "operationId": "apply_coupon",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "pay": {
+                "operationId": "pay",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "ship": {
+                "operationId": "ship",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "cancel": {
+                "operationId": "cancel",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "refund": {
+                "operationId": "refund",
+                "parameters": {
+                  "o": "$response.body#/id"
+                }
+              },
+              "restock_by_product": {
+                "operationId": "restock",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              },
+              "set_active_by_product": {
+                "operationId": "set_active",
+                "parameters": {
+                  "p": "$response.body#/product_id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "o",
+            "in": "path",
+            "required": true,
+            "description": "id of the order",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/products/{p}/restock": {
+      "post": {
+        "operationId": "restock",
+        "summary": "Add stock to a product.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            },
+            "links": {
+              "get_product": {
+                "operationId": "get_product",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "restock": {
+                "operationId": "restock",
+                "parameters": {
+                  "p": "$response.body#/id"
+                }
+              },
+              "set_active": {
+                "operationId": "set_active",
+                "parameters": {
+                  "p": "$response.body#/id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "p",
+            "in": "path",
+            "required": true,
+            "description": "id of the product",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "n"
+                ],
+                "properties": {
+                  "n": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/{p}/active": {
+      "post": {
+        "operationId": "set_active",
+        "summary": "Put a product on sale or take it off sale.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            },
+            "links": {
+              "get_product": {
+                "operationId": "get_product",
+                "parameters": {
+                  "id": "$response.body#/id"
+                }
+              },
+              "restock": {
+                "operationId": "restock",
+                "parameters": {
+                  "p": "$response.body#/id"
+                }
+              },
+              "set_active": {
+                "operationId": "set_active",
+                "parameters": {
+                  "p": "$response.body#/id"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown or missing user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "p",
+            "in": "path",
+            "required": true,
+            "description": "id of the product",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "active"
+                ],
+                "properties": {
+                  "active": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "user": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-User",
+        "description": "id of the calling user"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "User": {
+        "type": "object",
+        "required": [
+          "id",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "staff"
+            ]
+          }
+        }
+      },
+      "Product": {
+        "type": "object",
+        "required": [
+          "id",
+          "stock",
+          "active"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "stock": {
+            "type": "integer"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Coupon": {
+        "type": "object",
+        "required": [
+          "id",
+          "uses_left"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "uses_left": {
+            "type": "integer"
+          }
+        }
+      },
+      "Order": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "items",
+          "product_id",
+          "customer_id",
+          "coupon_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "unpaid",
+              "paid",
+              "shipped",
+              "cancelled",
+              "refunded"
+            ]
+          },
+          "items": {
+            "type": "integer"
+          },
+          "product_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the product, or null"
+          },
+          "customer_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the user, or null"
+          },
+          "coupon_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "id of the coupon, or null"
+          }
+        }
+      }
+    }
+  }
+}

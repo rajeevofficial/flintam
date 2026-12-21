@@ -1,0 +1,2 @@
+# The blind-test games are fingerprinted byte for byte; keep LF endings on every checkout.
+src/flint/games/code/*.py text eol=lf

@@ -1,0 +1,67 @@
+-- workspace: projects with a seat limit, invitations and memberships.
+-- A pending invitation holds a seat; declining or revoking it gives the seat back.
+-- These are the intended rules of the service.
+world workspace
+
+record user
+  role       {member, admin}
+record project
+  status     {active, archived}
+  limit      int
+  seats      int
+  owner      -> user
+record invitation
+  status     {pending, accepted, declined, revoked}
+  role       {viewer, editor}
+  project    -> project
+  user       -> user
+record membership
+  status     {active, removed}
+  role       {viewer, editor}
+  project    -> project
+  user       -> user
+
+call create_project(int limit) as user u
+  case limit < 1             -> 400
+  else                       -> 201, new project(status=active, limit=limit, seats=limit, owner=u)
+
+call invite(project p, user v, {viewer, editor} role) as user u
+  case p.owner != u and u.role != admin  -> 403
+  case p.status = archived               -> 409
+  case v = p.owner                       -> 409
+  case p.seats < 1                       -> 409
+  else                                   -> 201, new invitation(status=pending, role=role, project=p, user=v), p.seats -= 1
+
+call accept(invitation i) as user u
+  case i.user != u                   -> 403
+  case i.status != pending           -> 409
+  case i.project.status = archived   -> 409
+  else                               -> 201, new membership(status=active, role=i.role, project=i.project, user=u), i.status = accepted
+
+call decline(invitation i) as user u
+  case i.user != u           -> 403
+  case i.status != pending   -> 409
+  else                       -> 200, i.status = declined, i.project.seats += 1
+
+call revoke(invitation i) as user u
+  case i.project.owner != u and u.role != admin  -> 403
+  case i.status != pending                       -> 409
+  else                                           -> 200, i.status = revoked, i.project.seats += 1
+
+call change_role(membership m, {viewer, editor} role) as user u
+  case m.project.owner != u and u.role != admin  -> 403
+  case m.status != active                        -> 409
+  else                                           -> 200, m.role = role
+
+call remove_member(membership m) as user u
+  case m.user != u and m.project.owner != u and u.role != admin  -> 403
+  case m.status != active                                        -> 409
+  else                                                           -> 200, m.status = removed, m.project.seats += 1
+
+call archive(project p) as user u
+  case p.owner != u and u.role != admin  -> 403
+  case p.status = archived               -> 409
+  else                                   -> 200, p.status = archived
+
+expect project.seats >= 0
+expect project.seats <= project.limit

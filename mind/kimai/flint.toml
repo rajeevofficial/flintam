@@ -1,0 +1,73 @@
+[service]
+name = "kimai"
+base = "http://localhost:8001/api"
+reset = "cmd: sh reset.sh"
+allow = ["GET /*", "POST /*", "PATCH /*"]
+
+[identity]
+scheme = "Bearer"
+tokens = { 1 = "KIMAI_BOSS", 2 = "KIMAI_WORKER" }
+roles = { 1 = "admin", 2 = "worker" }
+
+[records.project]
+read = "GET /projects/{id}"
+list = "GET /projects?visible=3"
+
+[records.activity]
+read = "GET /activities/{id}"
+list = "GET /activities?visible=3"
+
+[records.timesheet]
+read = "GET /timesheets/{id}"
+list = "GET /timesheets?user=all&size=500"
+
+[calls.start]
+request = "POST /timesheets"
+body = { project = "p", activity = "a" }
+creates = "timesheet"
+
+[calls.stop]
+request = "PATCH /timesheets/{t}/stop"
+
+[calls.restart]
+request = "PATCH /timesheets/{t}/restart"
+creates = "timesheet"
+
+[calls.duplicate]
+request = "PATCH /timesheets/{t}/duplicate"
+creates = "timesheet"
+
+[calls.toggle_export]
+request = "PATCH /timesheets/{t}/export"
+
+[calls.set_billable]
+request = "PATCH /timesheets/{t}"
+body = { billable = "billable" }
+
+[calls.move]
+request = "PATCH /timesheets/{t}"
+body = { project = "p", activity = "a" }
+
+[calls.create_project]
+request = "POST /projects"
+fixed = { name = "flint{n}", customer = 1 }
+creates = "project"
+
+[calls.create_activity]
+request = "POST /activities"
+fixed = { name = "flint{n}" }
+creates = "activity"
+
+[calls.create_project_activity]
+request = "POST /activities"
+body = { project = "p" }
+fixed = { name = "flint{n}" }
+creates = "activity"
+
+[calls.show_project]
+request = "PATCH /projects/{p}"
+body = { visible = "visible" }
+
+[calls.show_activity]
+request = "PATCH /activities/{a}"
+body = { visible = "visible" }

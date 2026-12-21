@@ -1,0 +1,12 @@
+name: An improvement
+description: A change to how Flint learns, invents, or how the tool works.
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: What you'd change, and why
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: How we'd know it helped
+      description: For changes to what Flint learns, which games or services and which numbers.

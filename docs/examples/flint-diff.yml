@@ -1,0 +1,30 @@
+# An example GitHub Actions workflow: `flint diff` on every pull request.
+#
+# The FlintAM diff action starts the service built from the pull request,
+# replays the tries recorded in behaviour.evidence.jsonl against it, and fails
+# when a rule in behaviour.flint no longer describes what the service does.
+# The job's summary page shows each changed rule, before and after, with the
+# try that shows it. To take the new rules, run `flint diff --accept` on your
+# machine and commit the rewritten behaviour.flint and behaviour.evidence.jsonl
+# with the change.
+#
+# Copy it to .github/workflows/flint-diff.yml and change the two marked lines;
+# the base in flint.toml must be http://127.0.0.1:8000.
+# It needs no secrets: the service runs inside the job, on localhost.
+
+name: flint diff
+
+on:
+  pull_request:
+
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Start the service and compare the rules
+        uses: spanflux/flintam@v0.1.0
+        with:
+          start: python app.py --port 8000           # change: however your service starts
+          ready-url: http://127.0.0.1:8000/users     # change: any path on it; any answer counts

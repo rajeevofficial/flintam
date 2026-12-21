@@ -1,0 +1,18 @@
+name: A game for Flint
+description: Share a game you wrote, especially one Flint can't learn yet.
+labels: [game]
+body:
+  - type: input
+    attributes:
+      label: Where the game is
+      description: A link to the game in your own repository.
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: What Flint did
+      description: Paste the output of `uv run flint learn <game>`. Say whether every level can be won.
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: What Flint would need
+      description: If it can't learn the game, what do you think it is missing?

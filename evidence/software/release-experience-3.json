@@ -1,0 +1,85 @@
+{
+ "rotations": [
+  {
+   "left_out": "shop",
+   "seed": 0,
+   "shapes": 34,
+   "best_blank": 26,
+   "best_with_library": 28,
+   "calls_blank": 274,
+   "calls_with_library": 477
+  },
+  {
+   "left_out": "shop",
+   "seed": 1,
+   "shapes": 34,
+   "best_blank": 29,
+   "best_with_library": 28,
+   "calls_blank": 316,
+   "calls_with_library": 543
+  },
+  {
+   "left_out": "shop",
+   "seed": 2,
+   "shapes": 34,
+   "best_blank": 26,
+   "best_with_library": 30,
+   "calls_blank": 207,
+   "calls_with_library": 334
+  },
+  {
+   "left_out": "booking",
+   "seed": 0,
+   "shapes": 35,
+   "best_blank": 25,
+   "best_with_library": 27,
+   "calls_blank": 216,
+   "calls_with_library": 246
+  },
+  {
+   "left_out": "booking",
+   "seed": 1,
+   "shapes": 35,
+   "best_blank": 24,
+   "best_with_library": 26,
+   "calls_blank": 295,
+   "calls_with_library": 205
+  },
+  {
+   "left_out": "booking",
+   "seed": 2,
+   "shapes": 35,
+   "best_blank": 26,
+   "best_with_library": 27,
+   "calls_blank": 544,
+   "calls_with_library": 291
+  },
+  {
+   "left_out": "workspace",
+   "seed": 0,
+   "shapes": 25,
+   "best_blank": 20,
+   "best_with_library": 27,
+   "calls_blank": 335,
+   "calls_with_library": 151
+  },
+  {
+   "left_out": "workspace",
+   "seed": 1,
+   "shapes": 25,
+   "best_blank": 17,
+   "best_with_library": 28,
+   "calls_blank": 404,
+   "calls_with_library": 122
+  },
+  {
+   "left_out": "workspace",
+   "seed": 2,
+   "shapes": 25,
+   "best_blank": 23,
+   "best_with_library": 27,
+   "calls_blank": 192,
+   "calls_with_library": 341
+  }
+ ]
+}

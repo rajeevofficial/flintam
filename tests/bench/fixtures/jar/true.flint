@@ -1,0 +1,25 @@
+-- jar: items with stock that can be taken, refilled and closed.
+world jar
+
+record user
+  role   {customer, staff}
+record item
+  stock  int
+  open   bool
+
+call take(item i, int n) as user u
+  case n < 1            -> 400
+  case i.open = false   -> 409
+  case i.stock >= n     -> 200, i.stock -= n
+  else                  -> 409
+
+call refill(item i, int n) as user u
+  case u.role != staff  -> 403
+  case n < 1            -> 400
+  else                  -> 200, i.stock += n
+
+call close(item i) as user u
+  case u.role != staff  -> 403
+  else                  -> 200, i.open = false
+
+expect item.stock >= 0

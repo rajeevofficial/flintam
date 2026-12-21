@@ -1,0 +1,47 @@
+-- Balloons: catch every balloon. Balloons float up until something stops them.
+game Balloons
+layers background solid
+objects
+  floor   background 0
+  wall    solid 5
+  player  solid 2
+  balloon solid 13
+legend
+  . = floor
+  # = floor wall
+  P = floor player
+  B = floor balloon
+rules
+  on move >: [ player | balloon ] -> [ | player ]
+  on move >: [ player | no solid ] -> [ | player ]
+  every up: [ balloon | no solid ] -> [ | balloon ]
+win
+  no balloon
+levels
+#######
+#.....#
+#.....#
+#.....#
+#.B...#
+#....P#
+#######
+
+#########
+#...#...#
+#...#...#
+#...#...#
+#.B.#.B.#
+#.......#
+#P......#
+#########
+
+###########
+#...#.#...#
+#.B.#.#...#
+#...#.#.B.#
+#...#.....#
+#.#####.#.#
+#....B..#.#
+#.#######.#
+#P........#
+###########

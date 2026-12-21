@@ -1,0 +1,30 @@
+-- comment lines start with two dashes; blank lines are ignored outside levels
+game Push
+layers background solid                 -- bottom to top
+objects
+  floor   background 0                  -- name layer color(0-15)
+  target  background 3
+  wall    solid 5
+  player  solid 2
+  crate   solid 9
+legend
+  . = floor
+  # = floor wall
+  P = floor player
+  C = floor crate
+  T = target
+rules
+  on move >: [ player | crate | no solid ] -> [ | player | crate ]
+  on move >: [ player | no solid ] -> [ | player ]
+win
+  all target on crate
+lose
+levels
+#######
+#P.C.T#
+#######
+
+#######
+#..C.T#
+#P.C.T#
+#######

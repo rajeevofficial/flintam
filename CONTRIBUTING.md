@@ -1,0 +1,61 @@
+# Contributing to Flint
+
+FlintAM is young, and the easiest way in is to give it something new to learn: a game. If you'd rather not write code, [Ways to help](docs/ways-to-help.md) has other paths. This page covers setting up, the few rules every change must follow, and how changes arrive.
+
+## Setting up
+
+Flint needs Python 3.11 or newer and [uv](https://docs.astral.sh/uv/).
+
+```bash
+git clone https://github.com/spanflux/flintam.git
+cd flintam
+uv sync --extra dev
+uv run pytest
+```
+
+The tests take about 15 minutes. If they all pass, you're ready. `uv run flint --help` lists the commands.
+
+## Where things are
+
+[How Flint works](docs/how-flint-works.md) explains the ideas; this is where they live in `src/flint/`.
+
+- `mind/`: Flint's mind for games. It perceives a grid, proposes rules, keeps the ones that explain what it saw, plans and explores. It must stay game-blind.
+- `rules/`, `model.py`, `engine.py`, `solver.py`: the game rule language, how games run, and the solver that proves a level can be won.
+- `games/`: the games, one `.flint` file each. `codegame.py` holds games written in Python.
+- `records/`: worlds made of records, the language of `behaviour.flint`, and the learner Flint uses on services.
+- `tool/`: the `flint learn`, `why`, `what-if`, `diff`, `replay`, `init`, `demo` and `mcp` commands, and the rules and evidence files they write.
+- `adapters/`: how Flint tries a system; today, services over HTTP. [Adding an adapter](docs/add-an-adapter.md) says how to add one.
+- `hosted/`: memory on the FlintAM mind and the shared library (`flint login`, `share`, `forget`). Not needed for local work.
+- `bench/`: the benchmark and the sample services with planted bugs.
+- `agents/`: the players Flint is compared with: the explorer, a random player and language models.
+- `web/`: what the FlintAM web app runs in the browser.
+- `cli.py`: the `flint` command.
+
+The `supabase/` folder is the hosted mind's database; you don't need it to work on Flint. The `llm`, `gemini` and `fuzz` extras are only for the benchmark's other players. Where Flint is headed, and where help is most useful, is in the [roadmap](docs/roadmap.md).
+
+## The rules
+
+A few rules keep Flint's results honest. Tests enforce the first and the third, so a change that breaks them fails. The second relies on review.
+
+- The mind stays game-blind. Nothing under `src/flint/mind/` may name a game, a colour, or anything else specific to one game. Flint has to work out every game from what it sees (`tests/test_mind_is_game_blind.py`).
+- No per-game tricks anywhere else either: no setting tuned for one game, no special case that only helps one benchmark set.
+- The blind-test games are never edited. They were frozen before Flint played them, and their fingerprints are published in [evidence/blind2/fingerprints.txt](evidence/blind2/fingerprints.txt) (`tests/test_evidence.py`).
+- Results are reported as measured, failures included. If a change makes some games better and others worse, say both.
+
+## Adding a game
+
+See [docs/add-a-game.md](docs/add-a-game.md). New games are always welcome, especially ones Flint can't learn yet: they show where it needs to grow. Keep yours in your own repository and list it on [Built by others](docs/community.md); agents that play the benchmark go on the [scoreboard](docs/scoreboard.md).
+
+## How changes arrive
+
+Every change comes in as a pull request, and is squashed into one commit when it is merged. Keep a pull request to one idea, include tests for new behaviour, and run `uv run pytest` before you open it. If a change affects what Flint learns, include the benchmark numbers before and after (`uv run flint bench --games <set>`).
+
+Before your first pull request is merged, you sign a short contributor agreement. It gives Spanflux the rights it needs to keep Flint's options open, while the engine stays open source under Apache 2.0. When you open your first pull request, a bot asks you to sign the [Flint Contributor License Agreement](https://cla-assistant.io/spanflux/flintam) with one click.
+
+## Good first issues
+
+- Write a new game in the [rule language](docs/rule-language.md), check that every level can be won, and report whether Flint learns it.
+- Write a game Flint can't learn yet, in Python if the rule language can't say it, and describe what it would need.
+- In `flint bench`, the `--thinking` choices repeat the list kept in `flint.agents.connections`; use that list instead.
+- In the language-model player, the prompt says "a new try has just started" at the start of a new level too; make it say which.
+- Add a command that prints one level of a game as text, without playing it, for docs and bug reports.

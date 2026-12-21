@@ -1,0 +1,41 @@
+[service]
+name = "tinyshop"
+base = "http://127.0.0.1:0"
+reset = "POST /__reset"
+allow = ["GET /*", "POST /*"]
+
+[identity]
+header = "X-User"
+
+[records.user]
+read = "GET /users/{id}"
+list = "GET /users"
+
+[records.product]
+read = "GET /products/{id}"
+list = "GET /products"
+
+[records.order]
+read = "GET /orders/{id}"
+list = "GET /orders"
+
+[calls.create_order]
+request = "POST /orders"
+body = { product_id = "p", qty = "qty", coupon = "coupon" }
+creates = "order"
+
+[calls.cancel]
+request = "POST /orders/{o}/cancel"
+
+[calls.pay]
+request = "POST /orders/{o}/pay"
+
+[calls.ship]
+request = "POST /orders/{o}/ship"
+
+[calls.refund]
+request = "POST /orders/{o}/refund"
+
+[calls.restock]
+request = "POST /products/{p}/restock"
+body = { n = "n" }

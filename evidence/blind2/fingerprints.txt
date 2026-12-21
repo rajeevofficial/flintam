@@ -1,0 +1,12 @@
+# SHA-256 of each game in the second blind test, as frozen on 2026-12-09, before Flint played them.
+# Check: shasum -a 256 <file>
+f9f97fc27cbaa127bdc256c8c51479896e25fdf96a0fe35e9aefb871a2ad165b  src/flint/games/code/skate.py
+309ccdfcc50512972a3bc2dcc1f1f30a9b0d54c9211aad8c8381fd8197ed4e85  src/flint/games/code/ladder.py
+58a0ef924ca105bb59c6ddf29e98fe970c9f53eb7bd110fece768a16db2235f6  src/flint/games/code/sentry.py
+a322ce58a1286c95a95b862df5a3cf3951d6c4481513db0b662291a12859e8ec  src/flint/games/code/mirror.py
+f210c226a97791a3b6d845450e2c16049315e5595d3e2452369e9552e19053c6  src/flint/games/code/phase.py
+b7b1ec5f2b308913d0521bd5f7c57bd14bf429964fef06711342a17a1c1c71eb  src/flint/games/code/tow.py
+da96ab396a6e41e61d48c8a5eb30aacb381e0a076821d2e49a9810456ae794ae  src/flint/games/code/storeroom.py
+6104c4814f1b1227cb0c0cd08063a75e683bf53ccaf097cdb685d4db26e660d9  src/flint/games/code/dustfall.py
+73c862c8c27b69aa7ad0762357e90083b7d555e0cc7af3e47c3f7a698611ce04  src/flint/games/code/cavern.py
+2a824cdf196ce332584e0a1ca9d4acc3300ec4f5f9c049fbd51013356134f8b2  src/flint/games/code/tiler.py

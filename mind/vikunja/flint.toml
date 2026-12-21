@@ -1,0 +1,110 @@
+[service]
+name = "vikunja"
+base = "http://localhost:3456/api/v1"
+reset = "cmd: sh reset.sh"
+allow = ["GET /*", "POST /*", "PUT /*"]
+
+[identity]
+scheme = "Bearer"
+tokens = { 1 = "VIK_ALICE", 2 = "VIK_BOB" }
+
+[records.project]
+read = "GET /projects/{id}"
+list = "GET /projects"
+
+[records.task]
+read = "GET /tasks/{id}"
+list = "GET /tasks"
+
+[records.label]
+read = "GET /labels/{id}"
+list = "GET /labels"
+
+[records.team]
+read = "GET /teams/{id}"
+list = "GET /teams"
+
+[calls.create_project]
+request = "PUT /projects"
+fixed = { title = "flint" }
+creates = "project"
+
+[calls.archive_project]
+request = "POST /projects/{p}"
+body = { is_archived = "is_archived" }
+fixed = { title = "flint" }
+
+[calls.create_task]
+request = "PUT /projects/{p}/tasks"
+fixed = { title = "flint" }
+creates = "task"
+
+[calls.update_task]
+request = "POST /tasks/{t}"
+body = { done = "done", priority = "priority" }
+fixed = { title = "flint" }
+
+[calls.move_task]
+request = "POST /tasks/{t}"
+body = { project_id = "p" }
+fixed = { title = "flint" }
+
+[calls.create_label]
+request = "PUT /labels"
+fixed = { title = "flint" }
+creates = "label"
+
+[calls.add_label]
+request = "PUT /tasks/{t}/labels"
+body = { label_id = "l" }
+
+[calls.create_team]
+request = "PUT /teams"
+fixed = { name = "flint" }
+creates = "team"
+
+[calls.share_with_team]
+request = "PUT /projects/{p}/teams"
+body = { team_id = "m", permission = "permission" }
+
+[calls.share_with_bob]
+request = "PUT /projects/{p}/users"
+body = { permission = "permission" }
+fixed = { username = "bob" }
+
+[calls.comment]
+request = "PUT /tasks/{t}/comments"
+fixed = { comment = "flint" }
+
+[calls.assign]
+request = "PUT /tasks/{t}/assignees"
+body = { user_id = "a" }
+
+[calls.duplicate_project]
+request = "PUT /projects/{p}/duplicate"
+
+[calls.reparent]
+request = "POST /projects/{p}"
+body = { parent_project_id = "q" }
+fixed = { title = "flint" }
+
+[calls.relate]
+request = "PUT /tasks/{t}/relations"
+body = { other_task_id = "o", relation_kind = "kind" }
+
+[calls.duplicate_task]
+request = "PUT /tasks/{t}/duplicate"
+
+[calls.subscribe_task]
+request = "PUT /subscriptions/task/{t}"
+
+[calls.subscribe_project]
+request = "PUT /subscriptions/project/{p}"
+
+[calls.link_share]
+request = "PUT /projects/{p}/shares"
+body = { permission = "permission", sharing_type = "sharing_type" }
+
+[calls.set_position]
+request = "POST /tasks/{t}/position"
+body = { project_view_id = "view", position = "position" }

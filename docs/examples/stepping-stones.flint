@@ -1,0 +1,42 @@
+-- Stepping stones: water blocks the way. Push a stone into the water to fill it, then cross to the goal.
+game Stones
+layers background solid
+objects
+  floor  background 0
+  goal   background 3
+  wall   solid 5
+  water  solid 12
+  stone  solid 8
+  player solid 2
+legend
+  . = floor
+  # = floor wall
+  ~ = floor water
+  o = floor stone
+  P = floor player
+  G = goal
+rules
+  on move >: [ player | stone | water ] -> [ | player | ]
+  on move >: [ player | stone | no solid ] -> [ | player | stone ]
+  on move >: [ player | no solid ] -> [ | player ]
+win
+  some player on goal
+levels
+#######
+#P.o~G#
+#######
+
+#######
+#P....#
+#.o.~~#
+#...~G#
+#######
+
+########
+#P.#...#
+#.o#.o.#
+#..~~~.#
+#.....~#
+#~~o..~#
+#G~....#
+########

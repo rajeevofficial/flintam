@@ -1,0 +1,56 @@
+[service]
+name = "shop"
+base = "http://127.0.0.1:8000"
+reset = "POST /__reset"
+allow = ["GET /*", "POST /*"]
+
+[identity]
+header = "X-User"
+
+[records.user]
+read = "GET /users/{id}"
+list = "GET /users"
+
+[records.product]
+read = "GET /products/{id}"
+list = "GET /products"
+
+[records.coupon]
+read = "GET /coupons/{id}"
+list = "GET /coupons"
+
+[records.order]
+read = "GET /orders/{id}"
+list = "GET /orders"
+
+[calls.create_order]
+request = "POST /orders"
+body = { product_id = "p", qty = "qty" }
+creates = "order"
+
+[calls.apply_coupon]
+request = "POST /orders/{o}/coupon"
+body = { coupon_id = "c" }
+
+[calls.pay]
+request = "POST /orders/{o}/pay"
+
+[calls.ship]
+request = "POST /orders/{o}/ship"
+
+[calls.cancel]
+request = "POST /orders/{o}/cancel"
+
+[calls.refund]
+request = "POST /orders/{o}/refund"
+
+[calls.restock]
+request = "POST /products/{p}/restock"
+body = { n = "n" }
+
+[calls.set_active]
+request = "POST /products/{p}/active"
+body = { active = "active" }
+
+[mind]
+version = "m20261219-204204"

@@ -1,0 +1,49 @@
+game InventedBalloons
+layers background solid
+objects
+  c0 background 0
+  c3 solid 3
+  c5 solid 5
+  c11 solid 11
+legend
+  # = c11
+  . = c0
+  @ = c0 c5
+  * = c0 c11
+rules
+  on move >: [ c3 c0 | c5 c0 | no solid c0 ] -> [ c0 c3 | c0 | c0 ]
+  on down >: [ no solid | c5 | no solid ] -> [ c5 |  |  ]
+  on up >: [ c5 | no solid | c11 ] -> [  | c3 | c11 ]
+  on move > also: [ c3 | no solid ] -> [  | c3 ]
+  every up: [ c5 | no solid | no solid ] -> [  | c5 |  ]
+win
+  no c5
+lose
+levels
+#########
+#.#.#...#
+#...#.@.#
+#*#.....#
+#####.#.#
+#..@...*#
+#########
+
+########
+#...#.##
+#..*#.##
+#.@.#.##
+#.....##
+#.#.####
+#.#..@.#
+#.####.#
+#......#
+########
+
+###########
+#.@.#.#...#
+#...#.#.@.#
+#.@.#.....#
+#.#####.#.#
+#.......#.#
+#.#######.#
+###########

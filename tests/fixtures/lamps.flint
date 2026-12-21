@@ -1,0 +1,20 @@
+game Lamps
+layers background solid
+objects
+  floor   background 0
+  player  solid 2
+  lampoff solid 1
+  lampon  solid 4
+legend
+  . = floor
+  P = floor player
+  o = floor lampoff
+rules
+  on act any: [ player | lampoff ] -> [ player | lampon ]
+win
+  no lampoff
+levels
+o....
+.oPo.
+..o..
+o....

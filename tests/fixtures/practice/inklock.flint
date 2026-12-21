@@ -1,0 +1,63 @@
+game Inklock
+layers background solid
+objects
+  c0 background 0
+  c7 background 7
+  c5 solid 5
+  c2 solid 2
+  c4 solid 4
+  c9 solid 9
+legend
+  . = c0
+  # = c5
+  _ = c7 c5
+  P = c7 c2
+  k = c0 c4
+  D = c0 c9
+rules
+  on move >: [ c2 | c9 ] -> [ c2 | c9 ] when all c4 on c0
+  on move >: [ c2 | c0 c9 ] -> [ | c2 c7 ] then one c4 -> c9
+  on move >: [ c2 | c0 c4 ] -> [ | c2 c7 ] then one c7 -> c4
+  on move >: [ c2 | c0 no solid ] -> [ | c2 c7 ]
+  every right repeat: [ c9 no background | c4 no background ] -> [ c4 | c9 ]
+  every up: [ c9 no background ] -> [ c5 c7 ]
+win
+  no c0
+levels
+#______#
+#P...k.#
+#.####.#
+#...D..#
+########
+
+#______#
+#.##...#
+#.D#.P.#
+#..#.###
+#.k..###
+########
+
+#______#
+#P.....#
+##...k.#
+##.###.#
+##...D.#
+##Dk#..#
+########
+
+#_______#
+#...###.#
+#....P#.#
+#....#DD#
+#k#..#..#
+#......k#
+#########
+
+#________#
+##.....###
+#D.#...###
+#.##.P.###
+#.D....k##
+#.....#k.#
+#...Dk...#
+##########

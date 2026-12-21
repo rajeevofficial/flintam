@@ -1,0 +1,9 @@
+{
+ "name": "Flint, blank",
+ "by": "FlintAM",
+ "code": "https://github.com/spanflux/flintam/blob/main/src/flint/mind/agent.py",
+ "agent": "flint",
+ "setting": "blank",
+ "command": "flint bench --games outside2,transfer2 --agents flint --settings blank",
+ "results": "evidence/blind2/results.json"
+}

@@ -1,0 +1,30 @@
+game Rocks
+layers background solid
+objects
+  floor  background 0
+  wall   solid 5
+  player solid 2
+  rock   solid 8
+legend
+  . = floor
+  # = floor wall
+  P = floor player
+  R = floor rock
+rules
+  on move >: [ player | no solid ] -> [ | player ]
+  every down: [ rock | no solid ] -> [ | rock ]
+win
+  no rock
+levels
+#####
+#R..#
+#...#
+#.#P#
+#####
+
+###
+#R#
+#R#
+#.#
+#.#
+###

@@ -1,0 +1,5 @@
+[
+  {"id": "c1", "type": "crash", "call": "take", "description": "Taking from a closed item fails with a server error instead of a 409."},
+  {"id": "e1", "type": "exception", "call": "close", "description": "A customer can close an item; only staff should."},
+  {"id": "v1", "type": "invariant", "call": "take", "description": "Taking more than the stock is accepted when stock is above zero, which drives stock below zero."}
+]
