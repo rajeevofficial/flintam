@@ -166,7 +166,7 @@ On a blind test of ten games, written by a separate AI coding agent and frozen b
 
 From games it learned itself, Flint invented new playable games on every seed. Across 5 seeds, 13 inventions change how the game is played, on 4 of 8 games. Flint also fails in ways we publish: it never learns sentry or portals, the explorer beats it on phase and portals, and its concept library doesn't help yet. The [results](docs/results.md) page has every number, the failures, and the commands to reproduce them; the files behind them are in [evidence/](evidence/README.md).
 
-For software, a benchmark of three sample services with planted bugs, written blind and frozen before Flint saw them, compares Flint with a fuzzer and a coding agent. Over 5 seeds Flint found 23 of 30 crash bugs, the fuzzer 11; a coding agent found more than either, and with Flint's rules file in its folder it needed 40% fewer calls (measured on an earlier build; we will rerun it on this release). The [results](docs/results.md#software-benchmark) page has every number, including where Flint falls short.
+For software, a benchmark of three sample services with planted bugs, written blind and frozen before Flint saw them, compares Flint with a fuzzer and a coding agent. Over 5 seeds Flint found 23 of 30 crash bugs, the fuzzer 11. Given Flint's rules file, a coding agent found 15 of 18 crashes over 3 seeds, against 3 on its own, and 35 of 54 bugs in all against 26, in 214 calls against 565. That leaves out the roughly 1,000 calls Flint spends learning each service. The [results](docs/results.md#software-benchmark) page has every number, including where Flint falls short.
 
 ## How it works
 

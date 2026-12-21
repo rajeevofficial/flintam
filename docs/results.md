@@ -156,9 +156,19 @@ Where Flint falls short:
 
 Each seed gives the same rules file when rerun.
 
-A coding agent does better. Claude Code (Sonnet 5.5), exploring each service with only HTTP calls, found 42 of 54 bugs over 3 seeds, crashes in a median of 40 to 86 calls. It costs money (about $3 for 9 runs) where Flint is free, but on finding bugs alone it beats Flint clearly.
+We also ran a coding agent, Claude Code with Sonnet 5.5, exploring each service with only HTTP calls, over 3 seeds. On Dec 21, 2026, with flint-am 0.1.2, it found 26 of 54 bugs on its own and 35 with Flint's rules file in its folder.
 
-The two work well together. Given Flint's rules file in its folder, the same agent found the same 42 of 54 bugs with 40% fewer calls (779 against 1,305) and 30% lower cost. On the shop and the workspace it reached the crashes in about half the calls (median 35 against 82, and 46 against 86). On booking it did no better. These figures leave out the calls Flint spent making the file: about 1,000 per service, with no model cost. The agent runs used the Flint of Dec 10, 2026; we will rerun them on the release code.
+| | Agent alone | Agent with Flint's rules file |
+|---|---|---|
+| Crashes | 3 of 18 | 15 of 18 |
+| Wrong exceptions | 9 of 18 | 8 of 18 |
+| Broken `expect` lines | 14 of 18 | 12 of 18 |
+| Calls, 9 runs | 565 | 214 |
+| Model cost, 9 runs | $2.21 | $1.68 |
+
+The gain is all in crashes, which the rules file lists. On the other two types the agent did slightly better alone. The calls leave out the ones Flint spent making the file: about 1,000 per service, with no model cost.
+
+An earlier run, on Dec 10, 2026, came out differently: the agent found 42 of 54 bugs both ways, with 40% fewer calls when it had the file (779 against 1,305). Claude Code and our prompt have both changed since, so the two runs can't be compared directly.
 
 ### The question test
 
@@ -176,7 +186,7 @@ Memory: a second run on the unchanged service rechecks what Flint remembered in 
 
 Library of rule shapes (`flint bench --experience`): Flint learns two services, then a third with their name-free shapes. Over 3 rotations and 3 seeds, the best score with the library was higher in 8 of 9 runs (workspace 17 to 23 of 30 became 27 to 28; shop seed 1 was 1 lower). Calls to 95% of the score without the library were fewer in 4 of 9 runs and halved in 2, both on the workspace; on the shop they were higher every time. So the library makes Flint learn a new system more completely. It does not yet make it learn faster.
 
-The result files are in [evidence/software](../evidence/software/): `release-software.json`, `release-questions.json`, `release-experience-3.json`, and the coding agent's `agent-3-alone.json` and `agent-3-flint.json`.
+The result files are in [evidence/software](../evidence/software/): `release-software.json`, `release-questions.json`, `release-experience-3.json`, and the coding agent's `agent-release.json` (Dec 21), `agent-3-alone.json` and `agent-3-flint.json` (Dec 10).
 
 To run it yourself (Flint and Schemathesis only; the coding agent costs money and runs only when named):
 

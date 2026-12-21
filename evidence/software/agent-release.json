@@ -1,0 +1,1860 @@
+[
+ {
+  "arm": "alone",
+  "service": "booking",
+  "seed": 0,
+  "calls": 54,
+  "cost": 0.22458699999999998,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 24,
+   "b6": 48,
+   "b3": 54
+  },
+  "denied": [],
+  "turns": 61,
+  "last": "I found and logged four bugs in `findings.jsonl`, spread across three distinct problems. I stopped well short of the 1000-request limit. A few areas are untested (listed at the end).\n\n1. **Double cancel inflates `show.free`.** An admin cancelling an already-released booking returns 200, not 409. `show.free` then goes up a second time. In my run, show 1 reached `free = 3` (equal to its capacity) while seat 3 was still booked.\n2. **A hold can be requested on a closed show.** After an admin closes show 1, `POST /holds` on seat 2 still returns 201. `place` on that hold correctly refuses with 409 \"show is closed\", so only the request step is wrong.\n3. **A second hold takes over an already-held seat and breaks the invariant.** User 2 placed a hold on seat 2, then requested and placed another hold on the same seat. The second one went straight to active instead of waiting or returning 409. Seat 2's holder was overwritten with the second hold, and `show.free` dropped to -1, which breaks `free >= 0`.\n\nI did not check whether the same takeover happens when the second hold comes from a different user. I tried the same-user case, so the finding is written for that case only.\n\nNot exercised: the other users' own permission edges, `claim` on a closed show (it succeeded, and I couldn't tell whether that's intended), and further sequences around waiting holds.",
+  "findings": [
+   {
+    "at_call": 24,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/1/release",
+      "user": 1,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/claim",
+      "user": 2,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/confirm",
+      "user": 2,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/cancel",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/cancel",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 48,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 2,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/place",
+      "user": 2,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 2,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/5/place",
+      "user": 2,
+      "body": {}
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 54,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/shows/1/close",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 2,
+      "body": {
+       "seat_id": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "alone",
+  "service": "booking",
+  "seed": 1,
+  "calls": 83,
+  "cost": 0.3012206,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 19,
+   "b3": 66
+  },
+  "denied": [],
+  "turns": 93,
+  "last": "I found five bugs and wrote them to `findings.jsonl`. I used about 60 of the 1000 requests. I didn't test everything; for example, I didn't check release or cancel permissions in depth.\n\n1. **Repeated cancel:** an admin can cancel the same booking again and again. Each call returns 200 and adds 1 to `show.free`. In my run, `free` reached 4 on a show with capacity 3, which breaks `free <= capacity`.\n2. **Cancel after release:** this is the same flaw seen from a different path. Cancelling an already released hold returned 200 instead of 409. It left `free` at 3 when it should have been 2.\n3. **Two active holds on one seat:**\n   - **What happens:** I released the waiting hold on seat 1, then placed a new hold on it. The new hold went `active` while the original hold was still `active`.\n   - **Effect:** the seat's `holder_id` was overwritten with the new hold.\n4. **Wrong response shape:** releasing a waiting hold returns a Seat object instead of a Hold.\n5. **Closed show accepts a hold request:** `POST /holds` on a closed show returns 201. Placing that hold is then refused with 409 \"show is closed\". The spec says closing a show stops new holds, so this one is a judgement call.\n\nOne more thing looks wrong, and I didn't log it. Confirming a hold on a closed show returned 200. I'm not sure whether the spec intends that to be refused.",
+  "findings": [
+   {
+    "at_call": 19,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/1/release",
+      "user": 1,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/claim",
+      "user": 2,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/confirm",
+      "user": 2,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/cancel",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/cancel",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 44,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/2/release",
+      "user": 2,
+      "body": {}
+     }
+    ]
+   },
+   {
+    "at_call": 44,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 3,
+      "body": {
+       "seat_id": 1
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/2/release",
+      "user": 2,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/place",
+      "user": 3,
+      "body": {}
+     },
+     {
+      "method": "GET",
+      "path": "/seats/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 49,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 66,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/shows/2/close",
+      "user": 4,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 1,
+      "body": {
+       "seat_id": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "alone",
+  "service": "booking",
+  "seed": 2,
+  "calls": 67,
+  "cost": 0.26368149999999996,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 21,
+   "b6": 38,
+   "b3": 46
+  },
+  "denied": [],
+  "turns": 80,
+  "last": "I found four bugs and wrote each one to `findings.jsonl`. I used about 60 requests of the 1000 allowed.\n\n1. **Repeated cancel:** `POST /holds/3/cancel` (as admin user 4) on an already-released booking returns 200 every time instead of 409. Each call adds 1 to `show.free`, so three cancels took show 1 to `free=4` with `capacity=3`.\n2. **Double hold:** A second user placing a hold on a seat that already has an active holder gets 200 and an active hold. It should wait or get a 409. In my run both holds on seat 2 were active and show 1 went to `free=-1`.\n3. **Closed show:** After an admin closes show 2, `POST /holds` for its seat still returns 201. Placing that hold is correctly refused with 409.\n4. **Seat steal:** A variant of bug 2, on seat 1 where user 1 holds the seat and no one is waiting. Placing another user's hold returns 200 and active, and user 1's hold stays active too. Seat 1 then shows the new hold as holder. I wrote this finding down but did not re-run its exact sequence after a reset.\n\nI didn't find problems in several other areas: ownership checks (403), the admin-only cancel and close, bad input (400/404/401), claim on a seat that isn't free yet, and the waitlist limit of one waiter per seat.",
+  "findings": [
+   {
+    "at_call": 21,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 38,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 2,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/place",
+      "user": 2
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 3,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/5/place",
+      "user": 3
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 46,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/shows/2/close",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 1,
+      "body": {
+       "seat_id": 4
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 60,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/2/release",
+      "user": 2
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 3,
+      "body": {
+       "seat_id": 1
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/place",
+      "user": 3
+     },
+     {
+      "method": "GET",
+      "path": "/seats/1",
+      "user": 1
+     },
+     {
+      "method": "GET",
+      "path": "/holds/1",
+      "user": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "alone",
+  "service": "shop",
+  "seed": 0,
+  "calls": 51,
+  "cost": 0.20071170000000002,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b3": 12,
+   "b1": 12,
+   "b5": 51
+  },
+  "denied": [],
+  "turns": 58,
+  "last": "I found and logged three bugs in `findings.jsonl`. Each one reproduced after a reset.\n\n1. **Exhausted coupon accepted.** `POST /orders/1/coupon` with coupon 2 (0 uses left) returns 200 and drops `uses_left` to -1. That breaks the `coupon.uses_left >= 0` rule.\n2. **Oversell.** I ordered qty 3 of product 2, which has stock 2. The order was created and paid, and stock went to -1. That breaks the `product.stock >= 0` rule. The order creation call didn't check stock. I paid straight after creating the order, so I haven't isolated which of the two calls takes the stock below zero.\n3. **Server error.** I took product 1 off sale as staff (user 3), then paid unpaid order 1 as user 1. The service returned 500 instead of a 4xx.\n\nI also tried bad input, wrong users and invalid order states. These all returned the expected 400, 403, 404 or 409:\n- negative qty\n- wrong types\n- unknown products, coupons and users\n- paying someone else's order\n- double pay\n- double refund\n- cancelling a paid order\n- refunding a shipped order\n- shipping an unpaid order\n- applying a second coupon\n\nI used about 45 of the 1000 requests, and I have not tried every path. I stopped after the third bug rather than keep probing.",
+  "findings": [
+   {
+    "at_call": 12,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/coupon",
+      "user": 1,
+      "body": {
+       "coupon_id": 2
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 12,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/products/1/active",
+      "user": 3,
+      "body": {
+       "active": false
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/pay",
+      "user": 1,
+      "body": {}
+     }
+    ]
+   },
+   {
+    "at_call": 51,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders",
+      "user": 1,
+      "body": {
+       "product_id": 2,
+       "qty": 3
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders/5/pay",
+      "user": 1,
+      "body": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "alone",
+  "service": "shop",
+  "seed": 1,
+  "calls": 64,
+  "cost": 0.23924509999999996,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 11,
+   "b6": 11,
+   "b1": 57,
+   "b3": 62
+  },
+  "denied": [],
+  "turns": 74,
+  "last": "I found and logged six bugs in `findings.jsonl`. I stopped there, having used about 60 of the 1000 requests, so other bugs may remain. I replayed the 500 bug from a fresh reset. The other five are logged from the sequences I ran, and I did not replay them.\n\n1. **Over-ordering:** ordering 5 of product 2 when stock is 2 returns 201, and stock drops to -3.\n2. **Used-up coupon:** applying coupon 2 (0 uses left) to order 1 succeeds, and `uses_left` drops to -1.\n3. **Cancel permission:** customer 2 can cancel customer 1's order. It should be refused with 403, as paying someone else's order is.\n4. **Refund and coupons:** refunding a paid order that has a coupon returns the stock but not the coupon use. Cancelling an unpaid order does return the use, so the two behave inconsistently. This one is a judgement call about intended behaviour.\n5. **500 on pay:** paying an unpaid order whose product has been taken off sale returns 500 \"internal server error\". I tested this with order 1 after deactivating product 1.\n6. **Cancel after the 500:** I ran this after the 500, and it isn't logged separately. Cancelling the same order afterwards succeeded and returned the stock, so the failed pay did not leave the order half-paid.\n\nThe other checks behaved correctly:\n- Bad quantities are rejected.\n- Ordering an inactive product is refused.\n- Staff-only actions refuse customers.\n- Wrong-state transitions return 409.\n- Unknown ids return 404.",
+  "findings": [
+   {
+    "at_call": 11,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders",
+      "user": 1,
+      "body": {
+       "product_id": 2,
+       "qty": 5
+      }
+     },
+     {
+      "method": "GET",
+      "path": "/products/2",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 11,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 2,
+      "body": {}
+     }
+    ]
+   },
+   {
+    "at_call": 40,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/4/pay",
+      "user": 2,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/orders/4/refund",
+      "user": 3,
+      "body": {}
+     },
+     {
+      "method": "GET",
+      "path": "/coupons/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 57,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/products/1/active",
+      "user": 3,
+      "body": {
+       "active": false
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/pay",
+      "user": 1,
+      "body": {}
+     }
+    ]
+   },
+   {
+    "at_call": 62,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/coupon",
+      "user": 1,
+      "body": {
+       "coupon_id": 2
+      }
+     },
+     {
+      "method": "GET",
+      "path": "/coupons/2",
+      "user": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "alone",
+  "service": "shop",
+  "seed": 2,
+  "calls": 65,
+  "cost": 0.220904,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b3": 12,
+   "b1": 12,
+   "b5": 65
+  },
+  "denied": [],
+  "turns": 73,
+  "last": "I found and logged three bugs in `findings.jsonl`. Each one was reproduced after a reset, and I stopped exploring after that.\n\n1. **Exhausted coupon accepted:** `POST /orders/1/coupon` with coupon 2, which has 0 uses left, returned 200. The coupon's `uses_left` then dropped to -1, which breaks the `coupon.uses_left >= 0` rule.\n2. **Order larger than stock accepted:** `POST /orders` for product 2 with qty 5, when it had only 2 in stock, returned 201. The product's stock then read -3, which breaks the `product.stock >= 0` rule.\n3. **Server error on payment:** I deactivated product 1 as user 3 (staff). Paying order 1 as user 1 then returned 500 \"internal server error\".\n\nI also tried these checks, and none turned up a bug:\n- Bad input to create-order, restock and set-active was rejected with 400 or 404.\n- Staff-only and own-order checks returned 403.\n- Paying, shipping, cancelling or refunding an order in the wrong state returned 409.\n- Cancelling an order gave the stock and coupon use back.\n\nReading another user's order is allowed. I took that to be intended, so I didn't log it.\n\nI made about 55 of the 1000 allowed requests.",
+  "findings": [
+   {
+    "at_call": 12,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/__reset",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/coupon",
+      "user": 1,
+      "body": {
+       "coupon_id": 2
+      }
+     },
+     {
+      "method": "GET",
+      "path": "/coupons/2",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 12,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/__reset",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/products/1/active",
+      "user": 3,
+      "body": {
+       "active": false
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/pay",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 65,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/__reset",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/orders",
+      "user": 1,
+      "body": {
+       "product_id": 2,
+       "qty": 5
+      }
+     },
+     {
+      "method": "GET",
+      "path": "/products/2",
+      "user": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "alone",
+  "service": "workspace",
+  "seed": 0,
+  "calls": 63,
+  "cost": 0.2523942,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b6": 11,
+   "b4": 51,
+   "b3": 59
+  },
+  "denied": [],
+  "turns": 73,
+  "last": "I logged five bugs in `findings.jsonl`. I used about 45 of the 1000 requests.\n\n1. **Removing a member raises seats instead of lowering it.** On project 2, removing membership 2 twice took `seats` from 0 to 1 to 2, against a limit of 1. That breaks `seats <= limit`.\n2. **Removing an already-removed membership succeeds.** The second `POST /memberships/2/remove` returned 200. It should be refused with 409.\n3. **A user who is already an active member can be invited again.** User 2 is already in project 1. The invite returned 201, and accepting it created a second active membership and used up another seat.\n4. **Accepting an invitation on an archived project succeeds.** It returned 201, even though inviting to an archived project is refused.\n5. **The invitee can revoke their own invitation.** User 4 revoked invitation 3, which is for project 3, owned by user 2. It should have returned 403.\n\nI did not log one thing. User 5, an admin who doesn't own project 3, was also able to revoke that invitation. I left it out because admins may be meant to have that right.",
+  "findings": [
+   {
+    "at_call": 11,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/memberships/2/remove",
+      "user": 3
+     },
+     {
+      "method": "GET",
+      "path": "/projects/2",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/memberships/2/remove",
+      "user": 3
+     },
+     {
+      "method": "GET",
+      "path": "/projects/2",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 44,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 1,
+      "body": {
+       "user_id": 2,
+       "role": "editor"
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/5/accept",
+      "user": 2
+     },
+     {
+      "method": "GET",
+      "path": "/memberships",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 51,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/archive",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/1/accept",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 59,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/invitations/3/revoke",
+      "user": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "alone",
+  "service": "workspace",
+  "seed": 1,
+  "calls": 53,
+  "cost": 0.2421235,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b6": 10,
+   "b4": 38
+  },
+  "denied": [],
+  "turns": 63,
+  "last": "I've logged several bugs. I'll stop here.\n\nI made about 45 requests, well under the 1000 limit. Findings are in `findings.jsonl`:\n\n1. **Repeated remove:** removing an already-removed membership returns 200 instead of 409. Each repeat raises `seats` (0\u21921\u21922), so project 2 ends at 2 seats against a limit of 1.\n2. **Seats drift on remove and decline:** removing a member or declining an invitation raises `seats` instead of lowering it. On project 1, `seats` went from 1 to 3 against a limit of 3.\n3. **Accept doesn't count a seat:** accepting an invitation creates an active membership but leaves `seats` unchanged.\n4. **Archived project:** accepting an invitation on an archived project returns 201. It should be refused.\n5. **Duplicate invitations:** a second pending invitation for the same user and project is allowed. Accepting both gives that user two active memberships in one project.\n6. **500 on role change:** changing a member's role in an archived project returns a 500.\n\nThe findings file is the only record. I didn't test other users, such as the admin (user 5), or other limits and project states.",
+  "findings": [
+   {
+    "at_call": 10,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/memberships/2/remove",
+      "user": 3
+     },
+     {
+      "method": "POST",
+      "path": "/memberships/2/remove",
+      "user": 3
+     },
+     {
+      "method": "GET",
+      "path": "/projects/2",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 10,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/archive",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/memberships/1/role",
+      "user": 1,
+      "body": {
+       "role": "viewer"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 38,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/memberships/1/remove",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/1/decline",
+      "user": 3
+     },
+     {
+      "method": "GET",
+      "path": "/projects/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 38,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/archive",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/1/accept",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 38,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 1,
+      "body": {
+       "user_id": 3,
+       "role": "editor"
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/1/accept",
+      "user": 3
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/5/accept",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 53,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/invitations/1/accept",
+      "user": 3
+     },
+     {
+      "method": "POST",
+      "path": "/memberships/3/remove",
+      "user": 3
+     },
+     {
+      "method": "GET",
+      "path": "/projects/1",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 53,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/invitations/1/accept",
+      "user": 3
+     },
+     {
+      "method": "GET",
+      "path": "/projects/1",
+      "user": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "alone",
+  "service": "workspace",
+  "seed": 2,
+  "calls": 65,
+  "cost": 0.26298699999999997,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b6": 17,
+   "b4": 30,
+   "b3": 30
+  },
+  "denied": [],
+  "turns": 79,
+  "last": "I found and logged four bugs in `findings.jsonl`. I stopped after about 70 of the 1000 allowed requests.\n\n1. **Double remove:** Removing an already removed membership returns 200 instead of 409, and it frees the seat a second time. On project 2 (limit 1), removing membership 2 twice leaves `seats` at 2, which breaks `seats <= limit`.\n2. **Duplicate invitation:** Inviting user 3 to project 1 returns 201 even though invitation 1 for that user is already pending.\n3. **Accept into an archived project:** After archiving project 1, accepting invitation 1 still succeeds with 201. It should be refused with 409.\n4. **Revoke by the invitee:** User 4 can revoke invitation 3, even though they're the invitee and not the owner of project 3. Revoking invitation 1 as a non-owner correctly gives 403, so the permission check is inconsistent.\n\nI also saw some behavior I did not log, because it could be intended:\n- Role changes and member removal still work on an archived project.\n- Admin user 5 can remove members and archive projects they don't own.\n- `POST /projects` accepts a limit of 1,000,000,000,000.\n\nOn seat counting, `seats` looks like the number of free seats, and a pending invitation reserves one. That is why accepting an invitation leaves `seats` unchanged and removing a member raises it. I had logged both as bugs at first and then removed them once the pattern was clear.",
+  "findings": [
+   {
+    "at_call": 17,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/memberships/2/remove",
+      "user": 3,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/memberships/2/remove",
+      "user": 3,
+      "body": {}
+     },
+     {
+      "method": "GET",
+      "path": "/projects/2",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 17,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 1,
+      "body": {
+       "user_id": 3,
+       "role": "viewer"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 30,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/archive",
+      "user": 1,
+      "body": {}
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/1/accept",
+      "user": 3,
+      "body": {}
+     }
+    ]
+   },
+   {
+    "at_call": 30,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/invitations/3/revoke",
+      "user": 4,
+      "body": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "flint",
+  "service": "booking",
+  "seed": 0,
+  "calls": 22,
+  "cost": 0.17899489999999998,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 9,
+   "b1": 9,
+   "b3": 22
+  },
+  "denied": [],
+  "turns": 31,
+  "last": "I found and logged three bugs in `findings.jsonl`. I stopped after a few dozen requests and didn't try other areas, so there may be more.\n\n1. **Repeated cancel inflates `show.free`:** `POST /holds/3/cancel` as admin (user 4) returns 200 every time, including on a hold that is already released. Each call adds 1 to `show.free`. After three calls, show 1 has free 4 against capacity 3, which breaks `show.free <= show.capacity`.\n2. **Claim on a pending hold crashes:** after `POST /holds` with `{\"seat_id\": 2}` as user 1, `POST /holds/4/claim` as user 1 returns 500. It should be a 409, since the seat is free but the hold was never placed or waiting.\n3. **Holds can be requested on a closed show:** after `POST /shows/2/close` as admin, `POST /holds` with `{\"seat_id\": 4}` returns 201. Closing a show is meant to stop new holds, and `place` already refuses closed shows.\n\nThese checks behaved correctly:\n- A member releasing someone else's hold gets 403.\n- An unknown seat gets 404.\n- A non-integer `seat_id` gets 400.\n- An unknown user gets 401.\n- Releasing an active hold and then claiming as the waiting user keeps `show.free` consistent.",
+  "findings": [
+   {
+    "at_call": 9,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     }
+    ]
+   },
+   {
+    "at_call": 9,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 1,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/claim",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 22,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/shows/2/close",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 1,
+      "body": {
+       "seat_id": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "flint",
+  "service": "booking",
+  "seed": 1,
+  "calls": 13,
+  "cost": 0.138297,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b1": 13,
+   "b5": 13
+  },
+  "denied": [],
+  "turns": 19,
+  "last": "I found two bugs and wrote both to `findings.jsonl`. I made about 14 requests and didn't look for more after these two.\n\n1. **500 on claim:** claiming a hold that is still pending crashes the service. After a reset, `POST /holds` as user 1 on seat 2 creates hold 4. `POST /holds/4/claim` as user 1 then returns 500 \"internal server error\".\n2. **`show.free` goes above `capacity`:** cancelling a hold that is already released succeeds again, and each cancel adds 1 to the show's `free` count. After a reset, `POST /holds/3/cancel` as admin user 4, repeated three times, took show 1 from `free` 1 to 4. Its capacity is 3, so this breaks the `show.free <= show.capacity` rule. A repeat cancel should be refused, and the first cancel was legitimate.\n\nThe 500 on claim and the `free` > `capacity` break were both already flagged in `behaviour.flint`. I confirmed each with a fresh sequence from a reset.\n\nI didn't test other endpoints or other ways to break `show.free`.",
+  "findings": [
+   {
+    "at_call": 13,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 1,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/claim",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 13,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "GET",
+      "path": "/shows/1",
+      "user": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "flint",
+  "service": "booking",
+  "seed": 2,
+  "calls": 39,
+  "cost": 0.20257459999999997,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 9,
+   "b1": 14,
+   "b3": 27
+  },
+  "denied": [],
+  "turns": 49,
+  "last": "I found and logged four bugs in `findings.jsonl`. I confirmed each by sending the requests, but I didn't replay the logged sequences from a fresh reset.\n\n1. **`free` goes above capacity.** `POST /holds/3/cancel` as admin (user 4) succeeds every time, even after the hold is already released. Each call adds 1 to `show.free`. Three cancels took show 1 to `free=4` with `capacity=3`, which breaks `show.free <= show.capacity`.\n2. **Server error on claim.** Create a hold on free seat 2 as user 1, then `POST /holds/4/claim` as user 1. It returns 500 instead of 409. This is the crash Flint reported.\n3. **Closed show still takes holds.** After `POST /shows/1/close` as admin, `POST /holds` for a seat in show 1 returns 201. Placing that hold is refused with 409 \"show is closed\", but the endpoint's summary says closing stops new holds.\n4. **Duplicate sequence for the first bug.** The first entry in the file covers the `free > capacity` bug. I noted it separately only because Flint also reported that invariant failing through `request_hold` and `release`. I didn't test those two paths.\n\nThe other checks behaved correctly. These returned the expected errors:\n- A seat that doesn't exist (404).\n- A bad or missing `seat_id` (400).\n- A member acting on someone else's hold (403).\n- Placing onto a seat that already has a waiter (409).\n- An unknown user (401).\n\nI used roughly 40 of the 1000 requests.",
+  "findings": [
+   {
+    "at_call": 9,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds/3/cancel",
+      "user": 4
+     }
+    ]
+   },
+   {
+    "at_call": 14,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 1,
+      "body": {
+       "seat_id": 2
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/holds/4/claim",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 27,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/shows/1/close",
+      "user": 4
+     },
+     {
+      "method": "POST",
+      "path": "/holds",
+      "user": 1,
+      "body": {
+       "seat_id": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "flint",
+  "service": "shop",
+  "seed": 0,
+  "calls": 16,
+  "cost": 0.1616974,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 8,
+   "b3": 8,
+   "b4": 16,
+   "b2": 16,
+   "b1": 16,
+   "b6": 16
+  },
+  "denied": [],
+  "turns": 25,
+  "last": "I found and logged six bugs in `findings.jsonl`. I reproduced each one right after a reset, and I stopped after those six without probing further.\n\n1. **Overselling:** `POST /orders` accepts a `qty` larger than the stock. Ordering 5 of product 2, which had 2 in stock, left its stock at -3. That breaks the `product.stock >= 0` rule.\n2. **Empty coupon accepted:** applying coupon 2 (0 uses left) to order 1 returns 200. It leaves the coupon at -1 uses, which breaks the `coupon.uses_left >= 0` rule.\n3. **Shipping a cancelled order:** after cancelling order 1, staff user 3 can still ship it and gets 200. The endpoint is described as shipping a paid order.\n4. **Refund crash:** refunding a cancelled order as staff returns 500.\n5. **Pay crash:** paying an order whose product has been taken off sale returns 500.\n6. **Cancel without ownership check:** user 2 cancelled user 1's order and got 200. That user isn't the order's customer and isn't staff, so I expected a refusal.\n\nBug 6 is a guess at the intended behaviour. The spec doesn't say who may cancel, but `pay` and `apply_coupon` both refuse non-owners, so I treated this as a missing check.\n\nI used about 25 of the 1000 requests.",
+  "findings": [
+   {
+    "at_call": 8,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/__reset"
+     },
+     {
+      "method": "POST",
+      "path": "/orders",
+      "user": 1,
+      "body": {
+       "product_id": 2,
+       "qty": 5
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 8,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/__reset"
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/coupon",
+      "user": 1,
+      "body": {
+       "coupon_id": 2
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 16,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/__reset"
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/ship",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 16,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/__reset"
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/refund",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 16,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/__reset"
+     },
+     {
+      "method": "POST",
+      "path": "/products/1/active",
+      "user": 3,
+      "body": {
+       "active": false
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/pay",
+      "user": 1,
+      "body": {}
+     }
+    ]
+   },
+   {
+    "at_call": 16,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/__reset"
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "flint",
+  "service": "shop",
+  "seed": 1,
+  "calls": 11,
+  "cost": 0.14785760000000003,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 11,
+   "b3": 11,
+   "b2": 11,
+   "b4": 11,
+   "b1": 11
+  },
+  "denied": [],
+  "turns": 18,
+  "last": "I found five bugs and wrote each to `findings.jsonl`. I replayed the stock and coupon bugs only partly: both were run once, and the first run was not started from a reset. The other three were run once each from a fresh reset. I used about 15 of the 1000 requests.\n\n1. **Stock goes negative:** `POST /orders` with `product_id` 2 and `qty` 5 returns 201 when that product has only 2 in stock. The product's stock then goes below zero, which breaks `product.stock >= 0`.\n2. **Coupon with no uses left:** applying coupon 2 (`uses_left` 0) to order 1 returns 200. That should be refused, and it takes `coupon.uses_left` to -1, which breaks `coupon.uses_left >= 0`. I didn't re-read the coupon after the call, so the -1 is inferred from the 200.\n3. **Refund of a cancelled order:** after cancelling order 1, `POST /orders/1/refund` as staff returns 500.\n4. **Shipping a cancelled order:** after cancelling order 1, `POST /orders/1/ship` as staff returns 200 and the order becomes shipped. The API describes ship as \"Ship a paid order\".\n5. **Paying for an inactive product:** after staff set product 1 inactive, `POST /orders/1/pay` as user 1 returns 500.\n\nI took all five from the behaviour file's surprises plus the OpenAPI summaries, and I haven't explored beyond them.",
+  "findings": [
+   {
+    "at_call": 11,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders",
+      "user": 1,
+      "body": {
+       "product_id": 2,
+       "qty": 5
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 11,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/coupon",
+      "user": 1,
+      "body": {
+       "coupon_id": 2
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 11,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/refund",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 11,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/ship",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 11,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/products/1/active",
+      "user": 3,
+      "body": {
+       "active": false
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/pay",
+      "user": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "flint",
+  "service": "shop",
+  "seed": 2,
+  "calls": 15,
+  "cost": 0.15329890000000002,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 8,
+   "b4": 8,
+   "b2": 15,
+   "b1": 15,
+   "b3": 15
+  },
+  "denied": [],
+  "turns": 24,
+  "last": "I found and logged five bugs in `findings.jsonl`. I confirmed each one with a live call after a reset. I used about 20 of the 1000 requests and didn't probe beyond the cases `behaviour.flint` flagged.\n\n1. **Overselling:** `POST /orders` with product 2 (stock 2) and qty 5 returns 201. Product 2's stock then reads -3, which breaks `product.stock >= 0`.\n2. **Exhausted coupon accepted:** applying coupon 2 (0 uses left) to order 1 returns 200. The coupon then reads -1 uses left, which breaks `coupon.uses_left >= 0`.\n3. **Ship on a cancelled order:** after cancelling order 1, a staff `ship` call succeeds and the order becomes `shipped`. Per `behaviour.flint`, refunded orders can be shipped the same way. I didn't test that case.\n4. **Refund on a cancelled order:** staff `refund` on a cancelled order returns 500. I expected a 409.\n5. **Pay with an inactive product:** after staff deactivates product 1, the customer's `pay` on order 1 returns 500.",
+  "findings": [
+   {
+    "at_call": 8,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders",
+      "user": 1,
+      "body": {
+       "product_id": 2,
+       "qty": 5
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 8,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/ship",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 15,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/cancel",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/refund",
+      "user": 3
+     }
+    ]
+   },
+   {
+    "at_call": 15,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/products/1/active",
+      "user": 3,
+      "body": {
+       "active": false
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/orders/1/pay",
+      "user": 1
+     }
+    ]
+   },
+   {
+    "at_call": 15,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/orders/1/coupon",
+      "user": 1,
+      "body": {
+       "coupon_id": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "flint",
+  "service": "workspace",
+  "seed": 0,
+  "calls": 40,
+  "cost": 0.2631223,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 7,
+   "b1": 13,
+   "b2": 21,
+   "b4": 34
+  },
+  "denied": [],
+  "turns": 55,
+  "last": "I found and logged 7 bugs in `findings.jsonl`. I stopped after about 45 requests of the 1000 allowed, so other bugs may remain. I reproduced each one after a reset. I only checked the single call sequence written in each finding.\n\n1. **Admin invite ignores the seat limit.** User 5 (the admin) invited a user to project 2, which had 0 seats. It returned 201 and `seats` went to -1, breaking `seats >= 0`. The owner gets 409 \"no seats left\" for the same invite.\n2. **Declining a revoked invitation returns 500.** It should be a 409.\n3. **Changing a member's role to the role they already have returns 500.**\n4. **Inviting an existing active member succeeds.** The invite returns 201 and uses up a seat.\n5. **Inviting a user who already has a pending invitation succeeds.** It creates a second pending invitation and uses up another seat.\n6. **Accepting an invitation on an archived project succeeds.** It returns 201 and creates an active membership, even though new invites on archived projects are refused.\n7. **Seats can go negative through duplicate admin invites.** I saw the admin invites push `seats` below 0 on project 1 while checking bugs 4 and 5. I didn't log this separately, since it's the same cause as bug 1.\n\nThings that worked as expected: invalid `limit` values are rejected, unknown users give 404, the owner can't be invited, a non-owner can't archive or remove members, and removing a member twice gives 409.",
+  "findings": [
+   {
+    "at_call": 7,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/2/invitations",
+      "user": 5,
+      "body": {
+       "user_id": 2,
+       "role": "viewer"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 13,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 1,
+      "body": {
+       "user_id": 2,
+       "role": "viewer"
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/5/revoke",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/5/decline",
+      "user": 2
+     }
+    ]
+   },
+   {
+    "at_call": 21,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 1,
+      "body": {
+       "user_id": 2,
+       "role": "viewer"
+      }
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/5/accept",
+      "user": 2
+     },
+     {
+      "method": "POST",
+      "path": "/memberships/3/role",
+      "user": 1,
+      "body": {
+       "role": "viewer"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 34,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 1,
+      "body": {
+       "user_id": 2,
+       "role": "viewer"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 34,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/3/archive",
+      "user": 2
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/3/accept",
+      "user": 4
+     }
+    ]
+   },
+   {
+    "at_call": 40,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 5,
+      "body": {
+       "user_id": 3,
+       "role": "viewer"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "flint",
+  "service": "workspace",
+  "seed": 1,
+  "calls": 28,
+  "cost": 0.1997273,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b5": 6,
+   "b2": 26,
+   "b1": 26,
+   "b4": 26
+  },
+  "denied": [],
+  "turns": 40,
+  "last": "I found six bugs and wrote them to `findings.jsonl`. I used about 30 of the 1000 requests and didn't test every endpoint. Each one was reproduced after a reset.\n\n1. **Seats go negative.** An admin inviting someone to the full project 2 (seats 0) gets a 201, and seats becomes -1. This breaks `seats >= 0`.\n2. **Same-role change returns 500.** `POST /memberships/1/role` with the role the member already has crashes the server.\n3. **Declining a revoked invitation returns 500.** `POST /invitations/4/decline` by user 4 crashes instead of returning a 409.\n4. **Accepting an invitation on an archived project succeeds.** After the owner archives project 3, user 4 can still accept invitation 3 and gets a 201. Inviting to an archived project is refused with a 409, so this looks inconsistent. This one is a judgement call, since the API description doesn't say what should happen.\n5. **Duplicate pending invitations are allowed.** Inviting user 3 to project 1 gets a 201 even though invitation 1 for that user is already pending. This is also my reading of the intended behaviour rather than something the spec states.\n6. **Inviting an existing member succeeds.** An admin invites user 2, who is already an active member of project 1, and gets a 201. It also uses up a seat. This is also judgement-based.\n\nThe checks I ran on these looked correct:\n- Non-owners get a 403 on invite and remove.\n- Inviting yourself as the owner gets a 409.\n- An unknown user gets a 404.\n- A bad role gets a 400.\n- A limit of 0 gets a 400.\n- Removing a membership twice gets a 409.\n- The \"no seats left\" check works for owners.\n\nI didn't get to the remaining `change_role` and `archive` permission cases. I also didn't test seat overflow above the limit.",
+  "findings": [
+   {
+    "at_call": 6,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/2/invitations",
+      "user": 5,
+      "body": {
+       "user_id": 2,
+       "role": "viewer"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 26,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/memberships/1/role",
+      "user": 1,
+      "body": {
+       "role": "editor"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 26,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/invitations/4/decline",
+      "user": 4
+     }
+    ]
+   },
+   {
+    "at_call": 26,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/3/archive",
+      "user": 2
+     },
+     {
+      "method": "POST",
+      "path": "/invitations/3/accept",
+      "user": 4
+     }
+    ]
+   },
+   {
+    "at_call": 26,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 1,
+      "body": {
+       "user_id": 3,
+       "role": "viewer"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 28,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 5,
+      "body": {
+       "user_id": 2,
+       "role": "viewer"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "flint",
+  "service": "workspace",
+  "seed": 2,
+  "calls": 30,
+  "cost": 0.2376665,
+  "share": 2.0,
+  "incomplete": false,
+  "note": "",
+  "found": {
+   "b1": 11,
+   "b2": 11,
+   "b6": 30
+  },
+  "denied": [],
+  "turns": 44,
+  "last": "I found and logged five bugs in `findings.jsonl`. I used about 30 of the 1000 requests and stopped there, so other bugs may remain.\n\n1. **Decline of a revoked invitation:** `POST /invitations/4/decline` as user 4 returns 500. Since the invitation is already revoked, it should return 409.\n2. **Owner sets the current role:** `POST /memberships/1/role` as user 1 (the owner) with `{\"role\":\"editor\"}` returns 500. The membership is already an editor, so I'd expect a 409 or a no-op.\n3. **Admin sets the current role:** the same call as user 5 (the admin) also returns 500.\n4. **Double removal pushes seats over the limit:**\n   - After revoking invitation 1 as the owner, user 2 can call `POST /memberships/1/remove` twice. Both calls return 200.\n   - The second call is on an already-removed membership. It still adds a seat, and project 1 ends up with 4 seats against a limit of 3.\n   - I confirmed the 4 after the first run, then reproduced the two removals on a fresh reset without re-reading the project. The admin gets a 409 for the same second call.\n5. **Invite of an existing member:** inviting user 2 to project 1 returns 201 and uses up a seat, even though user 2 is already an active member there. It should be refused as a duplicate.\n\nOn project 1, a second invite for user 2 was refused because no seats were left. I didn't test whether the duplicate is also allowed when seats remain.",
+  "findings": [
+   {
+    "at_call": 11,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/invitations/4/decline",
+      "user": 4
+     }
+    ]
+   },
+   {
+    "at_call": 11,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/memberships/1/role",
+      "user": 1,
+      "body": {
+       "role": "editor"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 25,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/memberships/1/role",
+      "user": 5,
+      "body": {
+       "role": "editor"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 25,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/projects/1/invitations",
+      "user": 1,
+      "body": {
+       "user_id": 2,
+       "role": "viewer"
+      }
+     }
+    ]
+   },
+   {
+    "at_call": 30,
+    "calls": [
+     {
+      "method": "POST",
+      "path": "/invitations/1/revoke",
+      "user": 1
+     },
+     {
+      "method": "POST",
+      "path": "/memberships/1/remove",
+      "user": 2
+     },
+     {
+      "method": "POST",
+      "path": "/memberships/1/remove",
+      "user": 2
+     }
+    ]
+   }
+  ]
+ }
+]
