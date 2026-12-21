@@ -118,6 +118,14 @@ def unknown_commands(paths: list[Path]) -> list[str]:
     return bad
 
 
+def test_the_readme_works_on_pypi():
+    """PyPI shows the README on its own page, where a link into the repository leads nowhere."""
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    links = re.findall(r"\]\(([^)\s]+)", text) + re.findall(r'(?:src|href)="([^"]+)"', text)
+    assert links
+    assert [u for u in links if not u.startswith(("https://", "#"))] == []
+
+
 def test_commands_exist():
     assert unknown_commands(PUBLIC_DOCS) == []
 

@@ -183,13 +183,21 @@ In GitHub Actions, the FlintAM diff action does this on every pull request. It s
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: spanflux/flintam@v0.1.0
+- uses: spanflux/flintam@v0.1.3
   with:
     start: python app.py --port 8000
     ready-url: http://127.0.0.1:8000/users
 ```
 
 Elsewhere, `flint diff --summary FILE` appends the same report as Markdown to a file.
+
+Keep your rules file in the repository? Add the badge:
+
+[![rules learned by FlintAM](https://img.shields.io/badge/rules-learned_by_FlintAM-102d26?labelColor=7cf2a4)](https://github.com/spanflux/flintam)
+
+```markdown
+[![rules learned by FlintAM](https://img.shields.io/badge/rules-learned_by_FlintAM-102d26?labelColor=7cf2a4)](https://github.com/spanflux/flintam)
+```
 
 All of these except `learn` look for `flint.toml` in the current folder; `--config` names another.
 
