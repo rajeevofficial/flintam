@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -13,6 +14,19 @@ import urllib.request
 URL = "https://jxtaqxusshdijvyjxzuj.supabase.co"
 KEY = "sb_publishable_ZlC97Iw9KuieDgSjrgUp3A_U6eDDs6F"  # public by design: row-level security guards the data
 TIMEOUT = 20
+
+
+def tls() -> ssl.SSLContext:
+    """The system's certificates, or certifi's when this Python has none (python.org's
+    installer on macOS ships without them until "Install Certificates" is run)."""
+    paths = ssl.get_default_verify_paths()
+    if not (paths.cafile and os.path.exists(paths.cafile)) and not (paths.capath and os.path.isdir(paths.capath) and os.listdir(paths.capath)):
+        try:
+            import certifi
+            return ssl.create_default_context(cafile=certifi.where())
+        except ImportError:
+            pass
+    return ssl.create_default_context()
 
 
 class HostedError(Exception):
@@ -61,7 +75,7 @@ class Hosted:
         data = None if body is None else json.dumps(body).encode()
         req = urllib.request.Request(url, data=data, method=method, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            with urllib.request.urlopen(req, timeout=TIMEOUT, context=tls()) as r:
                 text = r.read().decode()
         except urllib.error.HTTPError as e:
             raw = e.read()

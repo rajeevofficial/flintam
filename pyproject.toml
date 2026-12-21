@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flint-am"
-version = "0.1.1"
+version = "0.1.2"
 description = "FlintAM learns the rules of anything it can try and remembers all it finds."
 readme = "README.md"
 license = "Apache-2.0"
@@ -22,7 +22,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Software Development :: Testing",
 ]
-dependencies = ["numpy"]
+dependencies = ["numpy", "certifi"]
 
 [project.urls]
 Homepage = "https://flintam.com"

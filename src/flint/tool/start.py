@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 
 from flint.adapters.config import ConfigError, load_config, split_request
 from flint.adapters.draft import draft_config
+from flint.hosted.client import tls
 from flint.adapters.http import wait_ready  # noqa: F401  (part of this module's interface)
 from flint.adapters.sandbox import check_host, host_of
 
@@ -45,7 +46,7 @@ def _fetch_json(url: str):
     """The JSON at `url`, or None when it isn't there or isn't JSON."""
     request = urllib.request.Request(url, headers={"Accept": "application/json"})
     try:
-        with urllib.request.urlopen(request, timeout=10) as response:
+        with urllib.request.urlopen(request, timeout=10, context=tls()) as response:
             return json.loads(response.read())
     except (urllib.error.URLError, OSError, ValueError):
         return None

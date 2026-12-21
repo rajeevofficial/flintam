@@ -423,9 +423,10 @@ wheels = [
 
 [[package]]
 name = "flint-am"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "." }
 dependencies = [
+    { name = "certifi" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
@@ -450,6 +451,7 @@ llm = [
 [package.metadata]
 requires-dist = [
     { name = "anthropic", marker = "extra == 'llm'" },
+    { name = "certifi" },
     { name = "google-genai", marker = "extra == 'gemini'", specifier = ">=3.8.0" },
     { name = "keyring", marker = "extra == 'hosted'" },
     { name = "numpy" },

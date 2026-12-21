@@ -171,3 +171,16 @@ def test_an_expired_sign_in_is_named_and_memory_stays_local(monkeypatch, capsys)
     assert commands._hosted(Cfg(), None, type("A", (), {"local": False})()) is None
     assert capsys.readouterr().out.strip() == (
         "Your sign-in has expired: memory stays on this machine. Run flint login to sign in again.")
+
+
+def test_a_python_without_certificates_uses_certifis(monkeypatch):
+    import ssl
+    from flint.hosted import client
+    certifi = pytest.importorskip("certifi")
+    monkeypatch.setattr(ssl, "get_default_verify_paths",
+                        lambda: type("P", (), {"cafile": None, "capath": None})())
+    seen = {}
+    real = ssl.create_default_context
+    monkeypatch.setattr(ssl, "create_default_context", lambda **k: seen.update(k) or real())
+    client.tls()
+    assert seen.get("cafile") == certifi.where()
