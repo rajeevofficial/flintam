@@ -277,6 +277,31 @@ def test_agent_command_is_fenced_off(tmp_path):
     assert ROOT not in cwd.parents and cwd != ROOT
 
 
+def test_agent_may_write_its_findings_by_full_path(tmp_path):
+    """Claude Code 2.1.337 refuses a write allowed only as ./findings.jsonl; the
+    full paths open nothing but the agent's own folder."""
+    from flint.bench.software.run_agent import default_command
+    real, link = tmp_path / "real", tmp_path / "link"
+    real.mkdir()
+    link.symlink_to(real)
+    cmd = default_command("find bugs", 1.0, link)
+    allowed = cmd[cmd.index("--allowedTools") + 1].split(",")
+    for folder in (link, link.resolve()):
+        for tool in ("Read", "Write", "Edit"):
+            assert f"{tool}(/{folder}/findings.jsonl)" in allowed
+    assert [t for t in allowed if t.startswith("Bash")] == ["Bash(./call:*)"]
+    files = [t.split("(", 1)[1] for t in allowed if not t.startswith("Bash")]
+    assert all(f.startswith(("./", f"/{link}/", f"/{link.resolve()}/")) for f in files)
+
+
+def test_agent_is_told_how_to_write_findings():
+    from flint.bench.software.run_agent import prompt_for
+    text = prompt_for("shop", "http://127.0.0.1:1", Path("/x/findings.jsonl"), 1000)
+    assert "Only bugs written to /x/findings.jsonl count." in text
+    assert "use the Write and Edit tools, not the shell" in text
+    assert "no loops" in text
+
+
 def test_call_program_reaches_only_the_service(tmp_path):
     import subprocess
     from flint.bench.software.run_agent import write_call

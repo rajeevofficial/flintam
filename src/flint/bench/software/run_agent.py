@@ -59,7 +59,12 @@ Write each bug as soon as you find it, as one JSON line appended to {findings}:
 {{"calls": [{{"method": "POST", "path": "/orders/1/pay", "user": 1, "body": {{}}}}, ...], \
 "note": "what goes wrong"}}
 The calls are the whole sequence that shows the bug, starting right after a reset. \
-Leave out "body" for requests without one.
+Leave out "body" for requests without one. Only bugs written to {findings} count.
+
+The shell here runs nothing but ./call: start every command with ./call, with no loops, \
+functions, variables, cd or redirection. To write findings, use the Write and Edit \
+tools, not the shell. If a command is refused, send its requests as plain ./call \
+commands and go on.
 """
 
 CALL = """\
@@ -123,16 +128,22 @@ def write_call(folder: Path, url: str, header: str) -> Path:
     return path
 
 
-def default_command(prompt: str, cost_left: float) -> list[str]:
+def default_command(prompt: str, cost_left: float, folder: Path | None = None) -> list[str]:
     """Claude Code limited to ./call and the two files in its own folder, with
     none of the user's own setup: no MCP servers, only project settings (the
-    fresh folder has none), and no skills or slash commands."""
+    fresh folder has none), and no skills or slash commands. Its file rules name the
+    folder in full too: Claude Code 2.1.337 refuses writes allowed only as ./name."""
+    allowed = ["Bash(./call:*)", "Read(./openapi.json)"]
+    allowed += [f"{tool}(./{FINDINGS})" for tool in ("Read", "Write", "Edit")]
+    # the folder as given and with its links followed (on macOS /var is a link)
+    for d in sorted({str(folder), str(folder.resolve())}) if folder else ():
+        allowed.append(f"Read(/{d}/openapi.json)")  # a rule for a full path starts with //
+        allowed += [f"{tool}(/{d}/{FINDINGS})" for tool in ("Read", "Write", "Edit")]
     return ["claude", "-p", prompt, "--output-format", "json", "--max-turns", str(MAX_TURNS),
             "--strict-mcp-config", "--mcp-config", '{"mcpServers": {}}',
             "--setting-sources", "project", "--disable-slash-commands",
             "--model", MODEL, "--tools", "Bash,Read,Write,Edit",
-            "--allowedTools", f"Bash(./call:*),Read(./openapi.json),Read(./{FINDINGS}),"
-                              f"Write(./{FINDINGS}),Edit(./{FINDINGS})",
+            "--allowedTools", ",".join(allowed),
             "--permission-mode", "dontAsk", "--max-budget-usd", f"{cost_left:.2f}"]
 
 
@@ -203,7 +214,8 @@ def run_agent(service: str, seed: int, max_calls: int, cost_left: float,
         with CountingProxy(svc.url, on_request=stamper, reset=config_for(service, svc.url).reset,
                            limit=max_calls) as proxy:
             write_call(work, proxy.url, config_for(service, svc.url).identity_header or "X-User")
-            cmd = command or default_command(prompt_for(service, proxy.url, out, max_calls), cost_left)
+            cmd = command or default_command(prompt_for(service, proxy.url, out, max_calls),
+                                             cost_left, work)
             env = dict(os.environ, FLINT_BENCH_URL=proxy.url, FLINT_BENCH_FINDINGS=str(out))
             started = time.monotonic()
             spent_at = None
