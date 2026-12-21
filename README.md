@@ -6,19 +6,23 @@
 
 FlintAM learns the rules of anything it can try and remembers all it finds, in the cloud, in Claude Code or Codex, or on your own machine. Flint is an artificial mind: it builds a model of its world by acting and watching what happens, then rewrites that model on purpose to invent something new. It is open source, runs on a laptop, and you can read every rule it believes.
 
-![flint demo: Flint learns a sample orders API, finds its crashes, imagines a rule change, and shows a game it invented](docs/demo/flint-demo.svg)
+[Website](https://flintam.com) · [Play an invented game](https://flintam.com/play/) · [Docs](https://github.com/spanflux/flintam/tree/main/docs) · [Results](https://github.com/spanflux/flintam/blob/main/docs/results.md) · [Discussions](https://github.com/spanflux/flintam/discussions)
+
+![flint demo: Flint learns a sample orders API, finds its crashes, imagines a rule change, and shows a game it invented](https://raw.githubusercontent.com/spanflux/flintam/main/docs/demo/flint-demo.svg)
 
 That is one command, shown with the waits shortened. Run it yourself; it takes under a minute and everything stays on your machine:
 
 ```bash
-git clone https://github.com/spanflux/flintam.git && cd flintam && uv run flint demo
+uvx --from flint-am flint demo
 ```
+
+It needs [uv](https://docs.astral.sh/uv/). With pip: `pip install flint-am`, then `flint demo`.
 
 Its first world is a set of small grid games: Flint learns games it has never seen, then invents new ones.
 
-![Seeds learned, of 5, on each of ten games Flint had never seen: Flint learns 9 of the 10 on some seed, the explorer 3; neither learns sentry, and the explorer does better on phase](docs/charts/blind2.svg)
+![Seeds learned, of 5, on each of ten games Flint had never seen: Flint learns 9 of the 10 on some seed, the explorer 3; neither learns sentry, and the explorer does better on phase](https://raw.githubusercontent.com/spanflux/flintam/main/docs/charts/blind2.svg)
 
-Ten games written by a separate AI coding agent and frozen before Flint played them, each on 5 seeds. Flint misses sentry entirely and does worse than the explorer on phase; [results](docs/results.md) has every number and failure.
+Ten games written by a separate AI coding agent and frozen before Flint played them, each on 5 seeds. Flint misses sentry entirely and does worse than the explorer on phase; [results](https://github.com/spanflux/flintam/blob/main/docs/results.md) has every number and failure.
 
 The same mind also works on software. Give Flint anything it can try. It learns the rules, and shows you what a change would do before you make it. See [Flint finds out](#flint-finds-out).
 
@@ -128,7 +132,7 @@ Evidence: docs/examples/shop/behaviour.evidence.jsonl
 
 Each surprise names the case Flint learned: `refund: case u.role = staff -> 500` means a refund by staff crashes with a 500 when no earlier case of refund applies, and it took 3 calls to get there. A broken expect is a line in `schema.flint` that should always hold, here that stock never goes below zero, and a call broke it.
 
-`flint diff` replays what Flint saw against a new build and shows the rules that changed, for CI. Flint only experiments on local and test hosts unless you name another on the command line. [Flint finds out](docs/finds-out.md) walks through all of it, and how to point Flint at your own service.
+`flint diff` replays what Flint saw against a new build and shows the rules that changed, for CI. Flint only experiments on local and test hosts unless you name another on the command line. [Flint finds out](https://github.com/spanflux/flintam/blob/main/docs/finds-out.md) walks through all of it, and how to point Flint at your own service.
 
 In Claude Code or Codex, install Flint first (below), then the plugin. It starts Flint's MCP server, so your agent can learn a service, read its rules and ask what a change would do:
 
@@ -139,9 +143,9 @@ claude plugin install flint@flintam
 
 In Codex the same plugin installs with `codex plugin marketplace add spanflux/flintam` and `codex plugin add flint@flintam`. Any other agent that speaks MCP can start the server with `flint mcp`.
 
-Flint remembers what it learned about a system. Run `flint learn` again and it checks its old rules first, then spends the rest of its budget on what it hasn't found out yet. Signed in with `flint login`, a project can keep that memory on the FlintAM mind and pick it up on another machine or in CI. Signing up for FlintAM Cloud is free. [Memory and the FlintAM mind](docs/hosted-mind.md) says what it stores and what it never sees.
+Flint remembers what it learned about a system. Run `flint learn` again and it checks its old rules first, then spends the rest of its budget on what it hasn't found out yet. Signed in with `flint login`, a project can keep that memory on the FlintAM mind and pick it up on another machine or in CI. Signing up for FlintAM Cloud is free. [Memory and the FlintAM mind](https://github.com/spanflux/flintam/blob/main/docs/hosted-mind.md) says what it stores and what it never sees.
 
-To try your own service, install Flint with `pip install git+https://github.com/spanflux/flintam` (or `uv tool install git+https://github.com/spanflux/flintam`), start the service on a test machine, and give Flint its address and a way to reset it:
+To try your own service, install Flint with `pip install flint-am` (or `uv tool install flint-am`), start the service on a test machine, and give Flint its address and a way to reset it:
 
 ```bash
 flint learn http://localhost:3000 --reset "docker compose exec api ./seed.sh"
@@ -164,13 +168,13 @@ On a blind test of ten games, written by a separate AI coding agent and frozen b
 | phase | 3 of 5 | 5 of 5 |
 | tow | 3 of 5 | 0 of 5 |
 
-From games it learned itself, Flint invented new playable games on every seed. Across 5 seeds, 13 inventions change how the game is played, on 4 of 8 games. Flint also fails in ways we publish: it never learns sentry or portals, the explorer beats it on phase and portals, and its concept library doesn't help yet. The [results](docs/results.md) page has every number, the failures, and the commands to reproduce them; the files behind them are in [evidence/](evidence/README.md).
+From games it learned itself, Flint invented new playable games on every seed. Across 5 seeds, 13 inventions change how the game is played, on 4 of 8 games. Flint also fails in ways we publish: it never learns sentry or portals, the explorer beats it on phase and portals, and its concept library doesn't help yet. The [results](https://github.com/spanflux/flintam/blob/main/docs/results.md) page has every number, the failures, and the commands to reproduce them; the files behind them are in [evidence/](https://github.com/spanflux/flintam/blob/main/evidence/README.md).
 
-For software, a benchmark of three sample services with planted bugs, written blind and frozen before Flint saw them, compares Flint with a fuzzer and a coding agent. Over 5 seeds Flint found 23 of 30 crash bugs, the fuzzer 11. Given Flint's rules file, a coding agent found 15 of 18 crashes over 3 seeds, against 3 on its own, and 35 of 54 bugs in all against 26, in 214 calls against 565. That leaves out the roughly 1,000 calls Flint spends learning each service. The [results](docs/results.md#software-benchmark) page has every number, including where Flint falls short.
+For software, a benchmark of three sample services with planted bugs, written blind and frozen before Flint saw them, compares Flint with a fuzzer and a coding agent. Over 5 seeds Flint found 23 of 30 crash bugs, the fuzzer 11. Given Flint's rules file, a coding agent found 15 of 18 crashes over 3 seeds, against 3 on its own, and 35 of 54 bugs in all against 26, in 214 calls against 565. That leaves out the roughly 1,000 calls Flint spends learning each service. The [results](https://github.com/spanflux/flintam/blob/main/docs/results.md#software-benchmark) page has every number, including where Flint falls short.
 
 ## How it works
 
-Flint learns while it plays. When something on screen doesn't match what its rules predicted, it proposes new rules around what changed and keeps the set that explains everything it has seen, with the fewest and simplest rules. It learns what winning looks like the same way, then plans in its own model. To invent, it changes one learned rule, builds new levels that need the change, and keeps the new game only if it can be won, the old game can't win it, and random play rarely does. Language plays no part in its thinking. [How Flint works](docs/how-flint-works.md) explains it in full, with the ideas from the brain behind it and the earlier work it builds on.
+Flint learns while it plays. When something on screen doesn't match what its rules predicted, it proposes new rules around what changed and keeps the set that explains everything it has seen, with the fewest and simplest rules. It learns what winning looks like the same way, then plans in its own model. To invent, it changes one learned rule, builds new levels that need the change, and keeps the new game only if it can be won, the old game can't win it, and random play rarely does. Language plays no part in its thinking. [How Flint works](https://github.com/spanflux/flintam/blob/main/docs/how-flint-works.md) explains it in full, with the ideas from the brain behind it and the earlier work it builds on.
 
 ## Roadmap
 
@@ -180,11 +184,11 @@ Flint learns while it plays. When something on screen doesn't match what its rul
 - September 2027, many worlds: a physics sandbox and one more kind of world, and a language interface.
 - December 2027, Flint 1.0: the whole architecture, across several worlds.
 
-The [roadmap](docs/roadmap.md) says what "done" means for each step.
+The [roadmap](https://github.com/spanflux/flintam/blob/main/docs/roadmap.md) says what "done" means for each step.
 
 ## Take part
 
-The easiest way in is to give Flint a new game to learn, especially one it can't learn yet: see [Add a game](docs/add-a-game.md). To let Flint try a new kind of system, see [Add an adapter](docs/add-an-adapter.md). [Contributing](CONTRIBUTING.md) covers setting up, the rules every change follows, and good first issues. [Ways to help](docs/ways-to-help.md) lists paths that need no code, and larger open work anyone can pick up. [Safety](SAFETY.md) says how Flint stays inside the worlds it is given.
+The easiest way in is to give Flint a new game to learn, especially one it can't learn yet: see [Add a game](https://github.com/spanflux/flintam/blob/main/docs/add-a-game.md). To let Flint try a new kind of system, see [Add an adapter](https://github.com/spanflux/flintam/blob/main/docs/add-an-adapter.md). [Contributing](https://github.com/spanflux/flintam/blob/main/CONTRIBUTING.md) covers setting up, the rules every change follows, and good first issues. [Ways to help](https://github.com/spanflux/flintam/blob/main/docs/ways-to-help.md) lists paths that need no code, and larger open work anyone can pick up. [Safety](https://github.com/spanflux/flintam/blob/main/SAFETY.md) says how Flint stays inside the worlds it is given.
 
 ## Why I'm building Flint
 
@@ -196,5 +200,5 @@ Roman Pelevin, Spanflux
 
 ## License
 
-Flint is open source under the [Apache 2.0 license](LICENSE), by Spanflux LLC.
+Flint is open source under the [Apache 2.0 license](https://github.com/spanflux/flintam/blob/main/LICENSE), by Spanflux LLC.
 

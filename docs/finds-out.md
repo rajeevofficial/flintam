@@ -195,11 +195,11 @@ All of these except `learn` look for `flint.toml` in the current folder; `--conf
 
 ## Your own service
 
-To use Flint in your own project, install it from the repository, with pip or as a uv tool:
+To use Flint in your own project, install it with pip or as a uv tool:
 
 ```bash
-pip install git+https://github.com/spanflux/flintam
-uv tool install git+https://github.com/spanflux/flintam
+pip install flint-am
+uv tool install flint-am
 ```
 
 Either one puts the `flint` command on your path, so the commands below run as `flint ...` from your project's folder.
