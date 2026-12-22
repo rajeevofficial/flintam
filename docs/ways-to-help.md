@@ -4,6 +4,7 @@ You don't have to write Python to help FlintAM. Most of what moves it forward is
 
 ## Without writing code
 
+- [Name an app](https://github.com/spanflux/flintam/issues/new?template=name-an-app.yml) you'd like Flint to learn next, or add a 👍 to one already named. [Apps Flint has learned](learned-apps.md) shows what came of the others.
 - Play the games Flint invented, at [flintam.com/play](https://flintam.com/play/), and tell us which ones are fun, which are dull, and why. Post it in Discussions. Automatic checks say an invention is playable; only people can say it's good.
 - Design a game on paper that you think Flint can't learn, and describe its rules in an issue. Someone can turn it into a game file; you get the credit.
 - Point Flint at an API you know, with `flint learn` on a local or staging copy, and tell us whether its rules file matches what you know about the system. Rules it got wrong are the most useful reports we get.

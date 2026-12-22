@@ -293,6 +293,6 @@ They run Flint on your machine, with no key and no cost.
 - The rule language adds and subtracts, and nothing more. A price times a discount can't be written yet.
 - Conditions reach one step through a reference (`o.product.stock`), not further, and rules don't search for a record by value. A service that needs that can link the record with a reference field.
 - Reading records back costs calls. Every call is followed by reads of the records it touched, and those count against the budget.
-- The sample services are small: 4 record types and 7 or 8 calls each. Flint has since learned six open-source apps (Gitea, Vikunja, Kimai, Redmine, listmonk and Directus) and found two bugs we reported ([Gitea](https://github.com/go-gitea/gitea/issues/41012), [listmonk](https://github.com/knadh/listmonk/issues/3440)). How completely it learns services that large is still to be measured.
+- The sample services are small: 4 record types and 7 or 8 calls each. Flint has since learned six real apps (Gitea, Vikunja, Kimai, Redmine, listmonk and Directus) and found two bugs we reported ([Gitea](https://github.com/go-gitea/gitea/issues/41012), [listmonk](https://github.com/knadh/listmonk/issues/3440)). How completely it learns services that large is still to be measured.
 
 The [software benchmark](results.md#software-benchmark) measures how many calls Flint needs to find planted bugs, next to a fuzzer and a coding agent.
