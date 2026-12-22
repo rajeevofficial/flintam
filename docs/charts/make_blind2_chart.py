@@ -1,5 +1,5 @@
 """Draws docs/charts/blind2.svg from evidence/blind2/results.json: on each of the
-ten blind-test games, how many of 5 seeds Flint (starting blank) and the
+ten blind-test games, how many of 5 seeds FlintAM (starting blank) and the
 explorer learned. Run: uv run python docs/charts/make_blind2_chart.py"""
 from pathlib import Path
 
@@ -24,10 +24,10 @@ def svg(rows) -> str:
     h = top + len(rows) * (2 * bar + gap) + 34 + 14
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
            f'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" '
-           f'aria-label="Seeds learned out of 5 on each blind-test game, Flint and the explorer">',
+           f'aria-label="Seeds learned out of 5 on each blind-test game, FlintAM and the explorer">',
            f'<rect width="{w}" height="{h}" rx="10" fill="#ffffff"/>',
-           f'<text x="16" y="26" font-size="14" font-weight="600" fill="{INK}">Games Flint had never seen: seeds learned, of 5</text>',
-           f'<rect x="16" y="38" width="10" height="10" rx="2" fill="{FLINT}"/><text x="31" y="47" font-size="11" fill="{INK}">Flint, starting blank</text>',
+           f'<text x="16" y="26" font-size="14" font-weight="600" fill="{INK}">Games FlintAM had never seen: seeds learned, of 5</text>',
+           f'<rect x="16" y="38" width="10" height="10" rx="2" fill="{FLINT}"/><text x="31" y="47" font-size="11" fill="{INK}">FlintAM, starting blank</text>',
            f'<rect x="150" y="38" width="10" height="10" rx="2" fill="{EXPLORER}"/><text x="165" y="47" font-size="11" fill="{INK}">Explorer (trial and memory)</text>']
     bottom = top + len(rows) * (2 * bar + gap)
     for k in range(6):

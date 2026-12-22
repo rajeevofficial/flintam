@@ -1,5 +1,5 @@
 name: Something went wrong
-description: A command failed, printed something wrong, or Flint learned something it shouldn't have.
+description: A command failed, printed something wrong, or FlintAM learned something it shouldn't have.
 labels: [bug]
 body:
   - type: textarea

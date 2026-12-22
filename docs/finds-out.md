@@ -1,10 +1,10 @@
-# Flint finds out
+# FlintAM finds out
 
 Give FlintAM anything it can try. It learns the rules, and shows you what a change would do before you make it.
 
-This is the same mind that learns grid games, pointed at a running system instead of a game. Flint tries the system in a sandbox, learns its rules, and writes them to a file you can read, `behaviour.flint`, with the experiments behind every rule. Then it imagines: it rewrites its own rules one change at a time to invent tests, and it runs a change you have in mind forward in its model, so you see what else would change before you touch the code. Finding out how the system behaves is the foundation; imagining what a change would do is what you build on it.
+This is the same mind that learns grid games, pointed at a running system instead of a game. FlintAM tries the system in a sandbox, learns its rules, and writes them to a file you can read, `behaviour.flint`, with the experiments behind every rule. Then it imagines: it rewrites its own rules one change at a time to invent tests, and it runs a change you have in mind forward in its model, so you see what else would change before you touch the code. Finding out how the system behaves is the foundation; imagining what a change would do is what you build on it.
 
-Today Flint tries services and APIs over HTTP. Spreadsheets and simulations come next (see the [roadmap](roadmap.md)). For developers, the short version is: when your agent would guess, Flint finds out.
+Today FlintAM tries services and APIs over HTTP. Spreadsheets and simulations come next (see the [roadmap](roadmap.md)). For developers, the short version is: when your agent would guess, FlintAM finds out.
 
 ## The first five minutes
 
@@ -20,13 +20,13 @@ uv run python src/flint/bench/services/shop/app.py --port 8000
 shop listening on http://127.0.0.1:8000
 ```
 
-In another terminal, let Flint learn it. The folder [docs/examples/shop/](examples/shop/) holds the two files Flint needs: `flint.toml`, which says where the shop is and how to call it, and `schema.flint`, which lists its records and calls, with no rules. This takes under a minute:
+In another terminal, let FlintAM learn it. The folder [docs/examples/shop/](examples/shop/) holds the two files FlintAM needs: `flint.toml`, which says where the shop is and how to call it, and `schema.flint`, which lists its records and calls, with no rules. This takes under a minute:
 
 ```bash
 uv run flint learn docs/examples/shop
 ```
 
-Flint thinks out loud. Each line is a guess, a call, and whether the answer surprised it:
+FlintAM thinks out loud. Each line is a guess, a call, and whether the answer surprised it:
 
 ```
 Not signed in: memory stays on this machine.
@@ -72,7 +72,7 @@ call refund(order o) as user u
       -- seen in tries 11, 25, 26, 49, 51, 70, 76, 99, 152, 153, 190, 191 (12 calls). Rerun: flint replay 11
 ```
 
-Read it from the top: staff can refund a paid order, which puts its items back in stock; staff get 409 on any other order, except a cancelled one, where the shop crashes; everyone else gets 403. Ask Flint why the crash happens:
+Read it from the top: staff can refund a paid order, which puts its items back in stock; staff get 409 on any other order, except a cancelled one, where the shop crashes; everyone else gets 403. Ask FlintAM why the crash happens:
 
 ```bash
 cd docs/examples/shop
@@ -103,17 +103,17 @@ With this change, in the model (nothing was sent to the system):
                 e.g. cancel(o=3) as user#1
 ```
 
-That ran in Flint's learned model, not against the shop. When you're done, stop the shop with Ctrl-C.
+That ran in FlintAM's learned model, not against the shop. When you're done, stop the shop with Ctrl-C.
 
-## How Flint learns a system
+## How FlintAM learns a system
 
-A system, to Flint, is a world of records. The shop has users, products, coupons and orders, each with a few fields. A call, such as `cancel(order#3) as user#1`, is Flint's action, the way a key press is in a game. Every try starts from a reset, so every try starts from the same records.
+A system, to FlintAM, is a world of records. The shop has users, products, coupons and orders, each with a few fields. A call, such as `cancel(order#3) as user#1`, is FlintAM's action, the way a key press is in a game. Every try starts from a reset, so every try starts from the same records.
 
-Before each call Flint predicts the answer with the rules it has. When the answer differs, it is surprised, and it proposes rules around what changed: the status code, the fields that moved, the records created. It keeps the set of rules that explains everything it has seen, preferring fewer and simpler conditions, and relearns over the whole try at the end of each one. This is the method it uses on games, written for records.
+Before each call FlintAM predicts the answer with the rules it has. When the answer differs, it is surprised, and it proposes rules around what changed: the status code, the fields that moved, the records created. It keeps the set of rules that explains everything it has seen, preferring fewer and simpler conditions, and relearns over the whole try at the end of each one. This is the method it uses on games, written for records.
 
 Then it chooses its next experiment on purpose. It aims at calls it hasn't tried, at the edges of its conditions (`qty = p.stock`, then one more), and at states where two equally good sets of rules disagree, and it plans the calls that get there in its own model.
 
-When its rules settle, Flint imagines. It rewrites each learned case one change at a time (widen a set, drop a test, move a boundary by one, change the code or an effect), finds a state where the rewrite would answer differently, and makes that call for real. If the system agrees with the learned rule, the sequence is kept as an invented test that pins the rule down. If it agrees with the rewrite, that's a surprise, and Flint learns again. With `expect` lines, it also searches its model for calls that would break each one, and runs the shortest it finds.
+When its rules settle, FlintAM imagines. It rewrites each learned case one change at a time (widen a set, drop a test, move a boundary by one, change the code or an effect), finds a state where the rewrite would answer differently, and makes that call for real. If the system agrees with the learned rule, the sequence is kept as an invented test that pins the rule down. If it agrees with the rewrite, that's a surprise, and FlintAM learns again. With `expect` lines, it also searches its model for calls that would break each one, and runs the shortest it finds.
 
 Everything is seeded and budgeted by calls, so the same seed against the same system gives the same rules file.
 
@@ -124,7 +124,7 @@ Everything is seeded and budgeted by calls, so the same seed against the same sy
 - `behaviour.flint`: the rules, for people and agents to read and to keep in the repository. Under every case, a comment says which tries it was seen in, how many calls, and the command that reruns one. At the end come the surprises and the number of invented tests.
 - `behaviour.evidence.jsonl`: one line per try, invented tests included, with the calls, the answers and the records read back. This is what makes every rule rerunnable.
 
-The rules are written in the records dialect of Flint's [rule language](rule-language.md#the-records-dialect), so `what-if` and `diff` can read them back, and you can edit a copy by hand. The header names the seed; the date is left out unless you pass `--date`, so a rerun gives the same file byte for byte.
+The rules are written in the records dialect of FlintAM's [rule language](rule-language.md#the-records-dialect), so `what-if` and `diff` can read them back, and you can edit a copy by hand. The header names the seed; the date is left out unless you pass `--date`, so a rerun gives the same file byte for byte.
 
 Surprises come in three kinds:
 
@@ -138,7 +138,7 @@ Exceptions are often the most interesting thing in the file, because no error co
 
 `flint learn <folder>` experiments on the system and writes the rules file and the evidence. The folder holds `flint.toml` (or name the file itself). Options: `--seed`, `--max-calls` (the call budget, reads included, default 1,000), `--date`, and `--allow-host` (see [the sandbox](#the-sandbox)). `--fresh` starts from nothing (below); `--local`, `--private` and `--mind` are in [Memory and the FlintAM mind](hosted-mind.md). A name instead of a folder still means a game: `flint learn balloons` works as before.
 
-Flint remembers. The evidence file is its memory of the system: every try, with what it read back after each call. Run `flint learn` again on the same folder and Flint recalls what it learned, replays the fewest remembered tries that cover every rule to see whether the system still behaves the same, relearns only the calls that changed, and spends the rest of the budget on what it hasn't found out yet. It prints a `Memory:` line saying how many calls it recalled, what it checked and what changed. Its summary line then counts the tries it remembers, but only the calls it made this time, so a second run can show fewer calls than tries. `--fresh` starts from nothing. A changed schema (other records, fields or calls) also starts fresh.
+FlintAM remembers. The evidence file is its memory of the system: every try, with what it read back after each call. Run `flint learn` again on the same folder and FlintAM recalls what it learned, replays the fewest remembered tries that cover every rule to see whether the system still behaves the same, relearns only the calls that changed, and spends the rest of the budget on what it hasn't found out yet. It prints a `Memory:` line saying how many calls it recalled, what it checked and what changed. Its summary line then counts the tries it remembers, but only the calls it made this time, so a second run can show fewer calls than tries. `--fresh` starts from nothing. A changed schema (other records, fields or calls) also starts fresh.
 
 `flint replay <try>` resets the system, makes the try's calls again, and shows call by call whether each answer matches:
 
@@ -203,7 +203,7 @@ All of these except `learn` look for `flint.toml` in the current folder; `--conf
 
 ## Your own service
 
-To use Flint in your own project, install it with pip or as a uv tool:
+To use FlintAM in your own project, install it with pip or as a uv tool:
 
 ```bash
 pip install flint-am
@@ -212,7 +212,7 @@ uv tool install flint-am
 
 Either one puts the `flint` command on your path, so the commands below run as `flint ...` from your project's folder.
 
-Start your service on a test machine and give Flint its address and a reset:
+Start your service on a test machine and give FlintAM its address and a reset:
 
 ```bash
 flint learn http://localhost:8000 --spec src/flint/bench/services/shop/openapi.json --reset "POST /__reset"
@@ -225,7 +225,7 @@ Wrote flint-shop/flint.toml and schema.flint; edit them to change what Flint tri
 Learned 24 cases for 8 calls from 921 calls in 189 tries.
 ```
 
-Without `--spec`, Flint looks for the description at the usual paths (`/openapi.json`, `/swagger.json`, `/v3/api-docs` and others). If your service doesn't serve one, save it as JSON and pass it with `--spec`, as here; YAML works too when PyYAML is installed. The reset is a call, a method and a path (`"POST /__reset"`), or else a command Flint runs as written. A service that needs a login takes `--token-env SHOP_TOKEN`, the name of an environment variable holding a token. The next time, `flint learn flint-shop` starts from the files Flint wrote.
+Without `--spec`, FlintAM looks for the description at the usual paths (`/openapi.json`, `/swagger.json`, `/v3/api-docs` and others). If your service doesn't serve one, save it as JSON and pass it with `--spec`, as here; YAML works too when PyYAML is installed. The reset is a call, a method and a path (`"POST /__reset"`), or else a command FlintAM runs as written. A service that needs a login takes `--token-env SHOP_TOKEN`, the name of an environment variable holding a token. The next time, `flint learn flint-shop` starts from the files FlintAM wrote.
 
 To draft the files without learning, use `flint init service openapi.json --name shop`.
 
@@ -246,8 +246,8 @@ flint learn .
 
 `flint.toml` says:
 
-- `[service]`: the `name`, the `base` address, the `reset` (a call such as `"POST /__reset"`, or a local command such as `"cmd: docker compose exec api python seed.py"`; it is yours, and Flint runs it as written), and `allow`, the calls Flint may make, as method and path patterns (`"GET /*"`, `"POST /orders/*/pay"`). A `*` inside a path matches one segment, `**` any number of segments, and a `*` at the end the rest of the path. Every call, read and list in the file must match `allow`, or Flint stops before sending anything and names the ones that don't.
-- `[identity]`: how a call names its caller. Either a `header` that carries the user's id, or `tokens`, which map a user id to the name of an environment variable holding that user's token, such as `tokens = { 1 = "SHOP_TOKEN_ALICE" }`. Flint reads the token from the environment and sends it as a bearer token (`scheme` changes the word), or in the header `token_header` names (`token_header = "X-Redmine-API-Key"`).
+- `[service]`: the `name`, the `base` address, the `reset` (a call such as `"POST /__reset"`, or a local command such as `"cmd: docker compose exec api python seed.py"`; it is yours, and FlintAM runs it as written), and `allow`, the calls FlintAM may make, as method and path patterns (`"GET /*"`, `"POST /orders/*/pay"`). A `*` inside a path matches one segment, `**` any number of segments, and a `*` at the end the rest of the path. Every call, read and list in the file must match `allow`, or FlintAM stops before sending anything and names the ones that don't.
+- `[identity]`: how a call names its caller. Either a `header` that carries the user's id, or `tokens`, which map a user id to the name of an environment variable holding that user's token, such as `tokens = { 1 = "SHOP_TOKEN_ALICE" }`. FlintAM reads the token from the environment and sends it as a bearer token (`scheme` changes the word), or in the header `token_header` names (`token_header = "X-Redmine-API-Key"`).
 - `[records.<type>]`: how to `read` one record and `list` them all, for each record type.
 - `[calls.<name>]`: the `request` for each call, the `body` fields and which argument fills each, and `creates` when the call makes a new record.
 
@@ -255,13 +255,13 @@ flint learn .
 
 ## The sandbox
 
-Flint makes real calls, and calls change data. These limits are built into the tool, not left to advice:
+FlintAM makes real calls, and calls change data. These limits are built into the tool, not left to advice:
 
-- Flint only experiments on local or test hosts: `localhost`, `127.0.0.1`, `::1`, names ending in `.localhost` or `.test`, and names with a test label (`staging`, `dev`, `test`, `qa`, `sandbox` or `preview`) before the last two labels, as in `api.staging.example.com`. Only `http` and `https` addresses are used, and redirects are never followed.
-- Any other host is refused. To use one anyway, name it on the command line with `--allow-host NAME`; Flint prints a warning and waits for you to type `yes`. It can't be set in `flint.toml`, so it never happens by accident in CI.
-- Flint needs a reset. Without one in `flint.toml`, `learn` refuses to start. The reset is yours: Flint runs it as written before every try, so a `cmd:` reset runs that command on your machine.
+- FlintAM only experiments on local or test hosts: `localhost`, `127.0.0.1`, `::1`, names ending in `.localhost` or `.test`, and names with a test label (`staging`, `dev`, `test`, `qa`, `sandbox` or `preview`) before the last two labels, as in `api.staging.example.com`. Only `http` and `https` addresses are used, and redirects are never followed.
+- Any other host is refused. To use one anyway, name it on the command line with `--allow-host NAME`; FlintAM prints a warning and waits for you to type `yes`. It can't be set in `flint.toml`, so it never happens by accident in CI.
+- FlintAM needs a reset. Without one in `flint.toml`, `learn` refuses to start. The reset is yours: FlintAM runs it as written before every try, so a `cmd:` reset runs that command on your machine.
 - Only calls that match `allow` are sent. `DELETE` is never sent unless a pattern names it. Values in a path are percent-encoded, so a value can't add segments, and a path with a `.` or `..` segment is never sent.
-- Each run has a call budget, 1,000 calls and reads by default (`--max-calls`). When it runs out, the try is kept as far as it went, the rules file is still written, and Flint says the budget ran out.
+- Each run has a call budget, 1,000 calls and reads by default (`--max-calls`). When it runs out, the try is kept as far as it went, the rules file is still written, and FlintAM says the budget ran out.
 - Tokens come from environment variables and are never written to `behaviour.flint`, the evidence, or the output.
 
 ## For coding agents
@@ -284,15 +284,15 @@ The plugin starts `flint mcp`, which gives the agent five tools: learn, rules, w
 
 Any other agent that speaks MCP can start the server with `flint mcp`. For a Codex project without the plugin, `flint init codex` writes the guidance into `AGENTS.md` and adds the server to `.codex/config.toml`.
 
-They run Flint on your machine, with no key and no cost.
+They run FlintAM on your machine, with no key and no cost.
 
 ## Limits
 
-- A rule can be wrong until a surprise shows it. Flint keeps the rules that best explain the calls it made, and a state it never reached can still behave differently. The tries listed under each case say how much stands behind it.
-- Flint learns rules of state, not of time. Timeouts, schedules, concurrency and anything that needs a clock are outside it.
+- A rule can be wrong until a surprise shows it. FlintAM keeps the rules that best explain the calls it made, and a state it never reached can still behave differently. The tries listed under each case say how much stands behind it.
+- FlintAM learns rules of state, not of time. Timeouts, schedules, concurrency and anything that needs a clock are outside it.
 - The rule language adds and subtracts, and nothing more. A price times a discount can't be written yet.
 - Conditions reach one step through a reference (`o.product.stock`), not further, and rules don't search for a record by value. A service that needs that can link the record with a reference field.
 - Reading records back costs calls. Every call is followed by reads of the records it touched, and those count against the budget.
-- The sample services are small: 4 record types and 7 or 8 calls each. Flint has since learned six real apps (Gitea, Vikunja, Kimai, Redmine, listmonk and Directus) and found two bugs we reported ([Gitea](https://github.com/go-gitea/gitea/issues/41012), [listmonk](https://github.com/knadh/listmonk/issues/3440)). How completely it learns services that large is still to be measured.
+- The sample services are small: 4 record types and 7 or 8 calls each. FlintAM has since learned six real apps (Gitea, Vikunja, Kimai, Redmine, listmonk and Directus) and found two bugs we reported ([Gitea](https://github.com/go-gitea/gitea/issues/41012), [listmonk](https://github.com/knadh/listmonk/issues/3440)). How completely it learns services that large is still to be measured.
 
-The [software benchmark](results.md#software-benchmark) measures how many calls Flint needs to find planted bugs, next to a fuzzer and a coding agent.
+The [software benchmark](results.md#software-benchmark) measures how many calls FlintAM needs to find planted bugs, next to a fuzzer and a coding agent.

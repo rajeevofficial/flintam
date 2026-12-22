@@ -1,5 +1,5 @@
 name: An improvement
-description: A change to how Flint learns, invents, or how the tool works.
+description: A change to how FlintAM learns, invents, or how the tool works.
 labels: [enhancement]
 body:
   - type: textarea
@@ -9,4 +9,4 @@ body:
   - type: textarea
     attributes:
       label: How we'd know it helped
-      description: For changes to what Flint learns, which games or services and which numbers.
+      description: For changes to what FlintAM learns, which games or services and which numbers.

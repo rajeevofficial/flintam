@@ -1,12 +1,12 @@
 name: Name an app
-description: Which app should Flint learn next? We pick from the most wanted and publish what it finds.
+description: Which app should FlintAM learn next? We pick from the most wanted and publish what it finds.
 title: "Name an app: "
 labels: [name-an-app]
 body:
   - type: markdown
     attributes:
       value: |
-        If we pick your app, Flint learns how its API really behaves and we publish the rules it found, like these for [Gitea](https://flintam.com/learned/gitea/) and [listmonk](https://flintam.com/learned/listmonk/).
+        If we pick your app, FlintAM learns how its API really behaves and we publish the rules it found, like these for [Gitea](https://flintam.com/learned/gitea/) and [listmonk](https://flintam.com/learned/listmonk/).
 
         **Already named?** Add a 👍 to it in [the wish list](https://github.com/spanflux/flintam/issues?q=is%3Aissue+is%3Aopen+label%3Aname-an-app+sort%3Areactions-%2B1-desc) instead. The most wanted go first. [Already learned](https://github.com/spanflux/flintam/blob/main/docs/learned-apps.md): Gitea, listmonk, Vikunja, Kimai, Redmine and Directus.
 
@@ -23,4 +23,4 @@ body:
       description: A part of its API that surprises you, or a rule nobody wrote down.
   - type: markdown
     attributes:
-      value: We'll credit your GitHub name unless you ask us not to. If Flint finds a bug, the app's maintainers hear first.
+      value: We'll credit your GitHub name unless you ask us not to. If FlintAM finds a bug, the app's maintainers hear first.

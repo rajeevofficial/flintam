@@ -1,6 +1,6 @@
 # The grid world and its rule language
 
-FlintAM learns in a world of small grid games. Every game is written in a short rule language, and that is the same language Flint uses to hold what it learns. A rule Flint learns and a rule in a game are the same kind of thing. That makes two things possible: we can compare what Flint learned with the true rules, and when Flint rewrites a rule to invent a new game, the result runs straight away.
+FlintAM learns in a world of small grid games. Every game is written in a short rule language, and that is the same language FlintAM uses to hold what it learns. A rule FlintAM learns and a rule in a game are the same kind of thing. That makes two things possible: we can compare what FlintAM learned with the true rules, and when FlintAM rewrites a rule to invent a new game, the result runs straight away.
 
 This page describes the world, the rule language and the interface an agent plays through.
 
@@ -126,7 +126,7 @@ After each turn the engine checks the lose conditions first (any one loses), the
 
 ## Hidden-code games
 
-Some games are written as plain Python instead of in the rule language. Their rules use things the language cannot say, such as a portal that moves the player across the board. They measure how far Flint's way of holding rules reaches. Everything that matters in them is still visible on screen. See `src/flint/games/code/`.
+Some games are written as plain Python instead of in the rule language. Their rules use things the language cannot say, such as a portal that moves the player across the board. They measure how far FlintAM's way of holding rules reaches. Everything that matters in them is still visible on screen. See `src/flint/games/code/`.
 
 ## Playing through the interface
 
@@ -147,7 +147,7 @@ frame, status = env.step("up")     # playing, level_won, game_won, lost, out_of_
 
 ## The records dialect
 
-The same file format has a second dialect, for worlds made of records instead of grids: services and APIs today, spreadsheets and simulations later. It is the language of `behaviour.flint`, the rules file [Flint finds out](finds-out.md) writes, and of the `schema.flint` file you give it. Flint learns in it, you read it, and `flint what-if` takes changes written in it.
+The same file format has a second dialect, for worlds made of records instead of grids: services and APIs today, spreadsheets and simulations later. It is the language of `behaviour.flint`, the rules file [FlintAM finds out](finds-out.md) writes, and of the `schema.flint` file you give it. FlintAM learns in it, you read it, and `flint what-if` takes changes written in it.
 
 ```
 -- lines starting with two dashes are comments
@@ -182,7 +182,7 @@ expect product.stock >= 0
 - **Calls.** `call NAME(ARG, ...) as user u`. An argument is a record of some type that exists now (`order o`), a value (`int qty`, `bool active`), or one of a set of words (`{low, high} level`).
 - **Cases.** A call holds `case CONDITION -> OUTCOME` lines and ends with `else -> OUTCOME`. The first case whose condition holds decides. A condition is tests joined by `and`: a path compared with a value, another path or a set (`=`, `!=`, `<`, `<=`, `>`, `>=`, `in {..}`), or `is none` and `is not none`. A path is an argument (`qty`, `u`), a field of one (`o.status`), or one step through a reference (`o.product.stock`), never more.
 - **Outcomes.** A status code, then effects separated by commas: `PATH = VALUE` (a value, another path, or `none`), `PATH += VALUE` and `PATH -= VALUE`, `new TYPE(field=VALUE, ...)` (at most one per outcome), and `delete ARG`.
-- **Expect lines.** `expect TYPE.FIELD OP VALUE`, or several tests over one record type joined by `and`, say what should hold for every record of that type in every state. You write them; Flint never learns them, but it looks for calls that break them.
+- **Expect lines.** `expect TYPE.FIELD OP VALUE`, or several tests over one record type joined by `and`, say what should hold for every record of that type in every state. You write them; FlintAM never learns them, but it looks for calls that break them.
 
 There is no arithmetic beyond `+=` and `-=`, no searching for a record by its values, and no loops. A schema file is the same text with no cases: the records, the `call` lines, and the `expect` lines.
 

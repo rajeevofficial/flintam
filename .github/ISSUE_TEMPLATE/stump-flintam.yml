@@ -1,0 +1,30 @@
+name: Stump FlintAM
+description: Send a game or an API that FlintAM can't learn, or just the idea for one.
+title: "Stump FlintAM: "
+labels: [stump-flintam]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Stump FlintAM and you go in [Who stumped FlintAM](https://github.com/spanflux/flintam/blob/main/docs/stumped.md), with your name, your game and what FlintAM missed.
+
+        **A game stumps FlintAM** when every level can be won and FlintAM fails to learn it on at least 3 of 5 runs. **An API stumps FlintAM** when it writes a wrong rule, or misses one you can show us.
+
+        **Try it first** if you like. Copy [this small game](https://github.com/spanflux/flintam/blob/main/docs/examples/stepping-stones.flint), change its rules, and run these with [uv](https://docs.astral.sh/uv/) installed. A hard game can take several minutes a run.
+
+        ```bash
+        uvx --from flint-am flint check your-game.flint
+        for s in 0 1 2 3 4; do uvx --from flint-am flint learn your-game.flint --seed $s; done
+        ```
+  - type: textarea
+    attributes:
+      label: Your game, API or idea
+      description: A link to your own repository or gist. If it's only an idea, describe the rules in a few sentences.
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: What did FlintAM miss?
+      description: Paste what it printed and tell us the real rule. If you haven't run it, say what you think it will miss.
+  - type: markdown
+    attributes:
+      value: We run every game sent here, and any API that runs in Docker, and answer with what FlintAM did. We build some of the ideas. We'll credit your GitHub name unless you ask us not to.

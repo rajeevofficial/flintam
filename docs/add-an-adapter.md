@@ -1,6 +1,6 @@
 # Add an adapter
 
-An adapter is how FlintAM reaches a system it can try. Flint learns every world of records through the same small interface: it can reset the system, make a call, read a record back, and list the records of a type. Services and APIs come with the HTTP adapter (see [Flint finds out](finds-out.md)). Spreadsheets and simulations (March 2027) are next, through the same interface. If you have another kind of system Flint could try, an adapter is the way in.
+An adapter is how FlintAM reaches a system it can try. FlintAM learns every world of records through the same small interface: it can reset the system, make a call, read a record back, and list the records of a type. Services and APIs come with the HTTP adapter (see [FlintAM finds out](finds-out.md)). Spreadsheets and simulations (March 2027) are next, through the same interface. If you have another kind of system FlintAM could try, an adapter is the way in.
 
 ## The interface
 
@@ -22,17 +22,17 @@ class Adapter(Protocol):
 ```
 
 - `schema` is the system's records and calls, written in the [records dialect](rule-language.md#the-records-dialect) with no cases and read with `parse_schema`.
-- `reset()` puts the system back to the same starting records, with the same ids and values, every time. Flint starts every try with it, so the same seed gives the same rules.
+- `reset()` puts the system back to the same starting records, with the same ids and values, every time. FlintAM starts every try with it, so the same seed gives the same rules.
 - `call(c)` makes one call. `c.name` is the call, `c.args` the arguments as `(name, value)` pairs (a record argument is its id), and `c.caller` the id of the user making it. It returns an `Outcome`: a result code, the body if there is one, and `created=(type, id)` when the call made a new record. A record that doesn't exist is an answer like any other (404), not an error.
 - `read(ref)` returns the fields of one record, `ref` being `(type, id)`, or `None` if it doesn't exist. A reference field holds the id it points to, or `None`.
 - `list(type)` returns the ids of every record of a type.
 - `calls_made` counts every call, read and list, which is what the call budget counts. `resets` counts resets.
 
-That is all Flint knows about a system. It never reads its code.
+That is all FlintAM knows about a system. It never reads its code.
 
 ## The smallest adapter
 
-`MemoryAdapter` in `src/flint/adapters/memory.py` is the smallest one: it runs a world written in the rule language, in memory. The tests use it to give Flint a system whose true rules are known.
+`MemoryAdapter` in `src/flint/adapters/memory.py` is the smallest one: it runs a world written in the rule language, in memory. The tests use it to give FlintAM a system whose true rules are known.
 
 Here is an adapter written from scratch, for a door that locks, kept in a plain Python object:
 
@@ -105,7 +105,7 @@ print(format_world(result.world))
 print(f"{result.calls} calls in {len(result.tries)} tries")
 ```
 
-It prints the rules Flint learned, which are the door's real rules:
+It prints the rules FlintAM learned, which are the door's real rules:
 
 ```
 call close(door d) as user u

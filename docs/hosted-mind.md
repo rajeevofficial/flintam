@@ -1,8 +1,8 @@
 # The FlintAM mind on FlintAM Cloud
 
-Flint remembers each system it learns: the next `flint learn` starts from what it found last time, checks that it still holds, and learns only what changed. That memory lives in two files next to your `flint.toml`, `behaviour.flint` and `behaviour.evidence.jsonl`, and it works with no account at all.
+FlintAM remembers each system it learns: the next `flint learn` starts from what it found last time, checks that it still holds, and learns only what changed. That memory lives in two files next to your `flint.toml`, `behaviour.flint` and `behaviour.evidence.jsonl`, and it works with no account at all.
 
-The FlintAM mind keeps that memory for you between machines and CI runs, and holds a shared library of rule shapes that Flint learned on many systems. It runs on FlintAM Cloud, free to sign up.
+The FlintAM mind keeps that memory for you between machines and CI runs, and holds a shared library of rule shapes that FlintAM learned on many systems. It runs on FlintAM Cloud, free to sign up.
 
 The engine and every experiment stay on your machine. The hosted mind never calls your system: only `flint learn` on your machine does, inside the same sandbox as always (local or staging hosts, the allowed calls, the call budget, your reset). Nothing pulled from the hosted mind can change that sandbox.
 
@@ -22,9 +22,9 @@ Signed in, `flint learn` does two more things:
 - Before the run, it takes this system's memory from the hosted mind if it is newer than the copy this folder last synced. If this folder changed since then too, it keeps the local memory and says so.
 - After the run, it saves the new memory as the next version.
 
-`flint learn --local` keeps one run on this machine. Signed out or offline, Flint says so in one line and works as before.
+`flint learn --local` keeps one run on this machine. Signed out or offline, FlintAM says so in one line and works as before.
 
-What is stored: the two files above. The evidence file holds the calls Flint made, the status codes, and the field values it read back, so it can include data from your staging system. It is stored for your account only. Other accounts can't read it.
+What is stored: the two files above. The evidence file holds the calls FlintAM made, the status codes, and the field values it read back, so it can include data from your staging system. It is stored for your account only. Other accounts can't read it.
 
 `flint forget` deletes every hosted memory of a system. The files in your folder stay.
 
@@ -42,7 +42,7 @@ A rule shape is one learned case with every name and value taken out: which kind
 
 Signed in, `flint learn` shares the shapes of what it learned after each run and says how many. A shape holds no names or values. To keep them, run with `--private`, or set `private = true` under `[mind]` in `flint.toml`; a CI token never shares. `flint share` prints every shape it would send and asks first. The hosted mind keeps a note of which system shared a shape, so it can count systems, and a shared shape can't be taken back. A shape joins the library only once 10 systems from 5 accounts have it, counting accounts at least a week old with a confirmed email; the hosted mind counts that itself.
 
-With a library, `flint learn` tries experiments fitted from those shapes first. They are guesses, never beliefs: a rule is kept only when your system's answers show it. In our tests a library from two services let Flint learn the third more completely (its best score on [the question test](results.md#the-question-test) was higher in 8 of 9 runs), though not reliably with fewer calls.
+With a library, `flint learn` tries experiments fitted from those shapes first. They are guesses, never beliefs: a rule is kept only when your system's answers show it. In our tests a library from two services let FlintAM learn the third more completely (its best score on [the question test](results.md#the-question-test) was higher in 8 of 9 runs), though not reliably with fewer calls.
 
 ## Mind versions
 

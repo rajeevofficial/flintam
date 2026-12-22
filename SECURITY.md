@@ -6,4 +6,4 @@ Tell us what you found, how to reproduce it, and what it affects (the `flint` to
 
 Fixes go into the newest release, 0.1.x for now.
 
-A way Flint could act outside the worlds it is given is a safety problem as well as a security one; [SAFETY.md](SAFETY.md) says how Flint is kept inside them.
+A way FlintAM could act outside the worlds it is given is a safety problem as well as a security one; [SAFETY.md](SAFETY.md) says how FlintAM is kept inside them.

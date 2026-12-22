@@ -15,7 +15,7 @@ def test_the_page_is_up_to_date():
 
 def test_baselines_rank_as_published():
     found = rows(ROOT / "scoreboard", ROOT)
-    assert [r.name for r in found][:2] == ["Flint, blank", "Flint, library"]
+    assert [r.name for r in found][:2] == ["FlintAM, blank", "FlintAM, library"]
     blank = found[0]
     assert (blank.learned, blank.outside) == (32, 16)  # as in docs/results.md
     assert next(r for r in found if r.name.startswith("Explorer")).learned == 11

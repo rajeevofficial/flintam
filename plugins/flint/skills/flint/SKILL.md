@@ -1,11 +1,11 @@
 ---
 name: flint
-description: Use when code calls a service that has a behaviour.flint file, when a call to such a service behaves unexpectedly, or before changing a rule of the service. Flint learns a service's rules by trying it in a sandbox.
+description: Use when code calls a service that has a behaviour.flint file, when a call to such a service behaves unexpectedly, or before changing a rule of the service. FlintAM learns a service's rules by trying it in a sandbox.
 ---
 
-# Flint
+# FlintAM
 
-Flint tries a service in a sandbox, learns its rules, and writes them to `behaviour.flint`. Every rule comes with the experiments behind it.
+FlintAM tries a service in a sandbox, learns its rules, and writes them to `behaviour.flint`. Every rule comes with the experiments behind it.
 
 ## What to do
 
@@ -18,16 +18,16 @@ Flint tries a service in a sandbox, learns its rules, and writes them to `behavi
 
 - Never run `flint learn` against a host the user has not named. Ask first.
 - Never pass `--allow-host` on your own. Only the user decides that, on the command line.
-- Flint needs a reset hook in `flint.toml` before it learns. Do not remove it.
-- Keep secrets out of files you write for Flint.
+- FlintAM needs a reset hook in `flint.toml` before it learns. Do not remove it.
+- Keep secrets out of files you write for FlintAM.
 
 ## Memory and the FlintAM mind
 
-- Flint remembers what it learned about a service in `.flint/` and checks it first on the next `flint learn`. Use `--fresh` only when the user asks to start over.
+- FlintAM remembers what it learned about a service in `.flint/` and checks it first on the next `flint learn`. Use `--fresh` only when the user asks to start over.
 - If the user has signed in with `flint login`, `flint learn` also loads the hosted copy of that memory before a run and saves the new one after. `--local` keeps a run off the hosted mind.
 - `flint login`, `flint share` and `flint forget` ask the user to type a code or `yes`. Let the user run them; never type the answer for them.
 - `flint share` sends rule shapes (no names and no values) to the shared library and can't be taken back. Run it only when the user asks.
 
 ## Showing results
 
-Always show the surprises Flint reports: the calls that did not behave as it expected. Name the file and the rule, in plain words.
+Always show the surprises FlintAM reports: the calls that did not behave as it expected. Name the file and the rule, in plain words.

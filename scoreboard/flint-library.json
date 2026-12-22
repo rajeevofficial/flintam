@@ -1,5 +1,5 @@
 {
- "name": "Flint, library",
+ "name": "FlintAM, library",
  "by": "FlintAM",
  "code": "https://github.com/spanflux/flintam/blob/main/src/flint/mind/agent.py",
  "agent": "flint",
