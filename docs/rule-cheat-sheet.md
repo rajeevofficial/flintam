@@ -7,26 +7,27 @@ This page covers the game rules dialect. For the full explanation, see [The grid
 Write these sections in order. `kinds` is optional; `lose` may be omitted.
 
 ```text
-game Push
+game Reach
 layers background solid
 objects
   floor background 0
+  goal background 3
   wall solid 5
   player solid 2
-  crate solid 9
+  won solid 4
 legend
   . = floor
   # = floor wall
   P = floor player
-  C = floor crate
+  G = floor goal
 rules
   on move >: [ player | no solid ] -> [ | player ]
+  every any: [ player goal ] -> [ won goal ]
 win
-  no crate
-lose
+  some won
 levels
 #####
-#P.C#
+#P.G#
 #####
 ```
 
